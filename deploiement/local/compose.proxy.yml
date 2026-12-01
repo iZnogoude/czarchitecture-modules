@@ -1,5 +1,6 @@
 # Banc local de la production : un nginx tient le rôle de nginx-proxy-manager.
-#   http://localhost:8095 → back-office, http://localhost:8096 → site.
+#   http://localhost:8095 → back-office, http://localhost:8096 → site (recette),
+#   http://localhost:8099 → page « en construction ».
 # Le réseau « internet » (198.51.100.0/24, plage de documentation, non privée) accueille
 # des visiteurs simulés avec une adresse publique : voir verifier-ip.sh.
 name: czarchitecture-proxy-local
@@ -10,6 +11,7 @@ services:
     ports:
       - "127.0.0.1:8095:8095"
       - "127.0.0.1:8096:8096"
+      - "127.0.0.1:8099:8099"
     volumes:
       - ./proxy.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
