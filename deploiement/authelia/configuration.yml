@@ -57,8 +57,10 @@ access_control:
         - '^/favicons/'
         - '^/modules/(scripts|styles)/'
       policy: bypass
+    # Niveau exigé pour le reste : two_factor (mot de passe + TOTP, par défaut) ou
+    # one_factor (mot de passe seul, toléré en recette tant qu'il n'y a aucune vraie donnée).
     - domain: '{{ env "CZ_DOMAINE" }}'
-      policy: two_factor
+      policy: '{{ env "CZ_NIVEAU" }}'
 
 session:
   name: cz_authelia

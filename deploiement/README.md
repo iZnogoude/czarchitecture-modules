@@ -63,7 +63,7 @@ $dc restart n8n
 
 ## Authelia (double authentification)
 
-Tout `gestion.<domaine>` passe par Authelia (mot de passe + application TOTP), sauf :
+Tout `gestion.<domaine>` passe par Authelia (mot de passe + application TOTP ; `AUTHELIA_NIVEAU=one_factor` pour le mot de passe seul, en recette sans vraie donnée), sauf :
 `/api/public/*` (site public), `/customer/(invoices|estimates|payments)/*` (liens des
 devis, factures et reçus envoyés aux clients, protégés par leur jeton) et les fichiers
 statiques `/build/*`, `/favicons/*`, `/modules/(scripts|styles)/*` (code public). Règles : `authelia/configuration.yml`.
