@@ -33,5 +33,18 @@ case "${1:-aide}" in
                    -u SITE_PUBLIC_URL -u RDV_RAPPEL_HEURES \
                    APP_LOCALE=en APP_NAME=InvoiceShelf \
                php artisan test "$@" ;;
-  *) echo "Commandes : demarrer arreter journaux shell composer artisan front front-modules installer n8n-importer tests" ;;
+  # Mêmes tests, avec le PHP de l'image de production (../deploiement, construite avant :
+  # docker build -f deploiement/Dockerfile -t czarchitecture-bo:local ..). Le code et les
+  # dépendances de dev viennent du dépôt monté, seul l'environnement d'exécution change.
+  tests-prod) shift; docker run --rm --network czarchitecture-bo_bo --user "$(id -u):$(id -g)" \
+               --env-file .env -e APP_ENV=testing -e DB_DATABASE="$(base_de_tests)" \
+               -e APP_LOCALE=en -e APP_NAME=InvoiceShelf -e TRUSTED_PROXIES='*' \
+               -e INSTALL_ADMIN_EMAIL= -e INSTALL_ADMIN_PASSWORD= -e INSTALL_ADMIN_NAME= \
+               -e INSTALL_COMPANY_NAME= -e INSTALL_CURRENCY= -e INSTALL_TIMEZONE= \
+               -e INSTALL_LANGUAGE= -e INSTALL_DATE_FORMAT= -e INSTALL_FISCAL_YEAR= \
+               -e N8N_WEBHOOK_EVENEMENTS= -e N8N_WEBHOOK_SECRET= -e NOTIFICATIONS_AGENCE_EMAIL= \
+               -e SITE_PUBLIC_URL= -e RDV_RAPPEL_HEURES= \
+               -v "$PWD/../../backoffice:/var/www/html" -v "$PWD/../Modules:/var/www/html/Modules" \
+               -w /var/www/html --entrypoint php czarchitecture-bo:local artisan test "$@" ;;
+  *) echo "Commandes : demarrer arreter journaux shell composer artisan front front-modules installer n8n-importer tests tests-prod" ;;
 esac

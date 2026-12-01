@@ -1,0 +1,87 @@
+# Déploiement du back-office
+
+Production (et recette) du back-office sur un serveur Docker, derrière un reverse proxy
+(nginx-proxy-manager). Le site public a son propre conteneur, dans son dépôt.
+
+| Fichier | Rôle |
+|---|---|
+| `Dockerfile` | Image officielle d'InvoiceShelf épinglée par empreinte + nos modules (sans tests), préparée pour une racine en lecture seule |
+| `compose.yml` | Projet `czarchitecture-prod` : `app` (cœur + planificateur intégré), `db` (PostgreSQL 18.7), `n8n` dédié, `mail` (Mailpit, profil `recette`) |
+| `initdb/` | Premier démarrage de PostgreSQL : rôle ordinaire propriétaire de la base (jamais le superutilisateur) |
+| `.env.example` | Modèle du `.env`, créé et rempli **sur le serveur** (secrets générés là-bas, `chmod 600`) |
+| `local/` | Banc local : faux nginx-proxy-manager, visiteurs simulés, vérification de l'adresse IP |
+
+## Choix
+
+- **Racine en lecture seule**, aucune capacité Linux, utilisateur `www-data`. Seuls le
+  volume `stockage` et quelques `tmpfs` sont inscriptibles.
+- **Mode géré** (`INVOICESHELF_MANAGED=true`) : stockage, sauvegardes, courrier, modules
+  et mises à jour sont verrouillés dans l'interface. Les modules viennent de l'image.
+- **Variables listées une à une** pour `app` : il ne reçoit ni le mot de passe du
+  superutilisateur PostgreSQL ni la clé de n8n.
+- **`btree_gist`** est une extension « de confiance » : le rôle de l'application, propriétaire
+  de la base, la crée pendant la migration du module RendezVous. Aucun superutilisateur.
+- **Aucun port publié** pour `app` : le proxy le joint par son réseau (`RESEAU_PROXY`).
+  n8n et Mailpit écoutent sur `127.0.0.1` seulement (tunnel SSH).
+- **TRUSTED_PROXIES** reste au réglage amont : `local/verifier-ip.sh` montre qu'une adresse
+  inventée dans `X-Forwarded-For` n'est pas crue derrière le proxy.
+- **Nom de projet distinct du dev** (`czarchitecture-bo`) : sur une même machine, les deux
+  ne partagent jamais conteneurs ni volumes.
+
+## Première installation
+
+Depuis `deploiement/`, avec `dc="docker compose --env-file .env -f compose.yml"`
+(ajouter `--profile recette` en recette) :
+
+```bash
+cp .env.example .env && chmod 600 .env       # puis remplir, secrets générés ici
+$dc up -d --build
+$dc exec app php artisan invoiceshelf:install --admin-email=… --admin-password=… \
+    --company=… --currency=EUR --timezone=Europe/Paris --language=fr --no-interaction
+$dc exec app php artisan install:module Evenements 0.1.0
+$dc exec app php artisan install:module RendezVous 0.2.0
+$dc exec app php artisan install:module Demandes 0.2.0
+$dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
+```
+
+Questionnaire du site (la racine est en lecture seule : le fichier passe par `/tmp`) :
+
+```bash
+docker exec -i czarchitecture-prod-app-1 sh -c 'cat > /tmp/site.json' < <site>/src/content/site.json
+$dc exec app php artisan demandes:importer-questionnaire /tmp/site.json
+```
+
+Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`mail:1025`).
+En production, importer à la place l'identifiant du SMTP de l'agence, qui n'est jamais versionné :
+
+```bash
+$dc exec n8n n8n import:credentials --input=/workflows/identifiants-dev.json
+$dc exec n8n n8n import:workflow --input=/workflows/cz-evenements.json
+$dc exec n8n n8n publish:workflow --id=czEvenementsBO01
+$dc restart n8n
+```
+
+## Mise à jour
+
+Nouvelle valeur de `VERSION_BO`, puis `$dc up -d --build`. Au démarrage, l'image lance les
+migrations (cœur et modules activés) et reconstruit ses caches.
+
+## Banc local
+
+Reproduit la production sur un poste, sans rien publier. Le back-office est sur
+http://localhost:8095, le site sur http://localhost:8096, n8n sur 8097 et Mailpit sur 8098
+(tous sur 127.0.0.1).
+
+```bash
+local/preparer.sh <dépôt du site>            # .env locaux, secrets générés, jamais commités
+docker compose -f local/compose.proxy.yml up -d
+docker compose --env-file local/.env -f compose.yml --profile recette up -d --build
+# site : dans <dépôt du site>/deploiement, docker compose --env-file .env -f compose.yml up -d --build
+local/verifier-ip.sh                         # vraie adresse des visiteurs, X-Forwarded-For inventé ignoré
+```
+
+Tests de bout en bout du site contre ce banc (dans le dépôt du site) :
+`E2E_BO_URL=http://localhost:8095 E2E_SITE_URL=http://localhost:8096 E2E_MAILPIT_URL=http://localhost:8098 E2E_BO_EMAIL=… E2E_BO_PASSWORD=… npx playwright test -c playwright.bout-en-bout.config.js`
+(des créneaux doivent être ouverts).
+
+Tests des modules avec le PHP de l'image de production : `devenv/bo tests-prod Modules`.

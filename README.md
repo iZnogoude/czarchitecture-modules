@@ -16,6 +16,7 @@ dans `devenv/.env`, qui n'est jamais commité.
 |---|---|
 | `Modules/` | Un dossier par module (`module.json`, code, migrations, tests), monté dans `Modules/` du cœur |
 | `devenv/` | Environnement de développement Docker : PHP 8.4, nginx, PostgreSQL 18, Mailpit |
+| `deploiement/` | Production : image (InvoiceShelf officielle + modules), compose, banc local — voir [deploiement/README.md](deploiement/README.md) |
 
 ## Démarrer
 
@@ -60,6 +61,7 @@ Ces modules utilisent des fonctions propres à PostgreSQL : ils ne tournent pas 
 
 ```bash
 ./bo tests Modules          # tests Pest des modules, sur PostgreSQL, dans la base de tests dédiée
+./bo tests-prod Modules     # les mêmes, avec le PHP de l'image de production (construite avant)
 ```
 
 Les tests vérifient l'API HTTP (réponses, droits, transitions), jamais l'intérieur du code.

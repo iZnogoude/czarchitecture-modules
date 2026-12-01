@@ -1,0 +1,158 @@
+# Production du back-office CZArchitecture (recette puis production), sur le VPS.
+#   docker compose --env-file .env -f compose.yml up -d --build
+# Le fichier .env vit sur le serveur seulement (chmod 600), généré là-bas : modèle dans
+# .env.example. Aucun port n'est publié vers l'extérieur : nginx-proxy-manager joint `app`
+# par son réseau ; n8n et Mailpit ne sont joignables que par un tunnel SSH (127.0.0.1).
+# Nom distinct du projet de dev (czarchitecture-bo) : les deux ne partagent jamais
+# conteneurs ni volumes sur une même machine.
+name: czarchitecture-prod
+
+x-durcissement: &durcissement
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+services:
+  app:
+    <<: *durcissement
+    image: czarchitecture-bo:${VERSION_BO:?VERSION_BO manquant}
+    build:
+      context: ..
+      dockerfile: deploiement/Dockerfile
+    # Variables listées une à une (pas d'env_file) : l'application ne reçoit ni le mot de
+    # passe du superutilisateur PostgreSQL ni la clé de n8n.
+    environment:
+      APP_KEY: ${APP_KEY:?APP_KEY manquant}
+      APP_NAME: ${APP_NAME:-Back-office}
+      APP_URL: ${APP_URL:?APP_URL manquant}
+      APP_TIMEZONE: UTC
+      APP_LOCALE: fr
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS manquant}
+      MAIL_MAILER: smtp
+      MAIL_HOST: ${MAIL_HOST:?MAIL_HOST manquant}
+      MAIL_PORT: ${MAIL_PORT:?MAIL_PORT manquant}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-none}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?MAIL_FROM_ADDRESS manquant}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Back-office}
+      SITE_PUBLIC_COMPANY_ID: ${SITE_PUBLIC_COMPANY_ID:-1}
+      SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:?SITE_PUBLIC_URL manquant}
+      NOTIFICATIONS_AGENCE_EMAIL: ${NOTIFICATIONS_AGENCE_EMAIL:?NOTIFICATIONS_AGENCE_EMAIL manquant}
+      RDV_RAPPEL_HEURES: ${RDV_RAPPEL_HEURES:-}
+      N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?N8N_WEBHOOK_SECRET manquant}
+      # Configuration par l'environnement seul : pas de .env dans l'image (racine en lecture seule).
+      INVOICESHELF_DOTENV: "false"
+      # Installation tenue par un prestataire : stockage, sauvegardes, courrier, modules et
+      # mises à jour sont verrouillés dans l'interface ; aucune installation depuis la place de marché.
+      INVOICESHELF_MANAGED: "true"
+      S6_READ_ONLY_ROOT: "1"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: ${APP_DB_NAME:?APP_DB_NAME manquant}
+      DB_USERNAME: ${APP_DB_USER:?APP_DB_USER manquant}
+      DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD manquant}
+      # TRUSTED_PROXIES : réglage amont (« * »), laissé tel quel. Le nginx de l'image
+      # retrouve l'adresse du visiteur derrière nginx-proxy-manager, et une adresse
+      # inventée dans X-Forwarded-For n'est pas crue : vérifié par local/verifier-ip.sh
+      # (et contre-essai, 01/12). Une liste restreinte ferait perdre le « https » transmis
+      # par le proxy, dont dépend la vérification des liens signés.
+      # Fichiers sur le volume de stockage, comme en amont : le cœur ne crée pas de tables
+      # cache ni sessions. Les limites par IP passent aussi par ce cache.
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      N8N_WEBHOOK_EVENEMENTS: http://n8n:5678/webhook/cz-evenements
+    read_only: true
+    tmpfs:
+      - /run:rw,exec,nosuid,nodev,size=16m,uid=82,gid=82
+      - /tmp:rw,nosuid,nodev,size=64m
+      - /var/cache/nginx:rw,nosuid,nodev,size=16m,uid=82,gid=82
+      - /var/www/html/bootstrap/cache:rw,nosuid,nodev,size=16m,uid=82,gid=82
+    cap_drop: [ALL]
+    volumes:
+      - stockage:/var/www/html/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [interne, proxy]
+
+  db:
+    <<: *durcissement
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?POSTGRES_SUPERUSER_PASSWORD manquant}
+      APP_DB_NAME: ${APP_DB_NAME}
+      APP_DB_USER: ${APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d $${APP_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [interne]
+
+  # Reçoit les événements (webhook signé) et envoie les e-mails. Instance dédiée : les
+  # données des clients de l'agence ne passent pas par le n8n personnel de l'hébergeur.
+  n8n:
+    <<: *durcissement
+    image: n8nio/n8n:2.46.7
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?N8N_ENCRYPTION_KEY manquant}
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      # Éditeur joint seulement par tunnel SSH sur http://127.0.0.1 : cookie non « secure ».
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      WEBHOOK_URL: http://n8n:5678/
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES: crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      CZ_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?N8N_WEBHOOK_SECRET manquant}
+      CZ_EMAIL_EXPEDITEUR: ${NOTIFICATIONS_EXPEDITEUR:?NOTIFICATIONS_EXPEDITEUR manquant}
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+    ports:
+      - "127.0.0.1:${N8N_PORT_TUNNEL:?N8N_PORT_TUNNEL manquant}:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ../n8n:/workflows:ro
+    networks: [interne]
+
+  # Recette seulement (profil « recette ») : tous les e-mails y restent, rien ne part.
+  mail:
+    <<: *durcissement
+    image: axllent/mailpit:v1.34.1
+    profiles: [recette]
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT_TUNNEL:-8025}:8025"
+    networks: [interne]
+
+networks:
+  interne:
+  proxy:
+    name: ${RESEAU_PROXY:?RESEAU_PROXY manquant}
+    external: true
+
+volumes:
+  stockage:
+  pgdata:
+  n8ndata:

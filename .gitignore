@@ -1,4 +1,6 @@
 devenv/.env
+deploiement/.env
+deploiement/local/.env
 **/vendor/
 **/node_modules/
 **/bundle/

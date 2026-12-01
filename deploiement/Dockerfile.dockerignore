@@ -1,0 +1,8 @@
+# Contexte de l'image : uniquement les modules, sans tests ni outillage.
+*
+!Modules/
+Modules/.partage-tests/
+Modules/.gitkeep
+Modules/*/tests/
+**/node_modules/
+**/vendor/

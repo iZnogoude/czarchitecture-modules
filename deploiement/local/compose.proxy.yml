@@ -1,0 +1,27 @@
+# Banc local de la production : un nginx tient le rôle de nginx-proxy-manager.
+#   http://localhost:8095 → back-office, http://localhost:8096 → site.
+# Le réseau « internet » (198.51.100.0/24, plage de documentation, non privée) accueille
+# des visiteurs simulés avec une adresse publique : voir verifier-ip.sh.
+name: czarchitecture-proxy-local
+
+services:
+  proxy:
+    image: nginx:1.31.10-alpine
+    ports:
+      - "127.0.0.1:8095:8095"
+      - "127.0.0.1:8096:8096"
+    volumes:
+      - ./proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      proxy: {}
+      internet:
+        ipv4_address: 198.51.100.2
+
+networks:
+  proxy:
+    name: cz-proxy-local
+  internet:
+    name: cz-internet-local
+    ipam:
+      config:
+        - subnet: 198.51.100.0/24
