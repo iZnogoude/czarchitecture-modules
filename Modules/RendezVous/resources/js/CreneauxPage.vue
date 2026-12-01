@@ -225,7 +225,8 @@ onMounted(charger)
 .rdv-erreur { color: var(--color-alert-error-text); font-size: 0.875rem; margin: 0; }
 .rdv-formulaire { display: grid; gap: 0.9rem; }
 .rdv-champ { display: grid; gap: 0.3rem; font-size: 0.875rem; color: var(--color-body); border: 0; padding: 0; margin: 0; }
-.rdv-champ input, .rdv-champ select { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.45rem 0.6rem; background: var(--color-surface); color: var(--color-heading); }
+/* Cases à cocher exclues : le thème hôte dessine leur coche en image de fond, qu'un `background` effacerait. */
+.rdv-champ input:not([type="checkbox"]), .rdv-champ select { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.45rem 0.6rem; background: var(--color-surface); color: var(--color-heading); }
 .rdv-champ legend { margin-bottom: 0.3rem; }
 .rdv-case { display: flex; gap: 0.4rem; align-items: center; }
 .rdv-bouton { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.45rem 0.8rem; background: var(--color-surface); color: var(--color-heading); cursor: pointer; font-size: 0.875rem; }

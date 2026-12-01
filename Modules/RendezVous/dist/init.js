@@ -265,7 +265,7 @@ var v = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-ecae53cb"]]), B = "rendez-vous";
+}, [["__scopeId", "data-v-eda57df4"]]), B = "rendez-vous";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "creneaux",
