@@ -68,7 +68,9 @@ services:
     image: axllent/mailpit:latest
     ports:
       - "127.0.0.1:8093:8025"
-    networks: [bo]
+    # Alias identique à la production : l'identifiant SMTP de n8n (../n8n/identifiants-dev.json) sert aux deux.
+    networks:
+      bo: { aliases: [cz-mail] }
 
   # n8n de dev : reçoit les événements (webhook signé) et envoie les e-mails par Mailpit.
   # Workflows versionnés dans ../n8n, importés par ./bo n8n-importer.

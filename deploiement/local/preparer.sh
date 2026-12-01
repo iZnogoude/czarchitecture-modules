@@ -23,7 +23,7 @@ POSTGRES_SUPERUSER_PASSWORD=$(hex)
 APP_DB_NAME=czarchitecture
 APP_DB_USER=czarchitecture
 APP_DB_PASSWORD=$(hex)
-MAIL_HOST=mail
+MAIL_HOST=cz-mail
 MAIL_PORT=1025
 MAIL_FROM_ADDRESS=backoffice@example.test
 MAIL_FROM_NAME="Back-office (banc local)"
@@ -46,7 +46,7 @@ if ! grep -q '^AUTHELIA_DOMAINE=' .env; then
   cat >> .env <<EOF
 AUTHELIA_DOMAINE=gestion.czarchitecture.localhost
 AUTHELIA_PRIVE=./local/authelia-prive
-AUTHELIA_SMTP_ADRESSE=smtp://mail:1025
+AUTHELIA_SMTP_ADRESSE=smtp://cz-mail:1025
 AUTHELIA_SMTP_EXPEDITEUR=Authelia <authelia@example.test>
 AUTHELIA_SMTP_SANS_TLS=true
 EOF

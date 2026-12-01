@@ -21,6 +21,12 @@ Production (et recette) du back-office sur un serveur Docker, derrière un rever
   superutilisateur PostgreSQL ni la clé de n8n.
 - **`btree_gist`** est une extension « de confiance » : le rôle de l'application, propriétaire
   de la base, la crée pendant la migration du module RendezVous. Aucun superutilisateur.
+- **Noms internes uniques** (`cz-db`, `cz-n8n`, `cz-mail`, alias sur le réseau `interne`) :
+  `app` et `authelia` sont aussi sur le réseau du proxy, partagé avec d'autres piles. Un nom
+  court (`n8n`, `mail`, `db`) y serait résolu chez un voisin du même nom dès que le nôtre est
+  arrêté, et les événements signés partiraient chez lui. Avec ces alias, un service arrêté
+  donne « nom introuvable » (vérifié sur le banc et en recette). Juste après un redémarrage
+  de n8n, un 404 passager est normal (webhooks pas encore actifs) : le réessai le rattrape.
 - **Aucun port publié** pour `app` : le proxy le joint par son réseau (`RESEAU_PROXY`).
   n8n et Mailpit écoutent sur `127.0.0.1` seulement (tunnel SSH).
 - **TRUSTED_PROXIES** reste au réglage amont : `local/verifier-ip.sh` montre qu'une adresse
@@ -51,7 +57,7 @@ docker exec -i czarchitecture-prod-app-1 sh -c 'cat > /tmp/site.json' < <site>/s
 $dc exec app php artisan demandes:importer-questionnaire /tmp/site.json
 ```
 
-Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`mail:1025`).
+Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`cz-mail:1025`).
 En production, importer à la place l'identifiant du SMTP de l'agence, qui n'est jamais versionné :
 
 ```bash
@@ -66,7 +72,7 @@ $dc restart n8n
 Tout `gestion.<domaine>` passe par Authelia (mot de passe + application TOTP ; `AUTHELIA_NIVEAU=one_factor` pour le mot de passe seul, en recette sans vraie donnée), sauf :
 `/api/public/*` (site public), `/customer/(invoices|estimates|payments)/*` (liens des
 devis, factures et reçus envoyés aux clients, protégés par leur jeton) et les fichiers
-statiques `/build/*`, `/favicons/*`, `/modules/(scripts|styles)/*` (code public). Règles : `authelia/configuration.yml`.
+statiques `/build/*`, `/favicons/*`, `/modules/(scripts|styles)/*` (code public), et `/up` (page de santé, pour la surveillance). Règles : `authelia/configuration.yml`.
 
 | Fichier | Rôle |
 |---|---|

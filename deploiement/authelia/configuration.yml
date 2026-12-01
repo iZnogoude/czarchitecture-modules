@@ -49,6 +49,7 @@ access_control:
     #                            par e-mail (jeton unique dans l'adresse)
     #   /build/*, /favicons/*,   fichiers statiques de l'application et de nos modules
     #   /modules/(scripts|styles)/*   (code public), dont la page de ces liens a besoin
+    #   /up                      page de santé (« OK », rien d'autre), pour la surveillance
     - domain: '{{ env "CZ_DOMAINE" }}'
       resources:
         - '^/api/public/'
@@ -56,6 +57,7 @@ access_control:
         - '^/build/'
         - '^/favicons/'
         - '^/modules/(scripts|styles)/'
+        - '^/up$'
       policy: bypass
     # Niveau exigé pour le reste : two_factor (mot de passe + TOTP, par défaut) ou
     # one_factor (mot de passe seul, toléré en recette tant qu'il n'y a aucune vraie donnée).
@@ -84,7 +86,7 @@ storage:
     path: /config/authelia.sqlite3
 
 # E-mails d'Authelia (code de vérification avant d'enregistrer l'application TOTP).
-# Recette : Mailpit (smtp://mail:1025, sans TLS). Production : le SMTP de l'agence ; son
+# Recette : Mailpit (smtp://cz-mail:1025, sans TLS). Production : le SMTP de l'agence ; son
 # identifiant passe par AUTHELIA_NOTIFIER_SMTP_USERNAME et son mot de passe par le fichier
 # /secrets/smtp_mot_de_passe (AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE).
 notifier:

@@ -6,7 +6,7 @@
     "data": {
       "user": "",
       "password": "",
-      "host": "mail",
+      "host": "cz-mail",
       "port": 1025,
       "secure": false,
       "disableStartTls": true

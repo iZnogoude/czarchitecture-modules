@@ -3,6 +3,10 @@
 # Le fichier .env vit sur le serveur seulement (chmod 600), généré là-bas : modèle dans
 # .env.example. Aucun port n'est publié vers l'extérieur : nginx-proxy-manager joint `app`
 # par son réseau ; n8n et Mailpit ne sont joignables que par un tunnel SSH (127.0.0.1).
+# Noms internes uniques (cz-db, cz-n8n, cz-mail) : `app` et `authelia` sont aussi sur le
+# réseau du proxy, partagé avec d'autres piles. Un nom court comme `n8n` ou `mail` y
+# serait résolu chez un voisin dès que le nôtre est arrêté : les événements signés, avec
+# les données des clients, partiraient au mauvais endroit.
 # Nom distinct du projet de dev (czarchitecture-bo) : les deux ne partagent jamais
 # conteneurs ni volumes sur une même machine.
 name: czarchitecture-prod
@@ -53,7 +57,7 @@ services:
       APP_ENV: production
       APP_DEBUG: "false"
       DB_CONNECTION: pgsql
-      DB_HOST: db
+      DB_HOST: cz-db
       DB_PORT: "5432"
       DB_DATABASE: ${APP_DB_NAME:?APP_DB_NAME manquant}
       DB_USERNAME: ${APP_DB_USER:?APP_DB_USER manquant}
@@ -68,7 +72,7 @@ services:
       CACHE_STORE: file
       SESSION_DRIVER: file
       QUEUE_CONNECTION: sync
-      N8N_WEBHOOK_EVENEMENTS: http://n8n:5678/webhook/cz-evenements
+      N8N_WEBHOOK_EVENEMENTS: http://cz-n8n:5678/webhook/cz-evenements
     read_only: true
     tmpfs:
       - /run:rw,exec,nosuid,nodev,size=16m,uid=82,gid=82
@@ -105,7 +109,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-    networks: [interne]
+    networks:
+      interne: { aliases: [cz-db] }
 
   # Reçoit les événements (webhook signé) et envoie les e-mails. Instance dédiée : les
   # données des clients de l'agence ne passent pas par le n8n personnel de l'hébergeur.
@@ -122,7 +127,7 @@ services:
       N8N_PERSONALIZATION_ENABLED: "false"
       N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
       N8N_TEMPLATES_ENABLED: "false"
-      WEBHOOK_URL: http://n8n:5678/
+      WEBHOOK_URL: http://cz-n8n:5678/
       NODE_FUNCTION_ALLOW_BUILTIN: crypto
       N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES: crypto
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
@@ -135,7 +140,8 @@ services:
     volumes:
       - n8ndata:/home/node/.n8n
       - ../n8n:/workflows:ro
-    networks: [interne]
+    networks:
+      interne: { aliases: [cz-n8n] }
 
   # Double authentification devant le back-office : nginx-proxy-manager demande à
   # Authelia, pour chaque requête vers gestion.<domaine>, si le visiteur est connecté.
@@ -180,6 +186,10 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+    # Authelia vérifie le SMTP au démarrage et s'arrête s'il ne le trouve pas : en recette,
+    # attendre Mailpit (absent en production, d'où required: false).
+    depends_on:
+      mail: { condition: service_healthy, required: false }
     # interne : courrier (Mailpit en recette) ; proxy : joint par nginx-proxy-manager.
     networks: [interne, proxy]
 
@@ -190,7 +200,8 @@ services:
     profiles: [recette]
     ports:
       - "127.0.0.1:${MAILPIT_PORT_TUNNEL:-8025}:8025"
-    networks: [interne]
+    networks:
+      interne: { aliases: [cz-mail] }
 
 networks:
   interne:
