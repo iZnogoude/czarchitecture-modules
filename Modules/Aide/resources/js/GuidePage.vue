@@ -1,0 +1,437 @@
+<template>
+  <BasePage>
+    <BasePageHeader title="Aide" />
+
+    <article class="aide">
+      <header class="aide-entete">
+        <div class="aide-marque">Back-office · guide d'utilisation</div>
+        <h1>Guide du back-office</h1>
+        <p class="aide-sous-titre">Le site, la connexion, les écrans et les e-mails automatiques. À lire une fois, à garder sous la main.</p>
+        <button type="button" class="aide-imprimer" @click="imprimer">Imprimer ce guide</button>
+      </header>
+
+      <nav class="aide-sommaire" aria-label="Sommaire du guide">
+        <ol>
+          <li v-for="s in SOMMAIRE" :key="s.id"><a :href="`#${s.id}`" @click.prevent="aller(s.id)">{{ s.titre }}</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1. Le site -->
+      <section :id="SOMMAIRE[0].id" class="aide-partie">
+        <h2 class="aide-h2"><span>1</span>{{ SOMMAIRE[0].titre }}</h2>
+        <p>Le site public présente l'agence et permet aux visiteurs de vous contacter. Ce qu'ils y envoient arrive directement ici, dans le back-office.</p>
+
+        <div class="aide-flux" aria-label="Du site au back-office">
+          <div class="aide-flux-bloc" style="--c: var(--taupe)">
+            <strong>Le site</strong>
+            <span>un visiteur réserve un créneau ou décrit son projet</span>
+          </div>
+          <div class="aide-flux-fleche" aria-hidden="true">→</div>
+          <div class="aide-flux-bloc" style="--c: var(--vert)">
+            <strong>Le back-office</strong>
+            <span>le rendez-vous ou la demande apparaît dans le menu</span>
+          </div>
+          <div class="aide-flux-fleche" aria-hidden="true">→</div>
+          <div class="aide-flux-bloc" style="--c: var(--bleu)">
+            <strong>Les e-mails</strong>
+            <span>le visiteur et l'agence sont prévenus automatiquement</span>
+          </div>
+        </div>
+
+        <table class="aide-table">
+          <thead><tr><th>Page du site</th><th>Ce qu'on y trouve</th></tr></thead>
+          <tbody>
+            <tr><td>Accueil</td><td>La présentation de l'agence et le bouton « Prendre rendez-vous ».</td></tr>
+            <tr><td>Agence</td><td>L'approche, les maîtrises d'ouvrage accompagnées, la démarche, la conception bioclimatique.</td></tr>
+            <tr><td>Prestations</td><td>Les prestations, les honoraires et les missions de l'architecte.</td></tr>
+            <tr><td>Contact</td><td>Le téléphone, la <strong>réservation d'un rendez-vous</strong> et la <strong>description du projet</strong> : un questionnaire de découverte, ou un message libre (« Je préfère décrire mon projet moi-même »).</td></tr>
+            <tr><td>Annuler un rendez-vous</td><td>La page ouverte par le lien des e-mails de confirmation : le visiteur y annule son rendez-vous.</td></tr>
+            <tr><td>Mentions légales, Confidentialité</td><td>Les informations légales et l'usage des données des visiteurs.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="aide-encadre aide-savoir">
+          <h3>Bon à savoir</h3>
+          <ul>
+            <li>Un visiteur ne peut réserver que les créneaux <strong>que vous avez ouverts</strong> dans « Rendez-vous ». Sans créneau ouvert, il n'y a rien à réserver.</li>
+            <li>Tant que le site est en préparation, le public voit une page « Site en construction ».</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. Se connecter -->
+      <section :id="SOMMAIRE[1].id" class="aide-partie">
+        <h2 class="aide-h2"><span>2</span>{{ SOMMAIRE[1].titre }}</h2>
+        <p>Deux écrans, deux mots de passe, une minute.</p>
+
+        <div class="aide-adresse"><span>Adresse à ouvrir dans votre navigateur</span><strong>{{ adresse }}</strong></div>
+
+        <div class="aide-etape" style="--c: var(--taupe)">
+          <div class="aide-num">1</div>
+          <div>
+            <h3>La porte d'entrée : « Se connecter »</h3>
+            <p>Ce premier écran protège l'accès au back-office.</p>
+            <div class="aide-ecran">
+              <div class="aide-barre">…/authelia</div>
+              <div class="aide-corps">
+                <div class="aide-titre">Se connecter</div>
+                <div class="aide-champ"><em>Nom d'utilisateur</em><b>votre identifiant</b></div>
+                <div class="aide-champ"><em>Mot de passe</em><b>mot de passe n° 1</b></div>
+                <div class="aide-case">☐ Se souvenir de moi</div>
+                <span class="aide-bouton">Se connecter</span>
+              </div>
+            </div>
+            <ul>
+              <li>L'<strong>identifiant</strong> et le <strong>mot de passe n° 1</strong> sont ceux de cette porte d'entrée.</li>
+              <li>Cochez <strong>« Se souvenir de moi »</strong> uniquement sur votre ordinateur personnel : vous restez connecté(e) environ un mois. Jamais sur un ordinateur partagé.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--vert)">
+          <div class="aide-num">2</div>
+          <div>
+            <h3>Le back-office : « Welcome back »</h3>
+            <p>Cet écran est en anglais. C'est normal, il s'agit de la connexion du logiciel lui-même.</p>
+            <div class="aide-ecran">
+              <div class="aide-barre">…/login</div>
+              <div class="aide-corps">
+                <div class="aide-titre">Welcome back</div>
+                <div class="aide-champ"><em>Email</em><b>votre e-mail du back-office</b></div>
+                <div class="aide-champ"><em>Password</em><b>mot de passe n° 2</b></div>
+                <span class="aide-bouton">Login</span>
+              </div>
+            </div>
+            <ul>
+              <li>L'<strong>e-mail</strong> et le <strong>mot de passe n° 2</strong> sont ceux de votre compte dans le back-office.</li>
+              <li>N'utilisez pas le lien « Forgot Password? » : passez par le contact en bas de ce guide.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--anthracite)">
+          <div class="aide-num">3</div>
+          <div>
+            <h3>Vous y êtes</h3>
+            <p>Le tableau de bord s'affiche. La suite de ce guide présente chaque écran.</p>
+          </div>
+        </div>
+
+        <div class="aide-encadre aide-savoir">
+          <h3>Bon à savoir</h3>
+          <ul>
+            <li><strong>Deux mots de passe différents</strong> : un pour la porte d'entrée (étape 1), un pour le back-office (étape 2).</li>
+            <li><strong>5 erreurs de suite à l'étape 1</strong> bloquent l'accès pendant 30 minutes. Attendez, puis réessayez calmement.</li>
+            <li><strong>Mot de passe oublié</strong> : il n'y a pas de bouton pour le refaire soi-même. Le contact en bas de ce guide vous en crée un nouveau.</li>
+            <li>Ne transmettez jamais vos mots de passe par e-mail ou par SMS, à personne.</li>
+          </ul>
+        </div>
+
+        <div class="aide-encadre aide-bientot">
+          <h3>Bientôt : une sécurité en plus</h3>
+          <p>Avant que les vrais dossiers de vos clients n'arrivent dans le back-office, l'étape 1 demandera aussi un code à 6 chiffres affiché par une application sur votre téléphone. Vous serez accompagné(e) pour l'installer (quelques minutes, une seule fois).</p>
+        </div>
+      </section>
+
+      <!-- 3. Les écrans -->
+      <section :id="SOMMAIRE[2].id" class="aide-partie">
+        <h2 class="aide-h2"><span>3</span>{{ SOMMAIRE[2].titre }}</h2>
+
+        <h3 class="aide-h3">Le menu de gauche</h3>
+        <p>Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.</p>
+        <table class="aide-table">
+          <tbody>
+            <tr><td>Tableau de bord</td><td>Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.</td></tr>
+            <tr><td>Rendez-vous</td><td>Vos créneaux et les rendez-vous réservés depuis le site.</td></tr>
+            <tr><td>Demandes</td><td>Les questionnaires et messages envoyés depuis le site.</td></tr>
+            <tr><td>Articles</td><td>Vos prestations types, à reprendre dans les devis et factures.</td></tr>
+            <tr><td>Ventes</td><td>Clients, Devis, Factures, Paiements.</td></tr>
+            <tr><td>Achats</td><td>Fournisseurs, Factures fournisseurs, Dépenses, Paiements.</td></tr>
+            <tr><td>Administration</td><td>Membres, Rapports, Paramètres.</td></tr>
+            <tr><td>Aide</td><td>Ce guide, tout en bas du menu.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="aide-etape" style="--c: var(--taupe)">
+          <div class="aide-num"><BaseIcon name="CalendarDaysIcon" class="aide-icone" /></div>
+          <div>
+            <h3>Rendez-vous</h3>
+            <p>L'écran montre une semaine ; « ← Semaine précédente » et « Semaine suivante → » font défiler les semaines.</p>
+            <p><strong>Ouvrir un créneau</strong> (formulaire sous le calendrier) :</p>
+            <div class="aide-ecran">
+              <div class="aide-barre">Rendez-vous</div>
+              <div class="aide-corps">
+                <div class="aide-titre">Ouvrir un créneau</div>
+                <div class="aide-champ"><em>Date</em><b>le jour</b></div>
+                <div class="aide-champ"><em>Heure de début</em><b>par quart d'heure</b></div>
+                <div class="aide-champ"><em>Durée</em><b>30 à 120 min</b></div>
+                <div class="aide-case">☑ Téléphone &nbsp; ☑ Visio &nbsp; ☐ Présentiel</div>
+                <span class="aide-bouton">Ouvrir le créneau</span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Types proposés</strong> : cochez les façons d'échanger que vous acceptez sur ce créneau. Le visiteur choisit l'une d'elles en réservant.</li>
+              <li>Un créneau libre peut être retiré avec <strong>« Supprimer »</strong>. Il n'y a pas de modification : supprimez-le puis ouvrez-en un autre.</li>
+              <li>Un créneau réservé affiche <strong>« Réservé »</strong>, le type choisi et les coordonnées du visiteur (nom, e-mail, téléphone, message éventuel).</li>
+              <li><strong>« Annuler le rendez-vous »</strong> prévient la personne par e-mail, et le créneau redevient libre sur le site.</li>
+              <li>Deux créneaux ne peuvent pas se chevaucher, et un créneau ne peut être réservé qu'une fois.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--vert)">
+          <div class="aide-num"><BaseIcon name="InboxIcon" class="aide-icone" /></div>
+          <div>
+            <h3>Demandes</h3>
+            <p>À gauche, la liste « Reçues du site », la plus récente en haut ; à droite, la fiche de la demande choisie.</p>
+            <ul>
+              <li>La pastille <strong>« Nouvelle »</strong> signale une demande jamais ouverte. La première ouverture la marque comme lue.</li>
+              <li>La fiche indique la date, la <strong>source</strong> (« Questionnaire de découverte » ou « Message court »), le profil (Particulier ou Professionnel), l'e-mail, le téléphone, la date du consentement, puis toutes les <strong>réponses</strong>.</li>
+              <li>L'e-mail et le téléphone sont cliquables pour écrire ou appeler.</li>
+              <li>Au-delà de 25 demandes, « Plus anciennes → » affiche la page suivante.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--anthracite)">
+          <div class="aide-num"><BaseIcon name="DocumentTextIcon" class="aide-icone" /></div>
+          <div>
+            <h3>Clients, devis et factures</h3>
+            <p>Le parcours habituel, dans le menu « Ventes » :</p>
+            <ol class="aide-parcours">
+              <li><strong>Clients</strong> → « Nouveau client » : la fiche du client (nom, e-mail, adresse).</li>
+              <li><strong>Devis</strong> → « Nouveau devis » : le client, les lignes (reprises des Articles ou saisies), puis « Envoyer par email » ou « Marquer comme envoyé ».</li>
+              <li>Devis accepté → <strong>« Convertir en facture »</strong> : la facture reprend tout le devis.</li>
+              <li><strong>Factures</strong> → « Envoyer par email », puis <strong>« Enregistrer un paiement »</strong> à réception du règlement.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Les e-mails -->
+      <section :id="SOMMAIRE[3].id" class="aide-partie">
+        <h2 class="aide-h2"><span>4</span>{{ SOMMAIRE[3].titre }}</h2>
+        <p>Ces e-mails partent tout seuls, sans action de votre part. Les notifications « agence » arrivent à l'adresse de l'agence enregistrée sur le serveur.</p>
+        <table class="aide-table aide-mails">
+          <thead><tr><th>Quand</th><th>Le visiteur reçoit</th><th>L'agence reçoit</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Une demande arrive du site</td>
+              <td>« Votre demande a bien été reçue », avec le récapitulatif de ses réponses (précisant que ce n'est ni un devis ni un engagement).</td>
+              <td>« Nouvelle demande », avec ses coordonnées, ses réponses et le lien vers la fiche.</td>
+            </tr>
+            <tr>
+              <td>Un visiteur réserve un rendez-vous</td>
+              <td>La confirmation, le fichier à ajouter à son agenda et le lien pour annuler ou choisir un autre créneau.</td>
+              <td>« Nouveau rendez-vous », avec ses coordonnées et le fichier agenda.</td>
+            </tr>
+            <tr>
+              <td>Le visiteur annule (lien de l'e-mail)</td>
+              <td>La confirmation d'annulation et le lien pour choisir un autre créneau.</td>
+              <td>« Rendez-vous annulé » : le créneau est de nouveau proposé sur le site.</td>
+            </tr>
+            <tr>
+              <td>Vous annulez (écran Rendez-vous)</td>
+              <td>« L'agence a annulé votre rendez-vous », avec le lien pour choisir un autre créneau.</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Avant le rendez-vous</td>
+              <td v-if="reglages.rappel_heures">Un rappel, {{ reglages.rappel_heures }} heure{{ reglages.rappel_heures > 1 ? 's' : '' }} avant, avec le lien pour annuler.</td>
+              <td v-else-if="reglages.charge">Aucun rappel pour l'instant : il n'est pas activé.</td>
+              <td v-else>…</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="aide-encadre aide-savoir">
+          <h3>Bon à savoir</h3>
+          <ul>
+            <li>Pour un rendez-vous en présentiel, les e-mails précisent que <strong>le lieu sera défini avec l'agence</strong> : c'est à vous de le communiquer au visiteur.</li>
+            <li>Si un envoi échoue, il est retenté automatiquement.</li>
+            <li>Les devis et factures envoyés par « Envoyer par email » partent du logiciel lui-même, pas de ces e-mails automatiques.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Questions fréquentes -->
+      <section :id="SOMMAIRE[4].id" class="aide-partie">
+        <h2 class="aide-h2"><span>5</span>{{ SOMMAIRE[4].titre }}</h2>
+        <dl class="aide-faq">
+          <dt>Personne ne peut réserver sur le site.</dt>
+          <dd>Vérifiez dans « Rendez-vous » qu'il y a des créneaux ouverts, à venir et libres. Les créneaux passés ne sont plus proposés.</dd>
+          <dt>Je veux changer l'heure d'un créneau.</dt>
+          <dd>S'il est libre : « Supprimer », puis ouvrez-en un nouveau. S'il est réservé : prévenez d'abord le visiteur, ou annulez le rendez-vous (il reçoit un e-mail avec le lien pour en choisir un autre).</dd>
+          <dt>Un visiteur veut déplacer son rendez-vous.</dt>
+          <dd>Il utilise le lien de son e-mail de confirmation : il annule, puis choisit un autre créneau.</dd>
+          <dt>Une demande n'a plus la pastille « Nouvelle ».</dt>
+          <dd>Elle a déjà été ouverte une fois. Elle reste dans la liste, rien n'est supprimé.</dd>
+          <dt>Certains écrans sont en anglais.</dt>
+          <dd>La connexion (« Welcome back ») est celle du logiciel, en anglais. Le reste du back-office est en français.</dd>
+          <dt>J'ai oublié un mot de passe, ou l'accès est bloqué.</dt>
+          <dd>Après 5 erreurs, attendez 30 minutes. Pour un mot de passe oublié, utilisez le contact ci-dessous.</dd>
+        </dl>
+      </section>
+
+      <div class="aide-contact">
+        <span>En cas de souci</span>
+        <strong v-if="reglages.contact">{{ reglages.contact }}</strong>
+        <strong v-else-if="reglages.charge">Contactez la personne qui a installé votre back-office.</strong>
+        <strong v-else>…</strong>
+      </div>
+    </article>
+  </BasePage>
+</template>
+
+<script setup>
+import { computed, onMounted, reactive } from 'vue'
+
+const props = defineProps({
+  client: { type: [Function, Object], required: true },
+})
+
+const SOMMAIRE = [
+  { id: 'aide-site', titre: 'Le site en bref' },
+  { id: 'aide-connexion', titre: 'Se connecter' },
+  { id: 'aide-ecrans', titre: 'Les écrans, pas à pas' },
+  { id: 'aide-emails', titre: 'Les e-mails automatiques' },
+  { id: 'aide-faq', titre: 'Questions fréquentes' },
+]
+
+const reglages = reactive({ charge: false, contact: null, rappel_heures: null })
+
+/** L'adresse réelle du back-office, lue dans le navigateur : rien d'écrit en dur. */
+const adresse = computed(() => window.location.origin)
+
+function aller(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function imprimer() {
+  window.print()
+}
+
+onMounted(async () => {
+  try {
+    const { data } = await props.client.get('/api/v1/aide/reglages')
+    reglages.contact = data.contact
+    reglages.rappel_heures = data.rappel_heures
+  } catch {
+    // Le guide reste lisible sans les réglages : on affiche les textes par défaut.
+  } finally {
+    reglages.charge = true
+  }
+})
+</script>
+
+<style scoped>
+/* Charte des fiches pratiques : fond ivoire, cartes blanches à liseré, quel que soit le thème. */
+.aide {
+  --ivoire: #F5F2EC; --pierre: #D9CCB9; --taupe: #8F7A65; --gris: #77736B; --anthracite: #49443E;
+  --vert: #4F7A5A; --vert-clair: #E3EDE5; --ambre: #B7791F; --ambre-clair: #FBF0DC; --bleu: #3E6A8A; --bleu-clair: #E2ECF3;
+  max-width: 820px; margin: 0 auto 48px; padding: 36px 32px 40px; border-radius: 12px;
+  background: var(--ivoire); color: var(--anthracite);
+  font: 16px/1.55 "Montserrat", system-ui, sans-serif;
+}
+.aide * { box-sizing: border-box; }
+.aide p { margin: 0 0 10px; }
+.aide ul, .aide ol { margin: 6px 0 0; padding-left: 20px; }
+/* Le thème hôte retire les puces des listes : on les remet. */
+.aide ul { list-style: disc; }
+.aide ol { list-style: decimal; }
+.aide h3 { font-weight: 600; }
+.aide li::marker { color: var(--taupe); font-weight: 600; }
+.aide li { margin-bottom: 6px; }
+
+.aide-entete { border-bottom: 2px solid var(--anthracite); padding-bottom: 16px; margin-bottom: 24px; position: relative; }
+.aide-marque { font: 600 13px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .12em; color: var(--taupe); text-transform: uppercase; }
+.aide h1 { margin: 6px 0 4px; font-size: 30px; font-weight: 600; color: var(--anthracite); }
+.aide-sous-titre { color: var(--gris); max-width: 560px; }
+.aide-imprimer {
+  position: absolute; top: 0; right: 0; cursor: pointer;
+  background: var(--anthracite); color: var(--ivoire); border: 0; border-radius: 5px;
+  font: 600 12px "Montserrat", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px;
+}
+.aide-imprimer:hover { background: var(--taupe); }
+.aide-imprimer:focus-visible, .aide-sommaire a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+.aide-sommaire { background: #fff; border-radius: 10px; padding: 14px 20px; margin-bottom: 28px; }
+.aide-sommaire ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+.aide-sommaire a { color: var(--anthracite); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--pierre); }
+.aide-sommaire a:hover { color: var(--taupe); border-color: var(--taupe); }
+
+.aide-partie { margin-bottom: 36px; scroll-margin-top: 80px; }
+.aide-h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 23px; font-weight: 600; color: var(--anthracite); }
+.aide-h2 span { width: 36px; height: 36px; border-radius: 50%; background: var(--anthracite); color: var(--ivoire); display: grid; place-items: center; font-size: 17px; flex: none; }
+.aide-h3 { margin: 18px 0 8px; font-size: 18px; color: var(--anthracite); }
+
+.aide-flux { display: flex; align-items: stretch; gap: 8px; margin: 14px 0 18px; flex-wrap: wrap; }
+.aide-flux-bloc { flex: 1 1 180px; background: #fff; border-radius: 10px; border-top: 5px solid var(--c); padding: 12px 14px; }
+.aide-flux-bloc strong { display: block; color: var(--c); margin-bottom: 2px; }
+.aide-flux-bloc span { font-size: 14px; color: var(--gris); }
+.aide-flux-fleche { align-self: center; font-size: 22px; color: var(--taupe); }
+
+.aide-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin: 10px 0 6px; font-size: 15px; }
+.aide-table th { text-align: left; background: var(--pierre); padding: 8px 12px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.aide-table td { padding: 9px 12px; border-top: 1px solid var(--ivoire); vertical-align: top; }
+.aide-table td:first-child { font-weight: 600; white-space: nowrap; }
+.aide-mails td:first-child { white-space: normal; width: 24%; }
+
+.aide-adresse { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--anthracite); color: var(--ivoire); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+.aide-adresse span { font-size: 14px; opacity: .8; }
+.aide-adresse strong { font: 600 19px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .02em; word-break: break-all; }
+
+.aide-etape { display: grid; grid-template-columns: 52px 1fr; gap: 16px; background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; border-left: 6px solid var(--c); }
+.aide-num { width: 52px; height: 52px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 700; }
+.aide-icone { width: 26px; height: 26px; color: #fff; }
+.aide-etape h3 { margin: 2px 0 6px; font-size: 19px; color: var(--anthracite); }
+
+.aide-ecran { border: 1px solid var(--pierre); border-radius: 8px; overflow: hidden; margin: 10px 0 12px; max-width: 420px; }
+.aide-barre { background: var(--pierre); padding: 6px 10px; font: 12px "IBM Plex Mono", ui-monospace, monospace; color: var(--anthracite); }
+.aide-corps { padding: 14px 16px; background: #FCFBF9; }
+.aide-titre { font-weight: 600; margin-bottom: 10px; }
+.aide-champ { display: flex; justify-content: space-between; gap: 12px; border: 1px solid #cfc8bd; border-radius: 5px; padding: 7px 10px; margin-bottom: 8px; background: #fff; font-size: 14px; }
+.aide-champ em { font-style: normal; color: var(--gris); }
+.aide-champ b { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--c); }
+.aide-case { font-size: 14px; margin: 4px 0 10px; }
+.aide-bouton { display: inline-block; background: var(--c); color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; border-radius: 5px; }
+.aide-parcours li { margin-bottom: 8px; }
+
+.aide-encadre { border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+.aide-encadre h3 { margin: 0 0 8px; font-size: 17px; }
+.aide-encadre p { margin: 0; }
+.aide-savoir { background: var(--ambre-clair); border: 1px solid #ecd3a4; }
+.aide-savoir h3 { color: var(--ambre); }
+.aide-bientot { background: var(--bleu-clair); border: 1px solid #c5d7e5; }
+.aide-bientot h3 { color: var(--bleu); }
+
+.aide-faq { margin: 0; background: #fff; border-radius: 10px; padding: 6px 20px; }
+.aide-faq dt { font-weight: 600; padding-top: 14px; }
+.aide-faq dd { margin: 4px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ivoire); color: var(--anthracite); }
+.aide-faq dd:last-child { border-bottom: 0; }
+
+.aide-contact { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--vert-clair); border: 1px solid #c3d8c8; border-left: 6px solid var(--vert); border-radius: 10px; padding: 16px 20px; }
+.aide-contact span { font-size: 14px; color: var(--vert); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.aide-contact strong { white-space: pre-line; }
+
+@media (max-width: 640px) {
+  .aide { padding: 24px 16px; border-radius: 0; }
+  .aide-imprimer { position: static; margin-top: 10px; }
+  .aide-sommaire ol { columns: 1; }
+  .aide-etape { grid-template-columns: 1fr; }
+  .aide-table td:first-child { white-space: normal; }
+}
+</style>
+
+<style>
+/* Impression : seul le guide sort, sans le menu ni l'en-tête du back-office. */
+@media print {
+  body * { visibility: hidden; }
+  .aide, .aide * { visibility: visible; }
+  .aide { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; margin: 0; padding: 0; background: #fff; font-size: 12.5px; }
+  .aide-imprimer, .aide-sommaire { display: none; }
+  .aide-etape, .aide-encadre, .aide-table tr, .aide-faq dt, .aide-faq dd, .aide-contact { break-inside: avoid; }
+  .aide-partie { break-before: auto; }
+  .aide * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>

@@ -47,6 +47,7 @@ $dc exec app php artisan invoiceshelf:install --admin-email=… --admin-password
 $dc exec app php artisan install:module Evenements 0.1.0
 $dc exec app php artisan install:module RendezVous 0.2.0
 $dc exec app php artisan install:module Demandes 0.2.0
+$dc exec app php artisan install:module Aide 0.1.0
 $dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
 ```
 

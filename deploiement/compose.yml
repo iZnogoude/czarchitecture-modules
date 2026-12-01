@@ -47,6 +47,7 @@ services:
       SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:?SITE_PUBLIC_URL manquant}
       NOTIFICATIONS_AGENCE_EMAIL: ${NOTIFICATIONS_AGENCE_EMAIL:?NOTIFICATIONS_AGENCE_EMAIL manquant}
       RDV_RAPPEL_HEURES: ${RDV_RAPPEL_HEURES:-}
+      AIDE_CONTACT: ${AIDE_CONTACT:-}
       N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?N8N_WEBHOOK_SECRET manquant}
       # Configuration par l'environnement seul : pas de .env dans l'image (racine en lecture seule).
       INVOICESHELF_DOTENV: "false"

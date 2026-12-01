@@ -34,6 +34,7 @@ cp .env.example .env        # puis remplir DB_PASSWORD et INSTALL_ADMIN_PASSWORD
 ./bo artisan install:module Evenements 0.1.0
 ./bo artisan install:module RendezVous 0.2.0
 ./bo artisan install:module Demandes 0.2.0
+./bo artisan install:module Aide 0.1.0
 ./bo n8n-importer           # workflow n8n des e-mails (../n8n), identifiant SMTP Mailpit
 ```
 
@@ -44,6 +45,7 @@ Modules :
 | `Evenements` | Journal des événements des autres modules (écrits dans la transaction de l'action), poussés à n8n par un webhook signé HMAC-SHA256, avec nouvelles tentatives (`evenements:livrer`, chaque minute) |
 | `RendezVous` | Créneaux ouverts par l'agence ; réservation depuis le site (`/api/public/creneaux`, `/api/public/reservations`) ; chevauchements et doubles réservations refusés par PostgreSQL (extension `btree_gist`, superutilisateur requis à l'installation) |
 | `Demandes` | Questionnaire de découverte et message court envoyés par le site (`/api/public/demandes`) ; liste et fiche lisible. La définition du questionnaire s'importe en base : `./bo artisan demandes:importer-questionnaire <site.json>` |
+| `Aide` | Guide d'utilisation (menu « Aide », en bas) : le site, la connexion, les écrans, les e-mails automatiques, une FAQ ; imprimable. Le contact affiché vient de `AIDE_CONTACT` (`GET /api/v1/aide/reglages`, membre connecté) |
 
 RendezVous ajoute le fichier calendrier, l'annulation par lien signé (`/api/public/reservations/{id}/consulter` et `/annuler`), l'annulation par l'agence et un rappel (`RDV_RAPPEL_HEURES`, désactivé tant qu'il est vide).
 
