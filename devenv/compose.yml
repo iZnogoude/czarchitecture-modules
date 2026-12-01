@@ -75,7 +75,7 @@ services:
   # n8n de dev : reçoit les événements (webhook signé) et envoie les e-mails par Mailpit.
   # Workflows versionnés dans ../n8n, importés par ./bo n8n-importer.
   n8n:
-    image: n8nio/n8n:2.46.7
+    image: n8nio/n8n:2.49.9@sha256:ad0b4e4601b7bdc1bcf21aa19532001536e6db37410854a5bd8558351f08eeea
     ports:
       - "127.0.0.1:8094:5678"
     environment:

@@ -116,7 +116,7 @@ services:
   # données des clients de l'agence ne passent pas par le n8n personnel de l'hébergeur.
   n8n:
     <<: *durcissement
-    image: n8nio/n8n:2.46.7
+    image: n8nio/n8n:2.49.9@sha256:ad0b4e4601b7bdc1bcf21aa19532001536e6db37410854a5bd8558351f08eeea
     environment:
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?N8N_ENCRYPTION_KEY manquant}
       GENERIC_TIMEZONE: Europe/Paris
