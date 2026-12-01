@@ -1,0 +1,19 @@
+Bonjour {{ .DisplayName }},
+
+Vous avez demandé à modifier la sécurité de votre compte sur {{ .Domain }} (par exemple
+enregistrer l'application qui génère vos codes de connexion).
+
+Voici votre code de vérification, à saisir dans la fenêtre ouverte dans votre navigateur :
+
+    {{ .OneTimeCode }}
+
+Ne le communiquez à personne.
+
+Vous n'êtes pas à l'origine de cette demande ? Votre mot de passe est peut-être connu de
+quelqu'un d'autre. Annulez ce code en ouvrant le lien ci-dessous, puis prévenez votre
+prestataire informatique :
+
+{{ .RevocationLinkURL }}
+
+--
+Demande faite depuis l'adresse {{ .RemoteIP }}.

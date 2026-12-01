@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Code de vérification</title></head>
+<body style="margin:0;padding:24px;background:#f4f2ee;font-family:Helvetica,Arial,sans-serif;color:#2b2b2b;">
+  <div style="max-width:520px;margin:0 auto;background:#ffffff;padding:32px;border-radius:6px;">
+    <p style="margin:0 0 16px;font-size:16px;">Bonjour {{ .DisplayName }},</p>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.5;">Vous avez demandé à modifier la sécurité de votre compte sur {{ .Domain }} (par exemple enregistrer l'application qui génère vos codes de connexion).</p>
+    <p style="margin:0 0 8px;font-size:15px;">Voici votre code de vérification, à saisir dans la fenêtre ouverte dans votre navigateur&nbsp;:</p>
+    <p style="margin:16px 0;padding:16px;background:#f4f2ee;text-align:center;font-family:Menlo,Consolas,monospace;font-size:28px;letter-spacing:6px;">{{ .OneTimeCode }}</p>
+    <p style="margin:0 0 24px;font-size:15px;">Ne le communiquez à personne.</p>
+    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#555;">Vous n'êtes pas à l'origine de cette demande&nbsp;? Votre mot de passe est peut-être connu de quelqu'un d'autre. Annulez ce code, puis prévenez votre prestataire informatique.</p>
+    <p style="margin:0 0 24px;font-size:14px;"><a href="{{ .RevocationLinkURL }}" style="color:#2b2b2b;">Annuler ce code</a></p>
+    <p style="margin:0;font-size:12px;color:#888;">Demande faite depuis l'adresse {{ .RemoteIP }}.</p>
+  </div>
+</body>
+</html>

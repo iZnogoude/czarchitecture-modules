@@ -137,6 +137,51 @@ services:
       - ../n8n:/workflows:ro
     networks: [interne]
 
+  # Double authentification devant le back-office : nginx-proxy-manager demande à
+  # Authelia, pour chaque requête vers gestion.<domaine>, si le visiteur est connecté.
+  # Le dossier AUTHELIA_PRIVE (sur le serveur, propriétaire 8000:8000, chmod 700) contient
+  # utilisateurs.yml et les trois secrets : voir README.md.
+  authelia:
+    <<: *durcissement
+    image: authelia/authelia:4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54
+    environment:
+      # Démarre en root le temps de donner /config au compte 8000, puis s'y cantonne.
+      PUID: "8000"
+      PGID: "8000"
+      X_AUTHELIA_CONFIG: /etc/authelia/configuration.yml
+      X_AUTHELIA_CONFIG_FILTERS: template
+      CZ_DOMAINE: ${AUTHELIA_DOMAINE:?AUTHELIA_DOMAINE manquant}
+      CZ_EMETTEUR_TOTP: ${AUTHELIA_EMETTEUR_TOTP:-CZArchitecture}
+      CZ_SMTP_ADRESSE: ${AUTHELIA_SMTP_ADRESSE:?AUTHELIA_SMTP_ADRESSE manquant}
+      CZ_SMTP_EXPEDITEUR: ${AUTHELIA_SMTP_EXPEDITEUR:?AUTHELIA_SMTP_EXPEDITEUR manquant}
+      CZ_SMTP_SANS_TLS: ${AUTHELIA_SMTP_SANS_TLS:-false}
+      AUTHELIA_SESSION_SECRET_FILE: /secrets/session
+      AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /secrets/chiffrement_stockage
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /secrets/jwt
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=16m
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]
+    volumes:
+      - ./authelia/configuration.yml:/etc/authelia/configuration.yml:ro
+      - ./authelia/gabarits:/etc/authelia/gabarits:ro
+      - ${AUTHELIA_PRIVE:?AUTHELIA_PRIVE manquant}:/secrets:ro
+      - authelia:/config
+      # Au démarrage, Authelia réécrit /app/.healthcheck.env pour le contrôle de santé de
+      # l'image ; un échec d'écriture (racine en lecture seule) l'empêche de démarrer.
+      # Ce fichier ne sert qu'à healthcheck.sh, remplacé plus bas : il part dans /dev/null.
+      - /dev/null:/app/.healthcheck.env
+    # Contrôle de santé propre à ce déploiement (portail servi sous /authelia).
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9091/authelia/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    # interne : courrier (Mailpit en recette) ; proxy : joint par nginx-proxy-manager.
+    networks: [interne, proxy]
+
   # Recette seulement (profil « recette ») : tous les e-mails y restent, rien ne part.
   mail:
     <<: *durcissement
@@ -156,3 +201,4 @@ volumes:
   stockage:
   pgdata:
   n8ndata:
+  authelia:

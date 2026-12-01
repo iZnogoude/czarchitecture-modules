@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sécurité de votre compte</title></head>
+<body style="margin:0;padding:24px;background:#f4f2ee;font-family:Helvetica,Arial,sans-serif;color:#2b2b2b;">
+  <div style="max-width:520px;margin:0 auto;background:#ffffff;padding:32px;border-radius:6px;">
+    <p style="margin:0 0 16px;font-size:16px;">Bonjour {{ .DisplayName }},</p>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.5;">
+    {{- if eq .Title "Second Factor Method Added" -}}
+      Un moyen de connexion en deux étapes vient d'être ajouté à votre compte.
+    {{- else if eq .Title "Second Factor Method Removed" -}}
+      Un moyen de connexion en deux étapes vient d'être retiré de votre compte.
+    {{- else if eq .Title "Password changed successfully" -}}
+      Le mot de passe de votre compte vient d'être modifié.
+    {{- else -}}
+      Un changement de sécurité vient d'avoir lieu sur votre compte ({{ .Title }}).
+    {{- end -}}
+    </p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.5;">Si c'est vous, il n'y a rien à faire. Sinon, prévenez sans attendre votre prestataire informatique.</p>
+    <p style="margin:0;font-size:12px;color:#888;">Action faite depuis l'adresse {{ .RemoteIP }}.</p>
+  </div>
+</body>
+</html>

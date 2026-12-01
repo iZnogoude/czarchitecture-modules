@@ -1,0 +1,95 @@
+# Authelia : double authentification devant le back-office (gestion.<domaine>).
+# Fichier public, sans aucun secret : les secrets et la liste des comptes vivent sur le
+# serveur, dans le dossier monté sur /secrets (voir compose.yml et README.md).
+# Les valeurs qui changent entre le banc et le serveur viennent de l'environnement
+# ({{ env "…" }}, filtre « template » activé dans compose.yml).
+
+theme: auto
+
+server:
+  # Portail servi sous /authelia du sous-domaine du back-office : aucun DNS en plus.
+  address: 'tcp://:9091/authelia'
+
+log:
+  level: info
+
+totp:
+  issuer: '{{ env "CZ_EMETTEUR_TOTP" }}'
+  algorithm: SHA1
+  digits: 6
+  period: 30
+
+# Seule la double authentification par application (TOTP) est proposée.
+webauthn:
+  disable: true
+duo_api:
+  disable: true
+
+authentication_backend:
+  # Pas de réinitialisation par e-mail : un mot de passe perdu se refait sur le serveur.
+  password_reset:
+    disable: true
+  # La liste des comptes est en lecture seule : un mot de passe se change sur le serveur
+  # (nouveau compte par ajouter-compte.sh après retrait de l'ancien).
+  password_change:
+    disable: true
+  file:
+    path: /secrets/utilisateurs.yml
+    watch: false
+    password:
+      algorithm: argon2
+
+access_control:
+  default_policy: deny
+  rules:
+    # Laissés ouverts, chacun ayant sa propre protection :
+    #   /api/public/*            appels du site public (CORS, limites par IP)
+    #   /customer/(invoices|estimates|payments)/*
+    #                            liens des devis, factures et reçus envoyés aux clients
+    #                            par e-mail (jeton unique dans l'adresse)
+    #   /build/*, /favicons/*,   fichiers statiques de l'application et de nos modules
+    #   /modules/(scripts|styles)/*   (code public), dont la page de ces liens a besoin
+    - domain: '{{ env "CZ_DOMAINE" }}'
+      resources:
+        - '^/api/public/'
+        - '^/customer/(invoices|estimates|payments)/'
+        - '^/build/'
+        - '^/favicons/'
+        - '^/modules/(scripts|styles)/'
+      policy: bypass
+    - domain: '{{ env "CZ_DOMAINE" }}'
+      policy: two_factor
+
+session:
+  name: cz_authelia
+  same_site: lax
+  inactivity: 2h
+  expiration: 12h
+  remember_me: 30d
+  cookies:
+    - domain: '{{ env "CZ_DOMAINE" }}'
+      authelia_url: 'https://{{ env "CZ_DOMAINE" }}/authelia'
+      default_redirection_url: 'https://{{ env "CZ_DOMAINE" }}/'
+
+# Après 5 échecs en 10 minutes, le compte est bloqué 30 minutes.
+regulation:
+  max_retries: 5
+  find_time: 10m
+  ban_time: 30m
+
+storage:
+  local:
+    path: /config/authelia.sqlite3
+
+# E-mails d'Authelia (code de vérification avant d'enregistrer l'application TOTP).
+# Recette : Mailpit (smtp://mail:1025, sans TLS). Production : le SMTP de l'agence ; son
+# identifiant passe par AUTHELIA_NOTIFIER_SMTP_USERNAME et son mot de passe par le fichier
+# /secrets/smtp_mot_de_passe (AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE).
+notifier:
+  # E-mails en français (gabarits/) ; sujet fixe, le titre d'Authelia étant en anglais.
+  template_path: /etc/authelia/gabarits
+  smtp:
+    subject: 'CZArchitecture — sécurité de votre compte'
+    address: '{{ env "CZ_SMTP_ADRESSE" }}'
+    sender: '{{ env "CZ_SMTP_EXPEDITEUR" }}'
+    disable_require_tls: {{ env "CZ_SMTP_SANS_TLS" }}

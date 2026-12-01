@@ -6,7 +6,7 @@ Production (et recette) du back-office sur un serveur Docker, derrière un rever
 | Fichier | Rôle |
 |---|---|
 | `Dockerfile` | Image officielle d'InvoiceShelf épinglée par empreinte + nos modules (sans tests), préparée pour une racine en lecture seule |
-| `compose.yml` | Projet `czarchitecture-prod` : `app` (cœur + planificateur intégré), `db` (PostgreSQL 18.7), `n8n` dédié, `mail` (Mailpit, profil `recette`) |
+| `compose.yml` | Projet `czarchitecture-prod` : `app` (cœur + planificateur intégré), `db` (PostgreSQL 18.7), `n8n` dédié, `authelia` (double authentification), `mail` (Mailpit, profil `recette`) |
 | `initdb/` | Premier démarrage de PostgreSQL : rôle ordinaire propriétaire de la base (jamais le superutilisateur) |
 | `.env.example` | Modèle du `.env`, créé et rempli **sur le serveur** (secrets générés là-bas, `chmod 600`) |
 | `local/` | Banc local : faux nginx-proxy-manager, visiteurs simulés, vérification de l'adresse IP |
@@ -61,6 +61,51 @@ $dc exec n8n n8n publish:workflow --id=czEvenementsBO01
 $dc restart n8n
 ```
 
+## Authelia (double authentification)
+
+Tout `gestion.<domaine>` passe par Authelia (mot de passe + application TOTP), sauf :
+`/api/public/*` (site public), `/customer/(invoices|estimates|payments)/*` (liens des
+devis, factures et reçus envoyés aux clients, protégés par leur jeton) et les fichiers
+statiques `/build/*`, `/favicons/*`, `/modules/(scripts|styles)/*` (code public). Règles : `authelia/configuration.yml`.
+
+| Fichier | Rôle |
+|---|---|
+| `authelia/configuration.yml` | Configuration publique, sans secret (valeurs du serveur par l'environnement) |
+| `authelia/preparer.sh` | Crée le dossier privé et les trois secrets (jamais affichés, jamais remplacés) |
+| `authelia/gabarits/` | E-mails d'Authelia en français (code de vérification, alerte de sécurité) |
+| `authelia/ajouter-compte.sh` | Ajoute un compte ; le mot de passe est tapé deux fois, sans écho |
+| `npm/gestion-avance.conf` | Bloc à coller dans l'onglet « Advanced » de l'hôte `gestion` de nginx-proxy-manager |
+
+Sur le serveur, depuis `deploiement/` (le dossier privé est hors du dépôt) :
+
+```bash
+authelia/preparer.sh <dossier privé>
+authelia/ajouter-compte.sh <dossier privé> <identifiant> <e-mail> "<Nom>"
+$dc up -d authelia                           # puis $dc restart authelia après chaque nouveau compte
+```
+
+Dans nginx-proxy-manager, hôte `gestion.<domaine>` : scheme `http`, Forward Hostname
+`czarchitecture-prod-app-1`, port `8080`, Block Common Exploits, certificat Let's Encrypt
+avec Force SSL et HTTP/2 ; onglet « Advanced » : le contenu de `npm/gestion-avance.conf`.
+
+À la première connexion, la personne enregistre son application TOTP : Authelia lui envoie
+d'abord un code par e-mail (en recette, il arrive dans Mailpit). Authelia limite les
+demandes répétées de ce code (attente de quelques minutes).
+
+Points notables :
+- Le préfixe `AUTHELIA_` est réservé à Authelia : nos valeurs passent par `CZ_*` dans le
+  conteneur (filtre `template`).
+- La racine est en lecture seule : `/app/.healthcheck.env`, qu'Authelia réécrit au
+  démarrage et sans lequel il refuse de démarrer, est redirigé vers `/dev/null` ; le
+  contrôle de santé est redéfini dans `compose.yml`.
+- Pas de changement ni de réinitialisation de mot de passe dans Authelia (liste des comptes
+  en lecture seule) : pour changer un mot de passe, retirer le compte de `utilisateurs.yml`
+  puis le recréer avec `ajouter-compte.sh`.
+- Réinitialiser le TOTP d'une personne (téléphone perdu) :
+  `$dc exec --user 8000:8000 authelia authelia storage user totp delete <identifiant> --config /etc/authelia/configuration.yml`
+- SMTP de production avec identifiant : ajouter `AUTHELIA_NOTIFIER_SMTP_USERNAME` et
+  `AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE=/secrets/smtp_mot_de_passe` au service.
+
 ## Mise à jour
 
 Nouvelle valeur de `VERSION_BO`, puis `$dc up -d --build`. Au démarrage, l'image lance les
@@ -70,7 +115,11 @@ migrations (cœur et modules activés) et reconstruit ses caches.
 
 Reproduit la production sur un poste, sans rien publier. Le back-office est sur
 http://localhost:8095, le site sur http://localhost:8096, n8n sur 8097 et Mailpit sur 8098
-(tous sur 127.0.0.1).
+(tous sur 127.0.0.1). https://gestion.czarchitecture.localhost (port 443, certificat
+autosigné) reproduit l'hôte NPM avec Authelia ; compte de test `agence-test`, mot de passe
+dans `local/authelia-test.txt`. Pour s'y connecter au back-office, relancer `app` avec
+`APP_URL=https://gestion.czarchitecture.localhost SESSION_SECURE_COOKIE=true` devant la
+commande compose.
 
 ```bash
 local/preparer.sh <dépôt du site>            # .env locaux, secrets générés, jamais commités

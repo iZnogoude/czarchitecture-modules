@@ -1,6 +1,10 @@
 devenv/.env
 deploiement/.env
 deploiement/local/.env
+deploiement/local/certs/
+deploiement/local/authelia-prive/
+deploiement/local/authelia-test.txt
+deploiement/local/bo-admin-test.txt
 **/vendor/
 **/node_modules/
 **/bundle/

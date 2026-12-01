@@ -1,0 +1,17 @@
+Bonjour {{ .DisplayName }},
+
+{{ if eq .Title "Second Factor Method Added" -}}
+Un moyen de connexion en deux étapes vient d'être ajouté à votre compte.
+{{- else if eq .Title "Second Factor Method Removed" -}}
+Un moyen de connexion en deux étapes vient d'être retiré de votre compte.
+{{- else if eq .Title "Password changed successfully" -}}
+Le mot de passe de votre compte vient d'être modifié.
+{{- else -}}
+Un changement de sécurité vient d'avoir lieu sur votre compte ({{ .Title }}).
+{{- end }}
+
+Si c'est vous, il n'y a rien à faire. Sinon, prévenez sans attendre votre prestataire
+informatique.
+
+--
+Action faite depuis l'adresse {{ .RemoteIP }}.
