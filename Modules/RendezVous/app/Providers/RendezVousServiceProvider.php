@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\RendezVous\Providers;
 
+use Illuminate\Console\Scheduling\Schedule;
 use InvoiceShelf\Modules\Registry;
 use InvoiceShelf\Modules\Support\ModuleServiceProvider;
 use Modules\RendezVous\Console\CreerCreneauxExemple;
+use Modules\RendezVous\Console\NoterRappels;
 
 /**
  * Créneaux de rendez-vous et réservations depuis le site public.
@@ -42,7 +44,11 @@ class RendezVousServiceProvider extends ModuleServiceProvider
         $this->loadRoutesFrom($chemin.'/routes/api.php');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([CreerCreneauxExemple::class]);
+            $this->commands([CreerCreneauxExemple::class, NoterRappels::class]);
         }
+
+        $this->callAfterResolving(Schedule::class, function (Schedule $planning): void {
+            $planning->command('rendez-vous:rappels')->everyFiveMinutes()->withoutOverlapping();
+        });
     }
 }

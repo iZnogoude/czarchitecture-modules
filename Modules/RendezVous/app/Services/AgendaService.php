@@ -23,6 +23,11 @@ final class AgendaService
     /** Code PostgreSQL d'une contrainte d'unicité violée (créneau déjà réservé). */
     private const VIOLATION_UNICITE = '23505';
 
+    public function __construct(
+        private readonly Notifications $notifications,
+        private readonly LiensReservation $liens,
+    ) {}
+
     public function fuseau(): string
     {
         return (string) config('rendezvous.fuseau');
@@ -115,7 +120,11 @@ final class AgendaService
             throw RefusRendezVous::creneauReserve();
         }
 
-        $creneau->delete();
+        // Les réservations annulées du créneau partent avec lui.
+        DB::transaction(function () use ($creneau): void {
+            Reservation::query()->where('creneau_id', $creneau->id)->whereNotNull('annulee_le')->delete();
+            $creneau->delete();
+        });
     }
 
     /**
@@ -140,16 +149,23 @@ final class AgendaService
         }
 
         try {
-            $reservation = DB::transaction(fn (): Reservation => Reservation::query()->create([
-                'company_id' => $companyId,
-                'creneau_id' => $creneau->id,
-                'type' => $donnees['type'],
-                'nom' => $donnees['nom'],
-                'email' => $donnees['email'],
-                'telephone' => $donnees['telephone'],
-                'message' => $donnees['message'] ?? null,
-                'consentement_le' => CarbonImmutable::now(),
-            ]));
+            // La réservation et son événement (e-mails) sont enregistrés ensemble.
+            $reservation = DB::transaction(function () use ($companyId, $creneau, $donnees): Reservation {
+                $reservation = Reservation::query()->create([
+                    'company_id' => $companyId,
+                    'creneau_id' => $creneau->id,
+                    'type' => $donnees['type'],
+                    'nom' => $donnees['nom'],
+                    'email' => $donnees['email'],
+                    'telephone' => $donnees['telephone'],
+                    'message' => $donnees['message'] ?? null,
+                    'consentement_le' => CarbonImmutable::now(),
+                ])->setRelation('creneau', $creneau);
+
+                $this->notifications->reserve($reservation);
+
+                return $reservation;
+            });
         } catch (QueryException $exception) {
             // Deux visiteurs au même instant : l'index unique tranche, le second reçoit un 409.
             if ($exception->getCode() === self::VIOLATION_UNICITE) {
@@ -159,7 +175,111 @@ final class AgendaService
             throw $exception;
         }
 
-        return $reservation->setRelation('creneau', $creneau);
+        return $reservation;
+    }
+
+    /**
+     * Réservation désignée par un lien d'annulation : identifiant public et jeton signé.
+     * Inconnue ou jeton faux : même refus, pour ne rien révéler.
+     */
+    public function reservationDuLien(int $companyId, string $publicId, string $jeton): Reservation
+    {
+        $reservation = Reservation::query()->with('creneau')
+            ->where('company_id', $companyId)->where('public_id', $publicId)->first();
+
+        if ($reservation === null || ! $this->liens->valide($reservation, $jeton)) {
+            throw RefusRendezVous::reservationIntrouvable();
+        }
+
+        return $reservation;
+    }
+
+    public function annulable(Reservation $reservation): bool
+    {
+        return $reservation->annulee_le === null && $reservation->creneau->debut->greaterThan(CarbonImmutable::now());
+    }
+
+    /**
+     * Annule une réservation (par le visiteur via son lien, ou par l'agence). Le
+     * créneau redevient libre ; l'événement prévient l'autre partie.
+     *
+     * @param  'visiteur'|'agence'  $par
+     */
+    public function annuler(Reservation $reservation, string $par): Reservation
+    {
+        return DB::transaction(function () use ($reservation, $par): Reservation {
+            // Verrou : deux annulations simultanées ne produisent qu'un seul événement.
+            $actuelle = Reservation::query()->whereKey($reservation->id)->lockForUpdate()->firstOrFail()
+                ->setRelation('creneau', $reservation->creneau);
+
+            if ($actuelle->annulee_le !== null) {
+                throw RefusRendezVous::dejaAnnule();
+            }
+
+            if (! $this->annulable($actuelle)) {
+                throw RefusRendezVous::tropTardPourAnnuler();
+            }
+
+            $actuelle->annulee_le = CarbonImmutable::now();
+            $actuelle->annulee_par = $par;
+            $actuelle->save();
+
+            $this->notifications->annule($actuelle, $par);
+
+            return $actuelle;
+        });
+    }
+
+    /** Réservation active ou annulée d'une société, pour l'écran de l'agence. */
+    public function reservationDeLaSociete(int $companyId, string $publicId): Reservation
+    {
+        return Reservation::query()->with('creneau')
+            ->where('company_id', $companyId)->where('public_id', $publicId)->firstOrFail();
+    }
+
+    /**
+     * Note les rappels dus : rendez-vous non annulés commençant dans le délai réglé.
+     * Une réservation faite dans ce délai n'en reçoit pas (sa confirmation est récente).
+     * Sans délai réglé, rien. Rend le nombre de rappels notés.
+     */
+    public function noterRappels(): int
+    {
+        $heures = config('rendezvous.rappel_heures');
+        if ($heures === null) {
+            return 0;
+        }
+
+        $maintenant = CarbonImmutable::now();
+        $nombre = 0;
+
+        $candidates = Reservation::query()
+            ->select('rdv_reservations.*')
+            ->join('rdv_creneaux', 'rdv_creneaux.id', '=', 'rdv_reservations.creneau_id')
+            ->whereNull('rdv_reservations.annulee_le')
+            ->whereNull('rdv_reservations.rappel_envoye_le')
+            ->where('rdv_creneaux.debut', '>', $maintenant)
+            ->where('rdv_creneaux.debut', '<=', $maintenant->addHours((int) $heures))
+            ->whereRaw('rdv_reservations.created_at <= rdv_creneaux.debut - make_interval(hours => ?)', [(int) $heures])
+            ->pluck('rdv_reservations.id');
+
+        foreach ($candidates as $id) {
+            $nombre += DB::transaction(function () use ($id): int {
+                $reservation = Reservation::query()->with('creneau')->whereKey($id)
+                    ->whereNull('rappel_envoye_le')->whereNull('annulee_le')->lockForUpdate()->first();
+
+                if ($reservation === null) {
+                    return 0;
+                }
+
+                $reservation->rappel_envoye_le = CarbonImmutable::now();
+                $reservation->save();
+                $this->notifications->rappel($reservation);
+
+                return 1;
+            });
+        }
+
+        return $nombre;
     }
 
     /** Date au format du contrat : ISO 8601 avec le décalage du fuseau de l'agence. */

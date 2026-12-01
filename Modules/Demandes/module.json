@@ -16,7 +16,7 @@
     "requires": {},
     "schema_version": 2,
     "slug": "demandes",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "AGPL-3.0-only",
     "compatibility": {
         "invoiceshelf": ">=3.0.0-alpha.17 <4.0.0",
@@ -26,7 +26,9 @@
             "ext-json"
         ]
     },
-    "module_dependencies": {},
+    "module_dependencies": {
+        "evenements": "^0.1.0"
+    },
     "migration_policy": "reversible",
     "uninstall": {
         "data_cleanup": "Modules\\Demandes\\Lifecycle\\DataCleanup"

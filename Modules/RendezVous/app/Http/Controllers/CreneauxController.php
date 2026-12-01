@@ -63,6 +63,18 @@ final class CreneauxController extends Controller
         return response()->noContent();
     }
 
+    /** L'agence annule un rendez-vous ; le visiteur est prévenu par e-mail. */
+    public function annulerReservation(Request $request, string $id): JsonResponse
+    {
+        try {
+            $this->agenda->annuler($this->agenda->reservationDeLaSociete($this->societe($request), $id), 'agence');
+        } catch (RefusRendezVous $refus) {
+            return response()->json(['message' => $refus->getMessage()], $refus->statut);
+        }
+
+        return response()->json(['annule' => true]);
+    }
+
     private function societe(Request $request): int
     {
         return (int) $request->header('company');

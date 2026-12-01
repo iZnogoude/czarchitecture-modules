@@ -13,6 +13,7 @@ use function Pest\Laravel\postJson;
 use function Pest\Laravel\travelTo;
 
 require_once __DIR__.'/../../../.partage-tests/amorce.php';
+require_once __DIR__.'/../../../.partage-tests/n8n.php';
 require_once __DIR__.'/../outils.php';
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -113,3 +114,35 @@ it('limite les envois à 20 par heure et par adresse IP (429)', function () {
     travelTo(new DateTimeImmutable('2027-01-11T09:45:00+01:00'));
     postJson('/api/public/demandes', dem_message())->assertStatus(429);
 });
+
+it("prévient n8n de la demande reçue, réponses lisibles, pour le récapitulatif et l'agence", function () {
+    config(['demandes.agence_email' => 'agence@example.test']);
+    dem_importer_questionnaire($this->societe);
+    cz_brancher_n8n();
+
+    $id = postJson('/api/public/demandes', dem_questionnaire())->assertCreated()->json('id');
+
+    $envois = cz_envois_n8n('demande.recue');
+    expect($envois)->toHaveCount(1);
+    $donnees = $envois[0]['donnees'];
+    expect($donnees['agence']['email'])->toBe('agence@example.test')
+        ->and($donnees['url_backoffice'])->toEndWith('/admin/modules/demandes/liste')
+        ->and($donnees['demande'])->toMatchArray([
+            'id' => $id,
+            'source' => 'questionnaire',
+            'source_libelle' => 'Questionnaire de découverte',
+            'parcours' => 'particulier',
+            'recue_le' => '2027-01-11T09:00:00+01:00',
+            'recue_texte' => 'lundi 11 janvier 2027 à 9 h 00',
+            'contact' => ['nom' => 'Martin', 'prenom' => 'Camille', 'email' => 'camille@example.test', 'telephone' => '06 00 00 00 00'],
+        ])
+        ->and($donnees['demande']['reponses'][0])->toBe(['question' => 'Vous êtes ?', 'reponse' => 'Un particulier']);
+});
+
+it("ne prévient personne quand le champ piège est rempli", function () {
+    cz_brancher_n8n();
+    postJson('/api/public/demandes', dem_message(['site_web' => 'https://spam.example']))->assertCreated();
+
+    expect(cz_envois_n8n())->toBe([]);
+});
+

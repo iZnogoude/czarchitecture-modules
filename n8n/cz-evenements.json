@@ -1,0 +1,271 @@
+{
+  "name": "CZ — Événements du back-office",
+  "nodes": [
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000001",
+      "name": "Webhook événements",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "c2a7d6f4-1d2b-4a59-8f0e-5b1c3e7a9d01",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cz-evenements",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000002",
+      "name": "Vérifier la signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Why Code: HMAC-SHA256 sur le corps brut, comparaison à temps constant, fenêtre de 5 min.",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Why Code: la signature HMAC-SHA256 se calcule sur le corps BRUT (octets reçus), avec une\n// comparaison à temps constant et une fenêtre de 5 minutes : aucun nœud natif ne fait les trois.\nconst crypto = require('crypto');\nconst entree = $input.first();\nconst signature = entree.json.headers?.['x-cz-signature'] ?? '';\nconst secret = $env.CZ_WEBHOOK_SECRET ?? '';\n\nlet corps = '';\ntry {\n  corps = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch (e) {\n  corps = '';\n}\n\nconst m = /^t=(\\d+),v1=([0-9a-f]{64})$/.exec(signature);\nlet raison = '';\nif (!secret) raison = 'secret absent côté n8n';\nelse if (!m) raison = 'signature absente ou mal formée';\nelse if (Math.abs(Date.now() / 1000 - Number(m[1])) > 300) raison = 'signature trop ancienne';\nelse {\n  const attendu = crypto.createHmac('sha256', secret).update(`${m[1]}.${corps}`).digest();\n  const recu = Buffer.from(m[2], 'hex');\n  if (recu.length !== attendu.length || !crypto.timingSafeEqual(recu, attendu)) raison = 'signature invalide';\n}\n\nif (raison) return [{ json: { valide: false, raison } }];\nreturn [{ json: { valide: true, evenement: JSON.parse(corps) } }];\n"
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000003",
+      "name": "Signature valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5b0c1e2a-0001-4c3d-8e9f-000000000001",
+              "leftValue": "={{ $json.valide }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000004",
+      "name": "Refuser (401)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        460
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, raison: $json.raison }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000005",
+      "name": "Rédiger les e-mails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "notes": "Why Code: 4 types d'événement, 1 à 2 e-mails chacun, pièce jointe .ics ; remplace un Switch et une dizaine de nœuds.",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Why Code: un seul nœud rédige les 1 à 2 e-mails de chacun des 4 types d'événement, avec le\n// fichier calendrier en pièce jointe ; il remplace un Switch et une dizaine de nœuds Set/Convert.\n// Textes à valider par John. Rien d'inventé : lieu du présentiel « à définir », pas de délai promis.\nconst e = $input.first().json.evenement;\nconst d = e.donnees;\nconst de = $env.CZ_EMAIL_EXPEDITEUR;\nconst mails = [];\nconst ajouter = (a, sujet, texte, ics = null) => { if (a) mails.push({ a, sujet, texte, ics }); };\n\nif (e.type.startsWith('rendez-vous.')) {\n  const r = d.rendez_vous;\n  const agence = d.agence.nom;\n  const quand = `${r.debut_texte} (${r.duree_minutes} min) · ${r.type_libelle}`;\n  const lieu = r.type === 'presentiel' ? \"\\nLe lieu du rendez-vous sera défini avec l'agence.\" : '';\n  const coordonnees = `Nom : ${r.nom}\\nE-mail : ${r.email}\\nTéléphone : ${r.telephone}` + (r.message ? `\\nMessage : ${r.message}` : '');\n\n  if (e.type === 'rendez-vous.reserve') {\n    ajouter(r.email, `Votre rendez-vous du ${r.debut_texte}`,\n      `Bonjour ${r.nom},\\n\\nVotre rendez-vous avec ${agence} est confirmé :\\n${quand}${lieu}\\n\\n`\n      + `Le fichier joint permet de l'ajouter à votre agenda.\\n\\n`\n      + `Pour annuler ce rendez-vous ou en choisir un autre :\\n${d.lien_annulation}\\n\\n${agence}`, d.ics_visiteur);\n    ajouter(d.agence.email, `Nouveau rendez-vous : ${r.nom}, ${r.debut_texte}`,\n      `Un rendez-vous a été réservé sur le site :\\n${quand}\\n\\n${coordonnees}`, d.ics_agence);\n  } else if (e.type === 'rendez-vous.annule' && d.par === 'visiteur') {\n    ajouter(r.email, `Annulation de votre rendez-vous du ${r.debut_texte}`,\n      `Bonjour ${r.nom},\\n\\nVotre rendez-vous du ${r.debut_texte} est bien annulé.\\n\\n`\n      + `Pour choisir un autre créneau :\\n${d.lien_nouveau_rendez_vous}\\n\\n${agence}`, d.ics_visiteur);\n    ajouter(d.agence.email, `Rendez-vous annulé : ${r.nom}, ${r.debut_texte}`,\n      `${r.nom} a annulé son rendez-vous :\\n${quand}\\n\\nLe créneau est de nouveau proposé sur le site.\\n\\n${coordonnees}`, d.ics_agence);\n  } else if (e.type === 'rendez-vous.annule') {\n    ajouter(r.email, `Annulation de votre rendez-vous du ${r.debut_texte}`,\n      `Bonjour ${r.nom},\\n\\nL'agence a annulé votre rendez-vous du ${r.debut_texte}.\\n\\n`\n      + `Pour choisir un autre créneau :\\n${d.lien_nouveau_rendez_vous}\\n\\n${agence}`, d.ics_visiteur);\n  } else if (e.type === 'rendez-vous.rappel') {\n    ajouter(r.email, `Rappel : votre rendez-vous du ${r.debut_texte}`,\n      `Bonjour ${r.nom},\\n\\nPour rappel, votre rendez-vous avec ${agence} :\\n${quand}${lieu}\\n\\n`\n      + `Pour l'annuler ou en choisir un autre :\\n${d.lien_annulation}\\n\\n${agence}`, d.ics_visiteur);\n  }\n} else if (e.type === 'demande.recue') {\n  const q = d.demande;\n  const c = q.contact;\n  const agence = d.agence.nom;\n  const nom = [c.prenom, c.nom].filter(Boolean).join(' ');\n  const reponses = q.reponses.map((x) => `- ${x.question}\\n  ${x.reponse}`).join('\\n');\n  ajouter(c.email, 'Votre demande a bien été reçue',\n    `Bonjour ${nom},\\n\\n${agence} a bien reçu votre demande du ${q.recue_texte}.\\n\\n`\n    + `Récapitulatif :\\n${reponses}\\n\\n`\n    + `Ce récapitulatif n'est ni un devis ni un engagement contractuel.\\n\\n${agence}`);\n  ajouter(d.agence.email, `Nouvelle demande : ${nom} (${q.source_libelle})`,\n    `Demande reçue le ${q.recue_texte}.\\n\\nNom : ${nom}\\nE-mail : ${c.email}\\nTéléphone : ${c.telephone}\\n\\n`\n    + `${reponses}\\n\\nFiche dans le back-office : ${d.url_backoffice}`);\n}\n\nconst sorties = [];\nfor (const m of mails) {\n  const item = {\n    json: { envoyer: true, de, a: m.a, sujet: m.sujet, texte: m.texte, piece_jointe: m.ics ? 'calendrier' : '' },\n    pairedItem: { item: 0 },\n  };\n  if (m.ics) {\n    item.binary = { calendrier: await this.helpers.prepareBinaryData(Buffer.from(m.ics, 'utf8'), 'rendez-vous.ics', 'text/calendar') };\n  }\n  sorties.push(item);\n}\n\n// Aucun e-mail (adresse de l'agence absente, type inconnu) : on répond quand même OK.\nreturn sorties.length ? sorties : [{ json: { envoyer: false, type: e.type }, pairedItem: { item: 0 } }];\n"
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000006",
+      "name": "Des e-mails à envoyer ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5b0c1e2a-0001-4c3d-8e9f-000000000002",
+              "leftValue": "={{ $json.envoyer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000007",
+      "name": "Envoyer l'e-mail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        100
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "czSmtpMailpitDev",
+          "name": "SMTP Mailpit (dev)"
+        }
+      },
+      "parameters": {
+        "fromEmail": "={{ $json.de }}",
+        "toEmail": "={{ $json.a }}",
+        "subject": "={{ $json.sujet }}",
+        "emailFormat": "text",
+        "text": "={{ $json.texte }}",
+        "options": {
+          "appendAttribution": false,
+          "attachments": "={{ $json.piece_jointe }}"
+        }
+      }
+    },
+    {
+      "id": "8a0f3c2e-0001-4b6e-9a1d-000000000008",
+      "name": "Répondre OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook événements": {
+      "main": [
+        [
+          {
+            "node": "Vérifier la signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier la signature": {
+      "main": [
+        [
+          {
+            "node": "Signature valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature valide ?": {
+      "main": [
+        [
+          {
+            "node": "Rédiger les e-mails",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refuser (401)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rédiger les e-mails": {
+      "main": [
+        [
+          {
+            "node": "Des e-mails à envoyer ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Des e-mails à envoyer ?": {
+      "main": [
+        [
+          {
+            "node": "Envoyer l'e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Répondre OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer l'e-mail": {
+      "main": [
+        [
+          {
+            "node": "Répondre OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "active": false,
+  "id": "czEvenementsBO01"
+}

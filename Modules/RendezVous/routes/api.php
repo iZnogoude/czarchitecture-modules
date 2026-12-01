@@ -20,6 +20,15 @@ Route::prefix('api/public')->middleware(['api'])->group(function (): void {
     Route::post('reservations', [SitePublicController::class, 'reserver'])
         ->middleware([LimiteSitePublic::class.':envoi', ChampPiege::class])
         ->name('rendez-vous.public.reservations');
+
+    // Lien d'annulation reçu par e-mail (jeton signé dans le corps).
+    Route::post('reservations/{id}/consulter', [SitePublicController::class, 'consulter'])
+        ->middleware(LimiteSitePublic::class.':lecture')
+        ->name('rendez-vous.public.reservations.consulter');
+
+    Route::post('reservations/{id}/annuler', [SitePublicController::class, 'annuler'])
+        ->middleware(LimiteSitePublic::class.':envoi')
+        ->name('rendez-vous.public.reservations.annuler');
 });
 
 /*
@@ -32,4 +41,5 @@ Route::prefix('api/v1/rendez-vous')
         Route::get('creneaux', [CreneauxController::class, 'index'])->name('rendez-vous.creneaux.index');
         Route::post('creneaux', [CreneauxController::class, 'store'])->name('rendez-vous.creneaux.store');
         Route::delete('creneaux/{id}', [CreneauxController::class, 'destroy'])->name('rendez-vous.creneaux.destroy');
+        Route::post('reservations/{id}/annulation', [CreneauxController::class, 'annulerReservation'])->name('rendez-vous.reservations.annuler');
     });

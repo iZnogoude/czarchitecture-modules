@@ -51,6 +51,21 @@ final class RefusRendezVous extends RuntimeException
         return new self(409, 'conflict', 'Ce créneau est réservé : annulez la réservation avant de le supprimer.');
     }
 
+    public static function reservationIntrouvable(): self
+    {
+        return new self(404, 'not_found', 'Rendez-vous introuvable : le lien est incomplet ou invalide.');
+    }
+
+    public static function dejaAnnule(): self
+    {
+        return new self(409, 'conflict', 'Ce rendez-vous est déjà annulé.');
+    }
+
+    public static function tropTardPourAnnuler(): self
+    {
+        return new self(409, 'conflict', 'Ce rendez-vous a déjà commencé : il ne peut plus être annulé en ligne.');
+    }
+
     /** @return array<string, string> */
     public function details(): array
     {

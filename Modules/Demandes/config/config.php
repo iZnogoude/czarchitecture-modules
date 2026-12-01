@@ -7,6 +7,9 @@ return [
      */
     'societe' => (int) env('SITE_PUBLIC_COMPANY_ID', 1),
 
+    /* Adresse de l'agence qui reçoit les notifications (vide : aucune notification à l'agence). */
+    'agence_email' => env('NOTIFICATIONS_AGENCE_EMAIL'),
+
     /* Fuseau des dates montrées à l'architecte. */
     'fuseau' => env('SITE_PUBLIC_TIMEZONE', 'Europe/Paris'),
 

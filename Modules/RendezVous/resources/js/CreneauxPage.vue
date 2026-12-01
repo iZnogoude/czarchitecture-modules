@@ -31,6 +31,13 @@
                     :aria-label="`Supprimer le créneau du ${libelleJour(c.debut)} à ${heure(c.debut)}`"
                     @click="supprimer(c)"
                   >Supprimer</button>
+                  <button
+                    v-if="c.reservation && !c.passe"
+                    type="button"
+                    class="rdv-lien"
+                    :aria-label="`Annuler le rendez-vous de ${c.reservation.nom} du ${libelleJour(c.debut)} à ${heure(c.debut)}`"
+                    @click="annuler(c)"
+                  >Annuler le rendez-vous</button>
                 </div>
                 <dl v-if="c.reservation" class="rdv-details">
                   <dt>Nom</dt><dd>{{ c.reservation.nom }}</dd>
@@ -172,6 +179,19 @@ async function supprimer(c) {
     await charger()
   } catch (e) {
     props.notifier('error', premierMessage(e, 'Le créneau n\'a pas pu être supprimé.'))
+  }
+}
+
+async function annuler(c) {
+  const question = `Annuler le rendez-vous de ${c.reservation.nom} du ${libelleJour(c.debut)} à ${heure(c.debut)} ?\n`
+    + 'La personne sera prévenue par e-mail et le créneau redeviendra libre.'
+  if (!window.confirm(question)) return
+  try {
+    await props.client.post(`/api/v1/rendez-vous/reservations/${c.reservation.id}/annulation`)
+    props.notifier('success', 'Rendez-vous annulé : la personne est prévenue par e-mail.')
+    await charger()
+  } catch (e) {
+    props.notifier('error', premierMessage(e, 'Le rendez-vous n\'a pas pu être annulé.'))
   }
 }
 

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "czSmtpMailpitDev",
+    "name": "SMTP Mailpit (dev)",
+    "type": "smtp",
+    "data": {
+      "user": "",
+      "password": "",
+      "host": "mail",
+      "port": 1025,
+      "secure": false,
+      "disableStartTls": true
+    }
+  }
+]

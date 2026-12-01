@@ -7,7 +7,7 @@ dc() { docker compose --env-file .env -f compose.yml "$@"; }
 base_de_tests() { grep -E '^TEST_DB_DATABASE=' .env | cut -d= -f2; }
 
 case "${1:-aide}" in
-  demarrer)  dc up -d --build php web db mail ;;
+  demarrer)  dc up -d --build php scheduler web db mail n8n ;;
   arreter)   dc stop ;;
   journaux)  dc logs -f --tail=100 ;;
   shell)     dc exec php bash ;;
@@ -16,14 +16,22 @@ case "${1:-aide}" in
   front)     dc run --rm front ;;
   front-modules) dc run --rm front-modules ;;
   installer) dc exec php php artisan invoiceshelf:install --no-interaction ;;
+  # Workflows n8n versionnés (../n8n) : identifiant SMTP de dev, workflow, publication.
+  n8n-importer)
+             dc exec n8n n8n import:credentials --input=/workflows/identifiants-dev.json
+             dc exec n8n n8n import:workflow --input=/workflows/cz-evenements.json
+             dc exec n8n n8n publish:workflow --id=czEvenementsBO01
+             dc restart n8n ;;
   # Tests sur PostgreSQL, dans la base de tests dédiée (jamais la base de dev).
-  # Les réglages propres à notre instance de dev (langue, installation sans assistant)
-  # sont retirés : les tests du cœur supposent l'anglais et aucune variable INSTALL_*.
+  # Les réglages propres à notre instance de dev (langue, installation sans assistant,
+  # webhook n8n : aucun test ne doit joindre le vrai n8n) sont retirés : les tests du cœur supposent l'anglais et aucune variable INSTALL_*.
   tests)     shift; dc exec -e APP_ENV=testing -e DB_DATABASE="$(base_de_tests)" php \
                env -u INSTALL_ADMIN_EMAIL -u INSTALL_ADMIN_PASSWORD -u INSTALL_ADMIN_NAME \
                    -u INSTALL_COMPANY_NAME -u INSTALL_CURRENCY -u INSTALL_TIMEZONE \
                    -u INSTALL_LANGUAGE -u INSTALL_DATE_FORMAT -u INSTALL_FISCAL_YEAR \
+                   -u N8N_WEBHOOK_EVENEMENTS -u N8N_WEBHOOK_SECRET -u NOTIFICATIONS_AGENCE_EMAIL \
+                   -u SITE_PUBLIC_URL -u RDV_RAPPEL_HEURES \
                    APP_LOCALE=en APP_NAME=InvoiceShelf \
                php artisan test "$@" ;;
-  *) echo "Commandes : demarrer arreter journaux shell composer artisan front installer tests" ;;
+  *) echo "Commandes : demarrer arreter journaux shell composer artisan front front-modules installer n8n-importer tests" ;;
 esac

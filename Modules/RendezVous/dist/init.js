@@ -1,48 +1,48 @@
-const { Fragment: e, computed: t, createBlock: n, createCommentVNode: r, createElementBlock: i, createElementVNode: a, createTextVNode: ee, createVNode: o, defineComponent: s, h: c, normalizeClass: te, onMounted: l, openBlock: u, reactive: ne, ref: d, renderList: f, resolveComponent: p, toDisplayString: m, vModelCheckbox: re, vModelSelect: ie, vModelText: h, withCtx: ae, withDirectives: g, withModifiers: oe } = window.__invoiceshelf_vue;
+const { Fragment: e, computed: t, createBlock: n, createCommentVNode: r, createElementBlock: i, createElementVNode: a, createTextVNode: ee, createVNode: te, defineComponent: o, h: s, normalizeClass: c, onMounted: l, openBlock: u, reactive: ne, ref: d, renderList: f, resolveComponent: p, toDisplayString: m, vModelCheckbox: h, vModelSelect: re, vModelText: g, withCtx: ie, withDirectives: _, withModifiers: ae } = window.__invoiceshelf_vue;
 // \0plugin-vue:export-helper
-var _ = (e, t) => {
+var v = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, se = { class: "rdv" }, ce = {
+}, oe = { class: "rdv" }, se = {
 	class: "rdv-carte",
 	"aria-labelledby": "rdv-semaine"
-}, v = { class: "rdv-entete" }, y = {
+}, ce = { class: "rdv-entete" }, le = {
 	id: "rdv-semaine",
 	class: "rdv-titre"
-}, b = {
+}, ue = {
 	key: 0,
 	class: "rdv-discret"
-}, le = {
+}, de = {
 	key: 1,
 	class: "rdv-erreur",
 	role: "alert"
-}, ue = {
+}, fe = {
 	key: 2,
 	class: "rdv-jours"
-}, de = { class: "rdv-jour-titre" }, fe = {
+}, pe = { class: "rdv-jour-titre" }, me = {
 	key: 0,
 	class: "rdv-discret"
-}, pe = {
+}, he = {
 	key: 1,
 	class: "rdv-creneaux"
-}, x = { class: "rdv-ligne" }, S = { class: "rdv-heure" }, C = {
+}, y = { class: "rdv-ligne" }, b = { class: "rdv-heure" }, x = {
 	key: 0,
 	class: "rdv-etat"
-}, w = {
+}, S = {
 	key: 1,
 	class: "rdv-etat rdv-discret"
-}, T = ["aria-label", "onClick"], E = {
+}, C = ["aria-label", "onClick"], w = ["aria-label", "onClick"], T = {
 	key: 0,
 	class: "rdv-details"
-}, D = ["href"], O = ["href"], k = { class: "rdv-message" }, A = {
+}, E = ["href"], D = ["href"], O = { class: "rdv-message" }, k = {
 	class: "rdv-carte",
 	"aria-labelledby": "rdv-ajout"
-}, j = { class: "rdv-champ" }, M = { class: "rdv-champ" }, N = { class: "rdv-champ" }, P = ["value"], F = { class: "rdv-champ" }, me = ["value"], I = {
+}, A = { class: "rdv-champ" }, j = { class: "rdv-champ" }, M = { class: "rdv-champ" }, N = ["value"], P = { class: "rdv-champ" }, F = ["value"], I = {
 	key: 0,
 	class: "rdv-erreur",
 	role: "alert"
-}, L = ["disabled"], R = "Europe/Paris", z = /*#__PURE__*/ _({
+}, L = ["disabled"], R = "Europe/Paris", z = /*#__PURE__*/ v({
 	__name: "CreneauxPage",
 	props: {
 		client: {
@@ -54,8 +54,8 @@ var _ = (e, t) => {
 			required: !0
 		}
 	},
-	setup(s) {
-		let c = s, _ = {
+	setup(o) {
+		let s = o, v = {
 			telephone: "Téléphone",
 			visio: "Visio",
 			presentiel: "Présentiel"
@@ -70,11 +70,11 @@ var _ = (e, t) => {
 			heure: "09:00",
 			duree: 60,
 			types: ["telephone", "visio"]
-		}), he = t(() => Array.from({ length: 7 }, (e, t) => {
+		}), ge = t(() => Array.from({ length: 7 }, (e, t) => {
 			let n = J(B.value, t);
 			return {
 				date: n,
-				creneaux: V.value.filter((e) => ge(e.debut) === n)
+				creneaux: V.value.filter((e) => _e(e.debut) === n)
 			};
 		}));
 		function q(e) {
@@ -85,7 +85,7 @@ var _ = (e, t) => {
 			let n = /* @__PURE__ */ new Date(`${e}T00:00:00Z`);
 			return n.setUTCDate(n.getUTCDate() + t), n.toISOString().slice(0, 10);
 		}
-		function ge(e) {
+		function _e(e) {
 			return new Intl.DateTimeFormat("fr-CA", {
 				timeZone: R,
 				year: "numeric",
@@ -116,7 +116,7 @@ var _ = (e, t) => {
 		async function Q() {
 			H.value = !0, U.value = "";
 			try {
-				let { data: e } = await c.client.get("/api/v1/rendez-vous/creneaux", { params: {
+				let { data: e } = await s.client.get("/api/v1/rendez-vous/creneaux", { params: {
 					du: B.value,
 					au: J(B.value, 6)
 				} });
@@ -130,17 +130,17 @@ var _ = (e, t) => {
 		function $(e) {
 			B.value = J(B.value, e), Q();
 		}
-		async function _e() {
+		async function ve() {
 			if (W.value = "", !K.date || !K.heure) W.value = "Indiquez la date et l'heure de début.";
 			else if (K.types.length === 0) W.value = "Cochez au moins un type de rendez-vous.";
 			else {
 				G.value = !0;
 				try {
-					await c.client.post("/api/v1/rendez-vous/creneaux", {
+					await s.client.post("/api/v1/rendez-vous/creneaux", {
 						debut: `${K.date}T${K.heure}`,
 						duree: K.duree,
 						types: K.types
-					}), c.notifier("success", "Créneau ouvert."), B.value = q(/* @__PURE__ */ new Date(`${K.date}T12:00:00`)), await Q();
+					}), s.notifier("success", "Créneau ouvert."), B.value = q(/* @__PURE__ */ new Date(`${K.date}T12:00:00`)), await Q();
 				} catch (e) {
 					W.value = Z(e, "Le créneau n'a pas pu être ouvert.");
 				} finally {
@@ -148,97 +148,112 @@ var _ = (e, t) => {
 				}
 			}
 		}
-		async function ve(e) {
+		async function ye(e) {
 			if (window.confirm(`Supprimer le créneau du ${Y(e.debut)} à ${X(e.debut)} ?`)) try {
-				await c.client.delete(`/api/v1/rendez-vous/creneaux/${e.id}`), c.notifier("success", "Créneau supprimé."), await Q();
+				await s.client.delete(`/api/v1/rendez-vous/creneaux/${e.id}`), s.notifier("success", "Créneau supprimé."), await Q();
 			} catch (e) {
-				c.notifier("error", Z(e, "Le créneau n'a pas pu être supprimé."));
+				s.notifier("error", Z(e, "Le créneau n'a pas pu être supprimé."));
 			}
 		}
-		return l(Q), (t, s) => {
-			let c = p("BasePageHeader"), l = p("BasePage");
+		async function be(e) {
+			let t = `Annuler le rendez-vous de ${e.reservation.nom} du ${Y(e.debut)} à ${X(e.debut)} ?\nLa personne sera prévenue par e-mail et le créneau redeviendra libre.`;
+			if (window.confirm(t)) try {
+				await s.client.post(`/api/v1/rendez-vous/reservations/${e.reservation.id}/annulation`), s.notifier("success", "Rendez-vous annulé : la personne est prévenue par e-mail."), await Q();
+			} catch (e) {
+				s.notifier("error", Z(e, "Le rendez-vous n'a pas pu être annulé."));
+			}
+		}
+		return l(Q), (t, o) => {
+			let s = p("BasePageHeader"), l = p("BasePage");
 			return u(), n(l, null, {
-				default: ae(() => [o(c, { title: "Rendez-vous" }), a("div", se, [a("section", ce, [a("header", v, [
+				default: ie(() => [te(s, { title: "Rendez-vous" }), a("div", oe, [a("section", se, [a("header", ce, [
 					a("button", {
 						type: "button",
 						class: "rdv-bouton",
-						onClick: s[0] ||= (e) => $(-7)
+						onClick: o[0] ||= (e) => $(-7)
 					}, "← Semaine précédente"),
-					a("h2", y, "Semaine du " + m(Y(B.value)), 1),
+					a("h2", le, "Semaine du " + m(Y(B.value)), 1),
 					a("button", {
 						type: "button",
 						class: "rdv-bouton",
-						onClick: s[1] ||= (e) => $(7)
+						onClick: o[1] ||= (e) => $(7)
 					}, "Semaine suivante →")
-				]), H.value ? (u(), i("p", b, "Chargement…")) : U.value ? (u(), i("p", le, m(U.value), 1)) : (u(), i("ol", ue, [(u(!0), i(e, null, f(he.value, (t) => (u(), i("li", {
+				]), H.value ? (u(), i("p", ue, "Chargement…")) : U.value ? (u(), i("p", de, m(U.value), 1)) : (u(), i("ol", fe, [(u(!0), i(e, null, f(ge.value, (t) => (u(), i("li", {
 					key: t.date,
 					class: "rdv-jour"
-				}, [a("h3", de, m(Y(t.date)), 1), t.creneaux.length === 0 ? (u(), i("p", fe, "Aucun créneau.")) : (u(), i("ul", pe, [(u(!0), i(e, null, f(t.creneaux, (t) => (u(), i("li", {
+				}, [a("h3", pe, m(Y(t.date)), 1), t.creneaux.length === 0 ? (u(), i("p", me, "Aucun créneau.")) : (u(), i("ul", he, [(u(!0), i(e, null, f(t.creneaux, (t) => (u(), i("li", {
 					key: t.id,
-					class: te(["rdv-creneau", {
+					class: c(["rdv-creneau", {
 						"rdv-reserve": t.reservation,
 						"rdv-passe": t.passe
 					}])
-				}, [a("div", x, [
-					a("span", S, m(X(t.debut)) + " – " + m(X(t.fin)), 1),
+				}, [a("div", y, [
+					a("span", b, m(X(t.debut)) + " – " + m(X(t.fin)), 1),
 					(u(!0), i(e, null, f(t.types, (e) => (u(), i("span", {
 						key: e,
 						class: "rdv-pastille"
-					}, m(_[e]), 1))), 128)),
-					t.reservation ? (u(), i("span", C, "Réservé · " + m(_[t.reservation.type]), 1)) : t.passe ? (u(), i("span", w, "Passé")) : r("", !0),
+					}, m(v[e]), 1))), 128)),
+					t.reservation ? (u(), i("span", x, "Réservé · " + m(v[t.reservation.type]), 1)) : t.passe ? (u(), i("span", S, "Passé")) : r("", !0),
 					!t.reservation && !t.passe ? (u(), i("button", {
 						key: 2,
 						type: "button",
 						class: "rdv-lien",
 						"aria-label": `Supprimer le créneau du ${Y(t.debut)} à ${X(t.debut)}`,
-						onClick: (e) => ve(t)
-					}, "Supprimer", 8, T)) : r("", !0)
-				]), t.reservation ? (u(), i("dl", E, [
-					s[7] ||= a("dt", null, "Nom", -1),
+						onClick: (e) => ye(t)
+					}, "Supprimer", 8, C)) : r("", !0),
+					t.reservation && !t.passe ? (u(), i("button", {
+						key: 3,
+						type: "button",
+						class: "rdv-lien",
+						"aria-label": `Annuler le rendez-vous de ${t.reservation.nom} du ${Y(t.debut)} à ${X(t.debut)}`,
+						onClick: (e) => be(t)
+					}, "Annuler le rendez-vous", 8, w)) : r("", !0)
+				]), t.reservation ? (u(), i("dl", T, [
+					o[7] ||= a("dt", null, "Nom", -1),
 					a("dd", null, m(t.reservation.nom), 1),
-					s[8] ||= a("dt", null, "E-mail", -1),
-					a("dd", null, [a("a", { href: `mailto:${t.reservation.email}` }, m(t.reservation.email), 9, D)]),
-					s[9] ||= a("dt", null, "Téléphone", -1),
-					a("dd", null, [a("a", { href: `tel:${t.reservation.telephone}` }, m(t.reservation.telephone), 9, O)]),
-					t.reservation.message ? (u(), i(e, { key: 0 }, [s[6] ||= a("dt", null, "Message", -1), a("dd", k, m(t.reservation.message), 1)], 64)) : r("", !0),
-					s[10] ||= a("dt", null, "Réservé le", -1),
+					o[8] ||= a("dt", null, "E-mail", -1),
+					a("dd", null, [a("a", { href: `mailto:${t.reservation.email}` }, m(t.reservation.email), 9, E)]),
+					o[9] ||= a("dt", null, "Téléphone", -1),
+					a("dd", null, [a("a", { href: `tel:${t.reservation.telephone}` }, m(t.reservation.telephone), 9, D)]),
+					t.reservation.message ? (u(), i(e, { key: 0 }, [o[6] ||= a("dt", null, "Message", -1), a("dd", O, m(t.reservation.message), 1)], 64)) : r("", !0),
+					o[10] ||= a("dt", null, "Réservé le", -1),
 					a("dd", null, m(Y(t.reservation.reservee_le)) + " à " + m(X(t.reservation.reservee_le)), 1)
-				])) : r("", !0)], 2))), 128))]))]))), 128))]))]), a("section", A, [s[15] ||= a("h2", {
+				])) : r("", !0)], 2))), 128))]))]))), 128))]))]), a("section", k, [o[15] ||= a("h2", {
 					id: "rdv-ajout",
 					class: "rdv-titre"
 				}, "Ouvrir un créneau", -1), a("form", {
 					class: "rdv-formulaire",
 					novalidate: "",
-					onSubmit: oe(_e, ["prevent"])
+					onSubmit: ae(ve, ["prevent"])
 				}, [
-					a("label", j, [s[11] ||= a("span", null, "Date", -1), g(a("input", {
-						"onUpdate:modelValue": s[2] ||= (e) => K.date = e,
+					a("label", A, [o[11] ||= a("span", null, "Date", -1), _(a("input", {
+						"onUpdate:modelValue": o[2] ||= (e) => K.date = e,
 						type: "date",
 						required: ""
-					}, null, 512), [[h, K.date]])]),
-					a("label", M, [s[12] ||= a("span", null, "Heure de début", -1), g(a("input", {
-						"onUpdate:modelValue": s[3] ||= (e) => K.heure = e,
+					}, null, 512), [[g, K.date]])]),
+					a("label", j, [o[12] ||= a("span", null, "Heure de début", -1), _(a("input", {
+						"onUpdate:modelValue": o[3] ||= (e) => K.heure = e,
 						type: "time",
 						step: "900",
 						required: ""
-					}, null, 512), [[h, K.heure]])]),
-					a("label", N, [s[13] ||= a("span", null, "Durée", -1), g(a("select", { "onUpdate:modelValue": s[4] ||= (e) => K.duree = e }, [(u(), i(e, null, f(z, (e) => a("option", {
+					}, null, 512), [[g, K.heure]])]),
+					a("label", M, [o[13] ||= a("span", null, "Durée", -1), _(a("select", { "onUpdate:modelValue": o[4] ||= (e) => K.duree = e }, [(u(), i(e, null, f(z, (e) => a("option", {
 						key: e,
 						value: e
-					}, m(e) + " min", 9, P)), 64))], 512), [[
-						ie,
+					}, m(e) + " min", 9, N)), 64))], 512), [[
+						re,
 						K.duree,
 						void 0,
 						{ number: !0 }
 					]])]),
-					a("fieldset", F, [s[14] ||= a("legend", null, "Types proposés", -1), (u(), i(e, null, f(_, (e, t) => a("label", {
+					a("fieldset", P, [o[14] ||= a("legend", null, "Types proposés", -1), (u(), i(e, null, f(v, (e, t) => a("label", {
 						key: t,
 						class: "rdv-case"
-					}, [g(a("input", {
-						"onUpdate:modelValue": s[5] ||= (e) => K.types = e,
+					}, [_(a("input", {
+						"onUpdate:modelValue": o[5] ||= (e) => K.types = e,
 						type: "checkbox",
 						value: t
-					}, null, 8, me), [[re, K.types]]), ee(" " + m(e), 1)])), 64))]),
+					}, null, 8, F), [[h, K.types]]), ee(" " + m(e), 1)])), 64))]),
 					W.value ? (u(), i("p", I, m(W.value), 1)) : r("", !0),
 					a("button", {
 						type: "submit",
@@ -250,13 +265,13 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-be8a5056"]]), B = "rendez-vous";
+}, [["__scopeId", "data-v-ecae53cb"]]), B = "rendez-vous";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "creneaux",
 		module: B,
 		path: "creneaux",
-		component: s({ setup: (e, { attrs: t }) => () => c(z, {
+		component: o({ setup: (e, { attrs: t }) => () => s(z, {
 			...t,
 			client: n.client,
 			notifier: n.notify.bind(n)

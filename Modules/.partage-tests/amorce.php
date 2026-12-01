@@ -54,9 +54,12 @@ if (! function_exists('cz_reinitialiser_sequences')) {
         cz_reinitialiser_sequences();
         Artisan::call('db:seed', ['--class' => 'DatabaseSeeder', '--force' => true]);
 
-        $code = Artisan::call('install:module', ['module' => $module, 'version' => '0.0.0-test']);
-        if ($code !== 0) {
-            throw new RuntimeException("Installation du module {$module} impossible : ".Artisan::output());
+        // Les modules dont il dépend (module_dependencies) d'abord, comme en vrai.
+        foreach ([...cz_dependances($module), $module] as $aInstaller) {
+            $code = Artisan::call('install:module', ['module' => $aInstaller, 'version' => '0.0.0-test']);
+            if ($code !== 0) {
+                throw new RuntimeException("Installation du module {$aInstaller} impossible : ".Artisan::output());
+            }
         }
 
         // La console a été construite avant le démarrage du module : on la jette pour
@@ -67,6 +70,29 @@ if (! function_exists('cz_reinitialiser_sequences')) {
         $proprietaire = User::query()->where('role', 'super admin')->firstOrFail();
 
         return ['proprietaire' => $proprietaire, 'societe' => (int) $proprietaire->companies()->firstOrFail()->id];
+    }
+
+    /**
+     * Dossiers des modules dont dépend un module (champ `module_dependencies` de son
+     * module.json, par slug), dépendances des dépendances comprises.
+     *
+     * @return list<string>
+     */
+    function cz_dependances(string $module): array
+    {
+        $dossiers = [];
+        foreach (glob(base_path('Modules/*/module.json')) as $manifeste) {
+            $dossiers[json_decode((string) file_get_contents($manifeste), true)['slug'] ?? ''] = basename(dirname($manifeste));
+        }
+
+        $manifeste = json_decode((string) file_get_contents(base_path("Modules/{$module}/module.json")), true);
+        $resultat = [];
+        foreach (array_keys($manifeste['module_dependencies'] ?? []) as $slug) {
+            $dossier = $dossiers[$slug] ?? throw new RuntimeException("Module requis introuvable : {$slug}");
+            $resultat = [...$resultat, ...cz_dependances($dossier), $dossier];
+        }
+
+        return array_values(array_unique($resultat));
     }
 
     /** Un membre de la société sans aucun rôle, donc sans les permissions du module. */

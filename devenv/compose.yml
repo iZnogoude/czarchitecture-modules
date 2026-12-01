@@ -1,11 +1,12 @@
 # Environnement de développement du back-office CZArchitecture.
 # Le cœur (fork InvoiceShelf) est monté tel quel depuis ../../backoffice ; nos modules
 # depuis ../Modules. Rien n'est modifié dans le fork.
-# Ports locaux : 8092 (back-office), 8093 (Mailpit). La base n'est pas exposée.
+# Ports locaux : 8092 (back-office), 8093 (Mailpit), 8094 (n8n). La base n'est pas exposée.
 name: czarchitecture-bo
 
 services:
   php:
+    image: czarchitecture-bo-php:dev
     build:
       context: ../../backoffice
       dockerfile: docker/development/Dockerfile
@@ -20,6 +21,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks: [bo]
+
+  # Planificateur du cœur et des modules (envoi des événements, rappels…).
+  scheduler:
+    image: czarchitecture-bo-php:dev
+    env_file: .env
+    command: php artisan schedule:work
+    volumes:
+      - ../../backoffice:/var/www/html
+      - ../Modules:/var/www/html/Modules
+    depends_on: [php]
     networks: [bo]
 
   web:
@@ -58,6 +70,31 @@ services:
       - "127.0.0.1:8093:8025"
     networks: [bo]
 
+  # n8n de dev : reçoit les événements (webhook signé) et envoie les e-mails par Mailpit.
+  # Workflows versionnés dans ../n8n, importés par ./bo n8n-importer.
+  n8n:
+    image: n8nio/n8n:2.46.7
+    ports:
+      - "127.0.0.1:8094:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      WEBHOOK_URL: http://localhost:8094/
+      # Vérification de la signature dans un nœud Code : module crypto et secret partagé.
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_RUNNERS_ALLOWED_BUILT_IN_MODULES: crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      CZ_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET}
+      CZ_EMAIL_EXPEDITEUR: ${NOTIFICATIONS_EXPEDITEUR}
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ../n8n:/workflows:ro
+    networks: [bo]
+
   # Construction du front (Node 24 + pnpm épinglé par package.json), à la demande : ./bo front
   front:
     image: node:24-alpine
@@ -90,3 +127,4 @@ networks:
 
 volumes:
   pgdata:
+  n8ndata:

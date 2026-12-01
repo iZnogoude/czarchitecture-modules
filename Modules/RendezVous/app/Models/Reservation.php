@@ -21,7 +21,9 @@ use Illuminate\Support\Str;
  * @property string $telephone
  * @property string|null $message
  * @property \Illuminate\Support\Carbon $consentement_le
- * @property \Illuminate\Support\Carbon|null $annulee_le
+ * @property \Carbon\CarbonImmutable|null $annulee_le
+ * @property string|null $annulee_par
+ * @property \Carbon\CarbonImmutable|null $rappel_envoye_le
  */
 class Reservation extends Model
 {
@@ -37,6 +39,7 @@ class Reservation extends Model
         return [
             'consentement_le' => 'immutable_datetime',
             'annulee_le' => 'immutable_datetime',
+            'rappel_envoye_le' => 'immutable_datetime',
         ];
     }
 
