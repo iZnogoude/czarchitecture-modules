@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.6.0",
   "scripts": {
-    "build": "MODULE=RendezVous vite build && MODULE=Demandes vite build && MODULE=Aide vite build"
+    "build": "MODULE=RendezVous vite build && MODULE=Demandes vite build && MODULE=Aide vite build && MODULE=Session vite build"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.5",
