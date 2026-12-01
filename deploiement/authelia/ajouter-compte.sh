@@ -21,7 +21,9 @@ if [ -e "$fichier" ] && grep -q "^  $identifiant:$" "$fichier"; then
 fi
 
 if [ -t 0 ]; then
-  sortie=$(docker run --rm -it "$image" authelia crypto hash generate argon2 | tr -d '\r')
+  # L'invite d'Authelia doit rester visible : sa sortie est recopiée vers le terminal
+  # (tee /dev/tty) en même temps qu'elle est lue pour en extraire l'empreinte.
+  sortie=$(docker run --rm -it "$image" authelia crypto hash generate argon2 | tee /dev/tty | tr -d '\r')
 else
   mdp=$(cat)
   sortie=$(docker run --rm "$image" authelia crypto hash generate argon2 --password "$mdp")
