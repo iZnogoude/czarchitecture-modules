@@ -106,6 +106,34 @@ Points notables :
 - SMTP de production avec identifiant : ajouter `AUTHELIA_NOTIFIER_SMTP_USERNAME` et
   `AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE=/secrets/smtp_mot_de_passe` au service.
 
+## Sauvegarde et restauration
+
+À sauvegarder chaque nuit (la sauvegarde elle-même est celle de l'hébergeur) :
+
+| Donnée | Méthode |
+|---|---|
+| Base PostgreSQL (volume `pgdata`) | `docker exec czarchitecture-prod-db-1 pg_dump -U postgres -d czarchitecture -Fc`, gardé seulement si `pg_restore --list` le lit ; jamais de copie brute du volume |
+| Base n8n (`n8ndata/database.sqlite`) et base Authelia (`authelia/authelia.sqlite3`) | API de sauvegarde SQLite (source ouverte en lecture seule) + `PRAGMA integrity_check` |
+| Volume `stockage` | Copie, sans `framework/cache`, `framework/sessions`, `framework/views` (régénérés) |
+| Reste du volume `n8ndata` | Copie, sans la base vivante |
+| Dossier de déploiement, `.env`, dossier privé d'Authelia | Copie (secrets : la sauvegarde doit être chiffrée) |
+
+Restauration sur un serveur neuf, depuis `deploiement/` :
+
+```bash
+# 1. Remettre le dossier de déploiement, le .env et le dossier privé d'Authelia.
+# 2. Démarrer la base seule : l'initialisation recrée le rôle et la base vides.
+$dc up -d db
+# 3. Recharger le dump (propriétaire : le rôle de l'application).
+docker exec -i czarchitecture-prod-db-1 pg_restore -U postgres -d czarchitecture \
+    --no-owner --role=<APP_DB_USER> --exit-on-error < czarchitecture.dump
+# 4. Remettre les fichiers dans les volumes, conteneurs arrêtés (docker run --rm -v …) :
+#    stockage, dossier n8n + instantané renommé database.sqlite (propriétaire 1000:1000),
+#    instantané Authelia renommé authelia.sqlite3 (propriétaire 8000:8000).
+# 5. Tout démarrer.
+$dc up -d
+```
+
 ## Mise à jour
 
 Nouvelle valeur de `VERSION_BO`, puis `$dc up -d --build`. Au démarrage, l'image lance les
