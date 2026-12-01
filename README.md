@@ -1,0 +1,57 @@
+# czarchitecture-modules
+
+Modules [InvoiceShelf 3](https://github.com/InvoiceShelf/InvoiceShelf) du back-office d'une agence
+d'architecture : rendez-vous, demandes du site, projets, documents à workflows, portail des
+entreprises.
+
+Le cœur d'InvoiceShelf n'est pas modifié : ces modules passent par le SDK
+[`invoiceshelf/modules`](https://github.com/InvoiceShelf/modules). Licence AGPL-3.0-only.
+
+Ce dépôt ne contient **aucune donnée réelle ni aucun secret**. Les valeurs de développement vivent
+dans `devenv/.env`, qui n'est jamais commité.
+
+## Organisation
+
+| Dossier | Rôle |
+|---|---|
+| `Modules/` | Un dossier par module (`module.json`, code, migrations, tests), monté dans `Modules/` du cœur |
+| `devenv/` | Environnement de développement Docker : PHP 8.4, nginx, PostgreSQL 18, Mailpit |
+
+## Démarrer
+
+Prérequis : Docker et Docker Compose, et un clone du cœur à côté de ce dépôt (`../backoffice`).
+
+```bash
+cd devenv
+cp .env.example .env        # puis remplir DB_PASSWORD et INSTALL_ADMIN_PASSWORD
+./bo demarrer
+./bo composer install
+./bo artisan key:generate --show   # coller la valeur dans APP_KEY de .env, puis ./bo demarrer
+./bo front                  # construit le front (Node 24, pnpm)
+./bo installer              # installe InvoiceShelf sans assistant
+./bo front-modules          # construit les écrans des modules (dist/)
+./bo artisan install:module RendezVous 0.1.0
+./bo artisan install:module Demandes 0.1.0
+```
+
+Modules :
+
+| Module | Rôle |
+|---|---|
+| `RendezVous` | Créneaux ouverts par l'agence ; réservation depuis le site (`/api/public/creneaux`, `/api/public/reservations`) ; chevauchements et doubles réservations refusés par PostgreSQL (extension `btree_gist`, superutilisateur requis à l'installation) |
+| `Demandes` | Questionnaire de découverte et message court envoyés par le site (`/api/public/demandes`) ; liste et fiche lisible. La définition du questionnaire s'importe en base : `./bo artisan demandes:importer-questionnaire <site.json>` |
+
+Ces modules utilisent des fonctions propres à PostgreSQL : ils ne tournent pas sur MySQL ni SQLite.
+
+| Service | Adresse |
+|---|---|
+| Back-office | http://localhost:8092 |
+| Mailpit | http://localhost:8093 |
+
+## Tests
+
+```bash
+./bo tests Modules          # tests Pest des modules, sur PostgreSQL, dans la base de tests dédiée
+```
+
+Les tests vérifient l'API HTTP (réponses, droits, transitions), jamais l'intérieur du code.

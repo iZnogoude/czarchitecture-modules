@@ -1,0 +1,40 @@
+{
+    "name": "RendezVous",
+    "alias": "rendezvous",
+    "description": "Créneaux de rendez-vous et réservations depuis le site public.",
+    "keywords": [
+        "rendez-vous",
+        "créneaux",
+        "réservation"
+    ],
+    "priority": 0,
+    "providers": [
+        "Modules\\RendezVous\\Providers\\RendezVousServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": {},
+    "schema_version": 2,
+    "slug": "rendez-vous",
+    "version": "0.1.0",
+    "license": "AGPL-3.0-only",
+    "compatibility": {
+        "invoiceshelf": ">=3.0.0-alpha.17 <4.0.0",
+        "module_api": "^1.3.0",
+        "php": "^8.4.0",
+        "extensions": [
+            "ext-json",
+            "ext-pdo_pgsql"
+        ]
+    },
+    "module_dependencies": {},
+    "migration_policy": "reversible",
+    "uninstall": {
+        "data_cleanup": "Modules\\RendezVous\\Lifecycle\\DataCleanup"
+    },
+    "dependency_policy": "host-provided-only",
+    "assets": [
+        "dist/init.js",
+        "dist/style.css"
+    ]
+}

@@ -1,0 +1,30 @@
+{
+  "_note": "Questionnaire FICTIF, même forme que src/content/site.json du site. Aucune donnée réelle.",
+  "pageContact": {
+    "decouverte": {
+      "questions": [
+        { "id": "qui", "type": "un", "question": "Vous êtes ?", "options": [
+          { "v": "particulier", "libelle": "Un particulier", "parcours": "particulier" },
+          { "v": "pro", "libelle": "Une entreprise", "parcours": "pro" }
+        ] },
+        { "id": "lieu", "type": "champs", "question": "Où ?", "champs": [
+          { "id": "commune", "libelle": "Commune", "obligatoire": true },
+          { "id": "adresse", "libelle": "Adresse", "obligatoire": false }
+        ] },
+        { "id": "nature", "type": "plusieurs", "question": "Quel projet ?", "parcours": "particulier", "options": [
+          { "v": "extension", "libelle": "Extension" },
+          { "v": "renovation", "libelle": "Rénovation" }
+        ] },
+        { "id": "nature", "type": "plusieurs", "question": "Quel projet professionnel ?", "parcours": "pro", "options": [
+          { "v": "bureaux", "libelle": "Bureaux" }
+        ] },
+        { "id": "surfaceActuelle", "type": "surface", "question": "Surface actuelle ?", "inconnu": "Je ne sais pas" },
+        { "id": "budget", "type": "budget", "question": "Budget ?", "parcours": "particulier", "options": [
+          { "v": "moins50", "libelle": "Moins de 50 000 €" },
+          { "v": "exact", "libelle": "Montant précis" }
+        ] },
+        { "id": "contact", "type": "coordonnees", "question": "Vos coordonnées" }
+      ]
+    }
+  }
+}

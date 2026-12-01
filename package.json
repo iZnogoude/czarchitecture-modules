@@ -1,0 +1,14 @@
+{
+  "name": "czarchitecture-modules",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "build": "MODULE=RendezVous vite build && MODULE=Demandes vite build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.5",
+    "vite": "^8.0.5",
+    "vue": "^3.5.31"
+  }
+}

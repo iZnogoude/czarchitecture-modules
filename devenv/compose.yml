@@ -1,0 +1,92 @@
+# Environnement de développement du back-office CZArchitecture.
+# Le cœur (fork InvoiceShelf) est monté tel quel depuis ../../backoffice ; nos modules
+# depuis ../Modules. Rien n'est modifié dans le fork.
+# Ports locaux : 8092 (back-office), 8093 (Mailpit). La base n'est pas exposée.
+name: czarchitecture-bo
+
+services:
+  php:
+    build:
+      context: ../../backoffice
+      dockerfile: docker/development/Dockerfile
+      target: development
+      args:
+        UID: ${USRID:-1000}
+        GID: ${GRPID:-1000}
+    env_file: .env
+    volumes:
+      - ../../backoffice:/var/www/html
+      - ../Modules:/var/www/html/Modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [bo]
+
+  web:
+    image: nginx:stable-alpine
+    environment:
+      PHP_FPM_HOST: php:9000
+    ports:
+      - "127.0.0.1:8092:80"
+    volumes:
+      - ../../backoffice:/var/www/html:ro
+      - ../Modules:/var/www/html/Modules:ro
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on: [php]
+    networks: [bo]
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+      TEST_DB: ${TEST_DB_DATABASE}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [bo]
+
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8093:8025"
+    networks: [bo]
+
+  # Construction du front (Node 24 + pnpm épinglé par package.json), à la demande : ./bo front
+  front:
+    image: node:24-alpine
+    profiles: [outils]
+    user: "${USRID:-1000}:${GRPID:-1000}"
+    working_dir: /var/www/html
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      COREPACK_HOME: /tmp/corepack
+    volumes:
+      - ../../backoffice:/var/www/html
+    command: sh -c "corepack pnpm install --frozen-lockfile && corepack pnpm build"
+
+  # Construction du front de nos modules (Modules/*/dist), à la demande : ./bo front-modules
+  front-modules:
+    image: node:24-alpine
+    profiles: [outils]
+    user: "${USRID:-1000}:${GRPID:-1000}"
+    working_dir: /modules
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      COREPACK_HOME: /tmp/corepack
+      npm_config_store_dir: /tmp/pnpm-store
+    volumes:
+      - ..:/modules
+    command: sh -c "corepack pnpm install && corepack pnpm build"
+
+networks:
+  bo:
+
+volumes:
+  pgdata:

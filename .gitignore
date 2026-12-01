@@ -1,0 +1,6 @@
+devenv/.env
+**/vendor/
+**/node_modules/
+**/bundle/
+.phpunit.cache/
+/.pnpm-store/
