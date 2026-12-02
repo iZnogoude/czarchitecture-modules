@@ -206,6 +206,22 @@
             </ol>
           </div>
         </div>
+
+        <div class="aide-etape" style="--c: var(--bleu)">
+          <div class="aide-num"><BaseIcon name="KeyIcon" class="aide-icone" /></div>
+          <div>
+            <h3>Donner accès à l'espace client</h3>
+            <p>L'espace client est le site où votre client retrouve ses devis, factures et paiements, à vos couleurs. Il a sa propre adresse et sa propre connexion : le client ne voit jamais le back-office.</p>
+            <ol class="aide-parcours">
+              <li><strong>Clients</strong> → ouvrez la fiche du client → « Modifier ». Son <strong>e-mail</strong> doit être rempli : c'est son identifiant.</li>
+              <li>Dans « Accès au portail », activez l'interrupteur, puis choisissez un <strong>mot de passe provisoire</strong> (8 caractères au moins) et enregistrez.</li>
+              <li>Copiez l'<strong>« URL de connexion au portail client »</strong> affichée sur la fiche et envoyez-la au client par e-mail.</li>
+              <li>Donnez-lui le mot de passe provisoire <strong>à part</strong> (de vive voix, par téléphone), jamais dans le même e-mail. Il le remplace par le sien dans « Paramètres », une fois connecté.</li>
+            </ol>
+            <p>Les liens des devis et factures que vous envoyez par e-mail mènent aussi à l'espace client ; ils s'ouvrent sans mot de passe (lien personnel).</p>
+            <p>Quand vous envoyez un devis, le client peut y répondre dans son espace : encadré <strong>« Votre réponse »</strong>, boutons « Accepter le devis » ou « Refuser le devis ». Vous recevez alors une notification, et le statut du devis change dans « Devis ».</p>
+          </div>
+        </div>
       </section>
 
       <!-- 4. Les e-mails -->
@@ -268,6 +284,8 @@
           <dd>Elle a déjà été ouverte une fois. Elle reste dans la liste, rien n'est supprimé.</dd>
           <dt>Certains écrans sont en anglais.</dt>
           <dd>La connexion (« Welcome back ») est celle du logiciel, en anglais. Le reste du back-office est en français.</dd>
+          <dt>Un client n'arrive pas à se connecter à son espace.</dt>
+          <dd>Vérifiez sur sa fiche que l'accès au portail est activé et que l'e-mail est le bon. Après plusieurs essais ratés d'affilée, l'espace client le fait patienter une minute. S'il a oublié son mot de passe : donnez-lui-en un nouveau provisoire depuis sa fiche (le lien « Mot de passe oublié ? » de l'espace client marche aussi, mais son e-mail est pour l'instant en anglais).</dd>
           <dt>J'ai oublié un mot de passe, ou l'accès est bloqué.</dt>
           <dd>Après 5 erreurs, attendez 30 minutes. Pour un mot de passe oublié, utilisez le contact ci-dessous.</dd>
         </dl>

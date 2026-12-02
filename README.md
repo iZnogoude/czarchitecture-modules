@@ -34,8 +34,10 @@ cp .env.example .env        # puis remplir DB_PASSWORD et INSTALL_ADMIN_PASSWORD
 ./bo artisan install:module Evenements 0.1.0
 ./bo artisan install:module RendezVous 0.2.0
 ./bo artisan install:module Demandes 0.2.0
-./bo artisan install:module Aide 0.1.0
+./bo artisan install:module Aide 0.2.0
 ./bo artisan install:module Session 0.1.0
+./bo artisan install:module Charte 0.1.0
+./bo artisan install:module Devis 0.1.0
 ./bo n8n-importer           # workflow n8n des e-mails (../n8n), identifiant SMTP Mailpit
 ```
 
@@ -48,6 +50,8 @@ Modules :
 | `Demandes` | Questionnaire de découverte et message court envoyés par le site (`/api/public/demandes`) ; liste et fiche lisible. La définition du questionnaire s'importe en base : `./bo artisan demandes:importer-questionnaire <site.json>` |
 | `Aide` | Guide d'utilisation (menu « Aide », en bas) : le site, la connexion, les écrans, les e-mails automatiques, une FAQ ; imprimable. Le contact affiché vient de `AIDE_CONTACT` (`GET /api/v1/aide/reglages`, membre connecté) |
 | `Session` | Session perdue devant le portail d'authentification (proxy) : un appel d'API redirigé hors de `/api/` et reçu en HTML recharge la page, qui affiche alors la connexion du portail au lieu d'écrans cassés. Script seul ; tests `node --test Modules/Session/tests/js/*.test.mjs` |
+| `Charte` | Portail client aux couleurs de l'agence, sous `.theme-czarchitecture` (le back-office n'est pas touché) : couleurs, polices Montserrat et IBM Plex Mono intégrées (SIL OFL, `resources/fonts/`), angles droits, page de connexion remise en français. `charte:appliquer --logo=<fichier>` règle thème, titre et logo (SVG statique ou PNG, contrôlé avant publication) ; le logo de l'agence n'est pas dans ce dépôt. Tests `node --test Modules/Charte/tests/js/*.test.mjs` |
+| `Devis` | Réponse du client à un devis depuis le portail : le cœur (3.0.0-alpha.17) n'affiche ses boutons Accepter et Refuser que pour un brouillon, statut que le portail ne montre jamais. Encadré « Votre réponse » sur un devis envoyé ou consulté, avec confirmation, par l'API du portail du cœur ; s'efface si le cœur affiche ses propres boutons. À retirer quand le correctif sera publié en amont. Tests `node --test Modules/Devis/tests/js/*.test.mjs` |
 
 RendezVous ajoute le fichier calendrier, l'annulation par lien signé (`/api/public/reservations/{id}/consulter` et `/annuler`), l'annulation par l'agence et un rappel (`RDV_RAPPEL_HEURES`, désactivé tant qu'il est vide).
 

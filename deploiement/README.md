@@ -47,8 +47,10 @@ $dc exec app php artisan invoiceshelf:install --admin-email=… --admin-password
 $dc exec app php artisan install:module Evenements 0.1.0
 $dc exec app php artisan install:module RendezVous 0.2.0
 $dc exec app php artisan install:module Demandes 0.2.0
-$dc exec app php artisan install:module Aide 0.1.0
+$dc exec app php artisan install:module Aide 0.2.0
 $dc exec app php artisan install:module Session 0.1.0
+$dc exec app php artisan install:module Charte 0.1.0
+$dc exec app php artisan install:module Devis 0.1.0
 $dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
 ```
 
@@ -57,6 +59,12 @@ Questionnaire du site (la racine est en lecture seule : le fichier passe par `/t
 ```bash
 docker exec -i czarchitecture-prod-app-1 sh -c 'cat > /tmp/site.json' < <site>/src/content/site.json
 $dc exec app php artisan demandes:importer-questionnaire /tmp/site.json
+```
+
+Charte du portail client (logo de l'agence, gardé hors du dépôt ; SVG statique ou PNG) :
+
+```bash
+docker exec -i czarchitecture-prod-app-1 php artisan charte:appliquer --logo=- < <logo>.svg
 ```
 
 Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`cz-mail:1025`).
@@ -147,13 +155,33 @@ $dc up -d
 Nouvelle valeur de `VERSION_BO`, puis `$dc up -d --build`. Au démarrage, l'image lance les
 migrations (cœur et modules activés) et reconstruit ses caches.
 
+## Portail client (hôte à lui, sans Authelia)
+
+Les clients se connectent sur `portail.<domaine>` (`CUSTOMER_PORTAL_URL=https://portail.<domaine>`
+dans le `.env`). Cet hôte ne sert que le portail, les pages publiques des documents et leurs PDF :
+la connexion de l'équipe, le back-office et son API y répondent 404 (cœur, `RestrictPortalHost`),
+et les liens clients ouverts sur `gestion` y sont renvoyés (301). Le lien « Code source » du menu
+du client (AGPL) vise ce dépôt (`INVOICESHELF_SOURCE_URL`).
+
+Dans nginx-proxy-manager :
+- fichier `/data/nginx/custom/http_top.conf` (dossier de données de NPM) : le contenu de
+  `npm/portail-http.conf` (zones de limitation, noms `cz_*`), puis redémarrer NPM ;
+- hôte `portail.<domaine>` : scheme `http`, Forward Hostname `czarchitecture-prod-app-1`, port
+  `8080`, Block Common Exploits, certificat Let's Encrypt avec Force SSL et HTTP/2, **sans**
+  Authelia ; onglet « Advanced » : le contenu de `npm/portail-avance.conf`.
+
+Le cœur ne limite pas les essais de connexion des clients : NPM refuse (429) au-delà de
+5 essais d'affilée par adresse (puis un toutes les 12 s), et de 3 demandes de mot de passe
+oublié (puis une toutes les 30 s). Sous `/storage`, seul le dossier de la charte est servi.
+
 ## Banc local
 
 Reproduit la production sur un poste, sans rien publier. Le back-office est sur
 http://localhost:8095, le site sur http://localhost:8096, n8n sur 8097 et Mailpit sur 8098
 (tous sur 127.0.0.1). https://gestion.czarchitecture.localhost (port 443, certificat
 autosigné) reproduit l'hôte NPM avec Authelia ; compte de test `agence-test`, mot de passe
-dans `local/authelia-test.txt`. Pour s'y connecter au back-office, relancer `app` avec
+dans `local/authelia-test.txt`. https://portail.czarchitecture.localhost reproduit l'hôte
+du portail client (`CUSTOMER_PORTAL_URL` du `.env` local), avec les limites de NPM. Pour s'y connecter au back-office, relancer `app` avec
 `APP_URL=https://gestion.czarchitecture.localhost SESSION_SECURE_COOKIE=true` devant la
 commande compose.
 

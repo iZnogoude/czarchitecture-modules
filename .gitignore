@@ -5,6 +5,7 @@ deploiement/local/certs/
 deploiement/local/authelia-prive/
 deploiement/local/authelia-test.txt
 deploiement/local/bo-admin-test.txt
+deploiement/local/client-portail-test.txt
 **/vendor/
 **/node_modules/
 **/bundle/

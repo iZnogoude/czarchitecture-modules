@@ -1,0 +1,59 @@
+/*
+ * Encadré « Votre réponse » du portail client, avec les jetons de couleur du cœur :
+ * il suit le thème du portail (charte de l'agence comprise).
+ */
+.cz-devis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-default);
+  border-inline-start: 4px solid var(--color-primary-500);
+  border-radius: var(--radius-lg, 0.5rem);
+}
+.cz-devis h2 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--color-heading); }
+.cz-devis__texte p { margin: 2px 0 0; font-size: 0.875rem; color: var(--color-muted); }
+.cz-devis__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cz-devis__bouton {
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-heading);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md, 0.375rem);
+  cursor: pointer;
+}
+.cz-devis__bouton:hover { background: var(--color-hover); }
+.cz-devis__bouton--principal {
+  color: var(--color-on-primary);
+  background: var(--color-btn-primary);
+  border-color: var(--color-btn-primary);
+}
+.cz-devis__bouton--principal:hover { background: var(--color-btn-primary-hover); border-color: var(--color-btn-primary-hover); }
+.cz-devis__bouton:disabled { opacity: 0.6; cursor: wait; }
+.cz-devis__bouton:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cz-devis__erreur { flex-basis: 100%; margin: 0; font-size: 0.875rem; color: var(--color-alert-error-text); }
+
+.cz-devis-dialogue {
+  /* La remise à zéro du cœur (margin: 0) décentre les <dialog>. */
+  margin: auto;
+  inset: 0;
+  max-width: 26rem;
+  padding: 24px;
+  color: var(--color-body);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-default);
+  border-radius: var(--radius-lg, 0.5rem);
+}
+.cz-devis-dialogue::backdrop { background: var(--color-overlay); }
+.cz-devis-dialogue p { margin: 0 0 20px; color: var(--color-heading); }
+.cz-devis-dialogue form { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* Charte de l'agence : capitales espacées, comme ses autres boutons. */
+.theme-czarchitecture .cz-devis__bouton { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.theme-czarchitecture .cz-devis h2 { font-weight: 400; font-size: 18px; }

@@ -1,0 +1,271 @@
+/*
+ * Charte de l'agence sur le portail client. Tout est sous .theme-czarchitecture :
+ * le cœur ne pose cette classe sur <body> que sur les pages du portail
+ * (réglage customer_portal_theme, commande charte:appliquer). Le back-office n'est
+ * pas touché.
+ *
+ * Polices sous licence SIL OFL 1.1 (resources/fonts/LICENCE-*), intégrées à la
+ * feuille : le portail ne charge rien d'ailleurs.
+ */
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/montserrat-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+/* Jetons de couleur du cœur (resources/css/themes.css), redéfinis pour le portail.
+   Sur <body>, ils passent devant ceux de :root et du mode sombre : le portail reste
+   clair, comme le site. */
+.theme-czarchitecture {
+  --cz-ivoire: #F5F2EC; --cz-pierre: #D9CCB9; --cz-taupe: #8F7A65; --cz-gris: #77736B; --cz-anthracite: #49443E;
+  --cz-vert: #4F7A5A; --cz-vert-clair: #E3EDE5; --cz-ambre: #9A6418; --cz-ambre-clair: #FBF0DC;
+  --cz-bleu: #3E6A8A; --cz-bleu-clair: #E2ECF3; --cz-rouge: #A33A2C; --cz-rouge-clair: #F6E3DF;
+  --cz-filet: rgb(73 68 62 / 0.18);
+  --cz-texte: "CZ Montserrat", system-ui, sans-serif;
+  --cz-mono: "CZ Plex Mono", ui-monospace, monospace;
+
+  --font-base: var(--cz-texte);
+  --font-sans: var(--cz-texte);
+
+  /* Accent : du taupe (clair) à l'anthracite (foncé). */
+  --color-primary-50: #F7F4EF;
+  --color-primary-100: #EFE9E0;
+  --color-primary-200: #E2D8CA;
+  --color-primary-300: #CBBBA6;
+  --color-primary-400: #A99582;
+  --color-primary-500: #8F7A65;
+  --color-primary-600: #6F5F50;
+  --color-primary-700: #5A4F44;
+  --color-primary-800: #49443E;
+  --color-primary-900: #3A3632;
+  --color-primary-950: #26231F;
+  --color-on-primary: #F5F2EC;
+
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #FBF9F5;
+  --color-surface-tertiary: var(--cz-ivoire);
+  --color-surface-muted: #ECE6DC;
+
+  --color-heading: var(--cz-anthracite);
+  --color-body: var(--cz-anthracite);
+  --color-muted: var(--cz-gris);
+  --color-subtle: var(--cz-gris);
+
+  --color-line-light: #EEE9E1;
+  --color-line-default: var(--cz-filet);
+  --color-line-strong: #B9AE9F;
+  --color-control-border: #8A8378;
+
+  --color-hover: #F8F5F0;
+  --color-hover-strong: #F0EBE3;
+
+  --color-header-from: var(--cz-anthracite);
+  --color-header-to: var(--cz-taupe);
+  --color-chrome: var(--cz-anthracite);
+  --color-chrome-raised: #57514A;
+  --color-chrome-fg: var(--cz-ivoire);
+  --color-chrome-muted: var(--cz-pierre);
+  --color-chrome-accent: var(--cz-pierre);
+  --color-hero-from: var(--cz-anthracite);
+  --color-hero-to: var(--cz-taupe);
+
+  --glass-fill: #FFFFFF;
+  --glass-fill-strong: #FFFFFF;
+  --glass-highlight: #FFFFFF;
+  --glass-edge: var(--cz-filet);
+  --glass-bar: rgb(245 242 236 / 0.92);
+  --ambient-1: transparent;
+  --ambient-2: transparent;
+  --ambient-3: transparent;
+
+  --color-btn-primary: var(--cz-anthracite);
+  --color-btn-primary-hover: var(--cz-taupe);
+
+  /* Statuts : couleurs des fiches de l'agence (texte foncé sur teinte claire, 4,5:1). */
+  --color-status-green: var(--cz-vert);
+  --color-status-green-bg: var(--cz-vert-clair);
+  --color-status-yellow: var(--cz-ambre);
+  --color-status-yellow-bg: var(--cz-ambre-clair);
+  --color-status-red: var(--cz-rouge);
+  --color-status-red-bg: var(--cz-rouge-clair);
+  --color-status-blue: var(--cz-bleu);
+  --color-status-blue-bg: var(--cz-bleu-clair);
+  --color-status-purple: var(--cz-taupe);
+  --color-status-purple-bg: #EFE9E0;
+  --color-status-gray: var(--cz-gris);
+  --color-status-gray-bg: #EFEBE5;
+
+  --color-alert-warning-bg: var(--cz-ambre-clair);
+  --color-alert-warning-text: #7A4E12;
+  --color-alert-error-bg: var(--cz-rouge-clair);
+  --color-alert-error-text: #8A2F23;
+  --color-alert-success-bg: var(--cz-vert-clair);
+  --color-alert-success-text: #3F6448;
+  --color-alert-info-bg: var(--cz-bleu-clair);
+  --color-alert-info-text: #2F5571;
+
+  --color-focus: var(--cz-taupe);
+
+  /* Angles droits, comme sur le site. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --shadow-card: none;
+
+  color-scheme: light;
+  font-family: var(--cz-texte);
+  color: var(--cz-anthracite);
+  background-color: var(--cz-ivoire);
+  /* Trame de plan, très discrète (celle du site). */
+  background-image:
+    linear-gradient(rgb(143 122 101 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(143 122 101 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.theme-czarchitecture :focus-visible { outline: 2px solid var(--cz-taupe); outline-offset: 2px; }
+
+/* Les fonds pleins du cœur laissent voir la trame. */
+.theme-czarchitecture .bg-surface-tertiary { background-color: transparent; }
+
+/* Titres : Montserrat léger, comme le site. */
+.theme-czarchitecture h1,
+.theme-czarchitecture h2,
+.theme-czarchitecture h3 { font-weight: 300; letter-spacing: -0.01em; color: var(--cz-anthracite); }
+
+/* Libellés de champs et en-têtes de tableaux : IBM Plex Mono en capitales. */
+.theme-czarchitecture label,
+.theme-czarchitecture th {
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cz-gris);
+}
+.theme-czarchitecture label { color: var(--cz-anthracite); }
+/* Le cœur met l'intitulé des colonnes dans un élément à lui. */
+.theme-czarchitecture th * { text-transform: inherit; letter-spacing: inherit; font: inherit; }
+
+/* Champs : filet bas, fond ivoire (formulaires du site). */
+.theme-czarchitecture input[type="email"],
+.theme-czarchitecture input[type="password"],
+.theme-czarchitecture input[type="text"] {
+  background-color: var(--cz-ivoire);
+  border-width: 0 0 1px;
+  border-color: var(--cz-anthracite);
+  box-shadow: none;
+}
+
+/* Boutons : capitales espacées. */
+.theme-czarchitecture button[type="submit"],
+.theme-czarchitecture .bg-btn-primary {
+  font-family: var(--cz-texte);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Liens d'accent en taupe, soulignés. */
+.theme-czarchitecture a.text-primary-500 { color: var(--cz-taupe); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Connexion (mise en page « auth » du portail) ----------
+   Le logo (dessiné pour un fond blanc) et la carte forment un seul bloc blanc, avec
+   les repères de coupe du site aux angles. */
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl) { position: relative; }
+.theme-czarchitecture .max-w-md > .mb-10 {
+  margin-bottom: 0;
+  padding: 32px 32px 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--cz-filet);
+  border-bottom: 0;
+}
+.theme-czarchitecture .max-w-md > .mb-10 img { width: 150px; }
+.theme-czarchitecture .max-w-md > .mb-10 + .rounded-2xl {
+  border-color: var(--cz-filet);
+  border-top: 0;
+  box-shadow: none;
+}
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::before,
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--cz-taupe);
+  pointer-events: none;
+}
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::before { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::after { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
+.theme-czarchitecture .max-w-md > .rounded-2xl h1 { font-size: 26px; text-align: center; }
+.theme-czarchitecture .max-w-md > .rounded-2xl h1 + p {
+  text-align: center;
+  color: var(--cz-gris);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cz-filet);
+}
+
+/* ---------- Portail connecté ---------- */
+.theme-czarchitecture header.fixed {
+  height: 72px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: #FFFFFF;
+  border-color: var(--cz-filet);
+  box-shadow: none;
+}
+.theme-czarchitecture header.fixed img.h-6 { height: 52px; }
+.theme-czarchitecture header.fixed > div:first-child { gap: 36px; height: 100%; }
+.theme-czarchitecture header.fixed nav { gap: 28px; height: 100%; align-self: stretch; }
+.theme-czarchitecture header.fixed nav a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cz-gris);
+  border-bottom: 2px solid transparent;
+}
+.theme-czarchitecture header.fixed nav a:hover { color: var(--cz-anthracite); }
+.theme-czarchitecture header.fixed nav a.text-primary-500 {
+  color: var(--cz-anthracite);
+  font-weight: 500;
+  border-bottom-color: var(--cz-taupe);
+  text-decoration: none;
+}
+.theme-czarchitecture header.fixed + main { margin-top: 72px; }
+.theme-czarchitecture header.fixed img.rounded-full { border-radius: 0; }
+
+/* Cartes chiffrées du tableau de bord : filet de couleur en haut. */
+.theme-czarchitecture main .grid > a.border,
+.theme-czarchitecture main .grid > div.border { border-top: 3px solid var(--cz-pierre); }
+.theme-czarchitecture main .grid > :nth-child(1).border { border-top-color: var(--cz-ambre); }
+.theme-czarchitecture main .grid > :nth-child(2).border { border-top-color: var(--cz-taupe); }
+.theme-czarchitecture main .grid > :nth-child(3).border { border-top-color: var(--cz-bleu); }
+.theme-czarchitecture main .grid > :nth-child(4).border { border-top-color: var(--cz-vert); }
+.theme-czarchitecture main .text-2xl.font-semibold { font-weight: 300; font-size: 28px; }
+.theme-czarchitecture main p.text-sm.font-medium.text-muted {
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Pastilles de statut : IBM Plex Mono en capitales, angles droits. */
+.theme-czarchitecture [class*="bg-status-"] {
+  font-family: var(--cz-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+}

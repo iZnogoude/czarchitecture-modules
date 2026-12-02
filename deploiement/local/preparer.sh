@@ -52,15 +52,24 @@ AUTHELIA_SMTP_SANS_TLS=true
 EOF
   echo "variables Authelia ajoutées à $(pwd)/.env"
 fi
-if [ ! -e certs/gestion.crt ]; then
-  mkdir -p certs
-  openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=gestion.czarchitecture.localhost" \
-    -addext "subjectAltName=DNS:gestion.czarchitecture.localhost" \
-    -keyout certs/gestion.key -out certs/gestion.crt 2>/dev/null
-  chmod 644 certs/gestion.key   # lue par nginx dans le conteneur ; certificat du banc
-  echo "certificat créé : $(pwd)/certs/gestion.crt"
+# Certificats autosignés des hôtes gestion (Authelia) et portail (portail client).
+for hote in gestion portail; do
+  if [ ! -e "certs/$hote.crt" ]; then
+    mkdir -p certs
+    openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj "/CN=$hote.czarchitecture.localhost" \
+      -addext "subjectAltName=DNS:$hote.czarchitecture.localhost" \
+      -keyout "certs/$hote.key" -out "certs/$hote.crt" 2>/dev/null
+    chmod 644 "certs/$hote.key"   # lue par nginx dans le conteneur ; certificat du banc
+    echo "certificat créé : $(pwd)/certs/$hote.crt"
+  fi
+done
+# Portail client sur son propre hôte (sans Authelia).
+if ! grep -q '^CUSTOMER_PORTAL_URL=' .env; then
+  echo 'CUSTOMER_PORTAL_URL=https://portail.czarchitecture.localhost' >> .env
+  echo "CUSTOMER_PORTAL_URL ajoutée à $(pwd)/.env"
 fi
-if [ ! -e authelia-prive/session ]; then
+# Le dossier appartient ensuite au compte 8000 : son contenu n'est plus lisible ici.
+if [ ! -d authelia-prive ]; then
   ../authelia/preparer.sh authelia-prive
   (umask 077 && openssl rand -hex 12 > authelia-test.txt)
   ../authelia/ajouter-compte.sh authelia-prive agence-test agence-test@example.test "Agence (banc)" < authelia-test.txt

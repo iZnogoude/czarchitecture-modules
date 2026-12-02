@@ -16,7 +16,10 @@ var _ = (e, t) => {
 }, j = { class: "aide-num" }, M = {
 	class: "aide-etape",
 	style: { "--c": "var(--anthracite)" }
-}, N = { class: "aide-num" }, P = ["id"], F = { class: "aide-h2" }, I = { class: "aide-table aide-mails" }, L = { key: 0 }, R = { key: 1 }, z = { key: 2 }, B = ["id"], V = { class: "aide-h2" }, H = { class: "aide-contact" }, U = { key: 0 }, W = { key: 1 }, G = { key: 2 }, K = /*#__PURE__*/ _({
+}, N = { class: "aide-num" }, P = {
+	class: "aide-etape",
+	style: { "--c": "var(--bleu)" }
+}, F = { class: "aide-num" }, I = ["id"], L = { class: "aide-h2" }, R = { class: "aide-table aide-mails" }, z = { key: 0 }, B = { key: 1 }, V = { key: 2 }, H = ["id"], U = { class: "aide-h2" }, W = { class: "aide-contact" }, G = { key: 0 }, K = { key: 1 }, q = { key: 2 }, J = /*#__PURE__*/ _({
 	__name: "GuidePage",
 	props: { client: {
 		type: [Function, Object],
@@ -44,26 +47,26 @@ var _ = (e, t) => {
 				id: "aide-faq",
 				titre: "Questions fréquentes"
 			}
-		], K = d({
+		], J = d({
 			charge: !1,
 			contact: null,
 			rappel_heures: null
-		}), q = t(() => window.location.origin);
-		function J(e) {
+		}), Y = t(() => window.location.origin);
+		function X(e) {
 			document.getElementById(e)?.scrollIntoView({
 				behavior: "smooth",
 				block: "start"
 			});
 		}
-		function Y() {
+		function Z() {
 			window.print();
 		}
 		return l(async () => {
 			try {
 				let { data: e } = await c.client.get("/api/v1/aide/reglages");
-				K.contact = e.contact, K.rappel_heures = e.rappel_heures;
+				J.contact = e.contact, J.rappel_heures = e.rappel_heures;
 			} catch {} finally {
-				K.charge = !0;
+				J.charge = !0;
 			}
 		}), (t, s) => {
 			let c = p("BasePageHeader"), l = p("BaseIcon"), d = p("BasePage");
@@ -76,12 +79,12 @@ var _ = (e, t) => {
 						i("button", {
 							type: "button",
 							class: "aide-imprimer",
-							onClick: Y
+							onClick: Z
 						}, "Imprimer ce guide")
 					]),
 					i("nav", y, [i("ol", null, [(u(), r(e, null, f(_, (e) => i("li", { key: e.id }, [i("a", {
 						href: `#${e.id}`,
-						onClick: g((t) => J(e.id), ["prevent"])
+						onClick: g((t) => X(e.id), ["prevent"])
 					}, m(e.titre), 9, b)])), 64))])]),
 					i("section", {
 						id: _[0].id,
@@ -140,7 +143,7 @@ var _ = (e, t) => {
 					}, [
 						i("h2", w, [s[8] ||= i("span", null, "2", -1), a(m(_[1].titre), 1)]),
 						s[10] ||= i("p", null, "Deux écrans, deux mots de passe, une minute.", -1),
-						i("div", T, [s[9] ||= i("span", null, "Adresse à ouvrir dans votre navigateur", -1), i("strong", null, m(q.value), 1)]),
+						i("div", T, [s[9] ||= i("span", null, "Adresse à ouvrir dans votre navigateur", -1), i("strong", null, m(Y.value), 1)]),
 						s[11] ||= i("div", {
 							class: "aide-etape",
 							style: { "--c": "var(--taupe)" }
@@ -203,9 +206,9 @@ var _ = (e, t) => {
 						class: "aide-partie"
 					}, [
 						i("h2", D, [s[16] ||= i("span", null, "3", -1), a(m(_[2].titre), 1)]),
-						s[20] ||= i("h3", { class: "aide-h3" }, "Le menu de gauche", -1),
-						s[21] ||= i("p", null, "Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.", -1),
-						s[22] ||= i("table", { class: "aide-table" }, [i("tbody", null, [
+						s[21] ||= i("h3", { class: "aide-h3" }, "Le menu de gauche", -1),
+						s[22] ||= i("p", null, "Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.", -1),
+						s[23] ||= i("table", { class: "aide-table" }, [i("tbody", null, [
 							i("tr", null, [i("td", null, "Tableau de bord"), i("td", null, "Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.")]),
 							i("tr", null, [i("td", null, "Rendez-vous"), i("td", null, "Vos créneaux et les rendez-vous réservés depuis le site.")]),
 							i("tr", null, [i("td", null, "Demandes"), i("td", null, "Les questionnaires et messages envoyés depuis le site.")]),
@@ -290,46 +293,82 @@ var _ = (e, t) => {
 									a(" à réception du règlement.")
 								])
 							])
+						], -1)]),
+						i("div", P, [i("div", F, [o(l, {
+							name: "KeyIcon",
+							class: "aide-icone"
+						})]), s[20] ||= i("div", null, [
+							i("h3", null, "Donner accès à l'espace client"),
+							i("p", null, "L'espace client est le site où votre client retrouve ses devis, factures et paiements, à vos couleurs. Il a sa propre adresse et sa propre connexion : le client ne voit jamais le back-office."),
+							i("ol", { class: "aide-parcours" }, [
+								i("li", null, [
+									i("strong", null, "Clients"),
+									a(" → ouvrez la fiche du client → « Modifier ». Son "),
+									i("strong", null, "e-mail"),
+									a(" doit être rempli : c'est son identifiant.")
+								]),
+								i("li", null, [
+									a("Dans « Accès au portail », activez l'interrupteur, puis choisissez un "),
+									i("strong", null, "mot de passe provisoire"),
+									a(" (8 caractères au moins) et enregistrez.")
+								]),
+								i("li", null, [
+									a("Copiez l'"),
+									i("strong", null, "« URL de connexion au portail client »"),
+									a(" affichée sur la fiche et envoyez-la au client par e-mail.")
+								]),
+								i("li", null, [
+									a("Donnez-lui le mot de passe provisoire "),
+									i("strong", null, "à part"),
+									a(" (de vive voix, par téléphone), jamais dans le même e-mail. Il le remplace par le sien dans « Paramètres », une fois connecté.")
+								])
+							]),
+							i("p", null, "Les liens des devis et factures que vous envoyez par e-mail mènent aussi à l'espace client ; ils s'ouvrent sans mot de passe (lien personnel)."),
+							i("p", null, [
+								a("Quand vous envoyez un devis, le client peut y répondre dans son espace : encadré "),
+								i("strong", null, "« Votre réponse »"),
+								a(", boutons « Accepter le devis » ou « Refuser le devis ». Vous recevez alors une notification, et le statut du devis change dans « Devis ».")
+							])
 						], -1)])
 					], 8, E),
 					i("section", {
 						id: _[3].id,
 						class: "aide-partie"
 					}, [
-						i("h2", F, [s[23] ||= i("span", null, "4", -1), a(m(_[3].titre), 1)]),
-						s[31] ||= i("p", null, "Ces e-mails partent tout seuls, sans action de votre part. Les notifications « agence » arrivent à l'adresse de l'agence enregistrée sur le serveur.", -1),
-						i("table", I, [s[30] ||= i("thead", null, [i("tr", null, [
+						i("h2", L, [s[24] ||= i("span", null, "4", -1), a(m(_[3].titre), 1)]),
+						s[32] ||= i("p", null, "Ces e-mails partent tout seuls, sans action de votre part. Les notifications « agence » arrivent à l'adresse de l'agence enregistrée sur le serveur.", -1),
+						i("table", R, [s[31] ||= i("thead", null, [i("tr", null, [
 							i("th", null, "Quand"),
 							i("th", null, "Le visiteur reçoit"),
 							i("th", null, "L'agence reçoit")
 						])], -1), i("tbody", null, [
-							s[26] ||= i("tr", null, [
+							s[27] ||= i("tr", null, [
 								i("td", null, "Une demande arrive du site"),
 								i("td", null, "« Votre demande a bien été reçue », avec le récapitulatif de ses réponses (précisant que ce n'est ni un devis ni un engagement)."),
 								i("td", null, "« Nouvelle demande », avec ses coordonnées, ses réponses et le lien vers la fiche.")
 							], -1),
-							s[27] ||= i("tr", null, [
+							s[28] ||= i("tr", null, [
 								i("td", null, "Un visiteur réserve un rendez-vous"),
 								i("td", null, "La confirmation, le fichier à ajouter à son agenda et le lien pour annuler ou choisir un autre créneau."),
 								i("td", null, "« Nouveau rendez-vous », avec ses coordonnées et le fichier agenda.")
 							], -1),
-							s[28] ||= i("tr", null, [
+							s[29] ||= i("tr", null, [
 								i("td", null, "Le visiteur annule (lien de l'e-mail)"),
 								i("td", null, "La confirmation d'annulation et le lien pour choisir un autre créneau."),
 								i("td", null, "« Rendez-vous annulé » : le créneau est de nouveau proposé sur le site.")
 							], -1),
-							s[29] ||= i("tr", null, [
+							s[30] ||= i("tr", null, [
 								i("td", null, "Vous annulez (écran Rendez-vous)"),
 								i("td", null, "« L'agence a annulé votre rendez-vous », avec le lien pour choisir un autre créneau."),
 								i("td", null, "—")
 							], -1),
 							i("tr", null, [
-								s[24] ||= i("td", null, "Avant le rendez-vous", -1),
-								K.rappel_heures ? (u(), r("td", L, "Un rappel, " + m(K.rappel_heures) + " heure" + m(K.rappel_heures > 1 ? "s" : "") + " avant, avec le lien pour annuler.", 1)) : K.charge ? (u(), r("td", R, "Aucun rappel pour l'instant : il n'est pas activé.")) : (u(), r("td", z, "…")),
-								s[25] ||= i("td", null, "—", -1)
+								s[25] ||= i("td", null, "Avant le rendez-vous", -1),
+								J.rappel_heures ? (u(), r("td", z, "Un rappel, " + m(J.rappel_heures) + " heure" + m(J.rappel_heures > 1 ? "s" : "") + " avant, avec le lien pour annuler.", 1)) : J.charge ? (u(), r("td", B, "Aucun rappel pour l'instant : il n'est pas activé.")) : (u(), r("td", V, "…")),
+								s[26] ||= i("td", null, "—", -1)
 							])
 						])]),
-						s[32] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
+						s[33] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
 							i("li", null, [
 								a("Pour un rendez-vous en présentiel, les e-mails précisent que "),
 								i("strong", null, "le lieu sera défini avec l'agence"),
@@ -338,11 +377,11 @@ var _ = (e, t) => {
 							i("li", null, "Si un envoi échoue, il est retenté automatiquement."),
 							i("li", null, "Les devis et factures envoyés par « Envoyer par email » partent du logiciel lui-même, pas de ces e-mails automatiques.")
 						])], -1)
-					], 8, P),
+					], 8, I),
 					i("section", {
 						id: _[4].id,
 						class: "aide-partie"
-					}, [i("h2", V, [s[33] ||= i("span", null, "5", -1), a(m(_[4].titre), 1)]), s[34] ||= i("dl", { class: "aide-faq" }, [
+					}, [i("h2", U, [s[34] ||= i("span", null, "5", -1), a(m(_[4].titre), 1)]), s[35] ||= i("dl", { class: "aide-faq" }, [
 						i("dt", null, "Personne ne peut réserver sur le site."),
 						i("dd", null, "Vérifiez dans « Rendez-vous » qu'il y a des créneaux ouverts, à venir et libres. Les créneaux passés ne sont plus proposés."),
 						i("dt", null, "Je veux changer l'heure d'un créneau."),
@@ -353,22 +392,24 @@ var _ = (e, t) => {
 						i("dd", null, "Elle a déjà été ouverte une fois. Elle reste dans la liste, rien n'est supprimé."),
 						i("dt", null, "Certains écrans sont en anglais."),
 						i("dd", null, "La connexion (« Welcome back ») est celle du logiciel, en anglais. Le reste du back-office est en français."),
+						i("dt", null, "Un client n'arrive pas à se connecter à son espace."),
+						i("dd", null, "Vérifiez sur sa fiche que l'accès au portail est activé et que l'e-mail est le bon. Après plusieurs essais ratés d'affilée, l'espace client le fait patienter une minute. S'il a oublié son mot de passe : donnez-lui-en un nouveau provisoire depuis sa fiche (le lien « Mot de passe oublié ? » de l'espace client marche aussi, mais son e-mail est pour l'instant en anglais)."),
 						i("dt", null, "J'ai oublié un mot de passe, ou l'accès est bloqué."),
 						i("dd", null, "Après 5 erreurs, attendez 30 minutes. Pour un mot de passe oublié, utilisez le contact ci-dessous.")
-					], -1)], 8, B),
-					i("div", H, [s[35] ||= i("span", null, "En cas de souci", -1), K.contact ? (u(), r("strong", U, m(K.contact), 1)) : K.charge ? (u(), r("strong", W, "Contactez la personne qui a installé votre back-office.")) : (u(), r("strong", G, "…"))])
+					], -1)], 8, H),
+					i("div", W, [s[36] ||= i("span", null, "En cas de souci", -1), J.contact ? (u(), r("strong", G, m(J.contact), 1)) : J.charge ? (u(), r("strong", K, "Contactez la personne qui a installé votre back-office.")) : (u(), r("strong", q, "…"))])
 				])]),
 				_: 1
 			});
 		};
 	}
-}, [["__scopeId", "data-v-d14715dc"]]), q = "aide";
+}, [["__scopeId", "data-v-50e469dd"]]), Y = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",
-		module: q,
+		module: Y,
 		path: "guide",
-		component: s({ setup: (e, { attrs: t }) => () => c(K, {
+		component: s({ setup: (e, { attrs: t }) => () => c(J, {
 			...t,
 			client: n.client
 		}) }),
