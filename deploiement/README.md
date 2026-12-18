@@ -191,6 +191,7 @@ docker compose -f local/compose.proxy.yml up -d
 docker compose --env-file local/.env -f compose.yml --profile recette up -d --build
 # site : dans <dépôt du site>/deploiement, docker compose --env-file .env -f compose.yml up -d --build
 local/verifier-ip.sh                         # vraie adresse des visiteurs, X-Forwarded-For inventé ignoré
+local/verifier-limites.sh                    # limites du portail, variantes d'adresse comprises (sans banc)
 ```
 
 Tests de bout en bout du site contre ce banc (dans le dépôt du site) :
