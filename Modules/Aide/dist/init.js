@@ -91,15 +91,19 @@ var _ = (e, t) => {
 						class: "aide-partie"
 					}, [
 						i("h2", S, [s[3] ||= i("span", null, "1", -1), a(m(_[0].titre), 1)]),
-						s[4] ||= i("p", null, "Le site public présente l'agence et permet aux visiteurs de vous contacter. Ce qu'ils y envoient arrive directement ici, dans le back-office.", -1),
+						s[4] ||= i("p", null, [
+							a("Le site public présente l'agence et permet aux visiteurs de vous contacter. Leurs demandes arrivent "),
+							i("strong", null, "dans la boîte e-mail de l'agence"),
+							a(", fichiers joints compris ; elles ne passent pas par le back-office.")
+						], -1),
 						s[5] ||= i("div", {
 							class: "aide-flux",
-							"aria-label": "Du site au back-office"
+							"aria-label": "Du site à votre boîte e-mail"
 						}, [
 							i("div", {
 								class: "aide-flux-bloc",
 								style: { "--c": "var(--taupe)" }
-							}, [i("strong", null, "Le site"), i("span", null, "un visiteur réserve un créneau ou décrit son projet")]),
+							}, [i("strong", null, "Le site"), i("span", null, "un visiteur décrit son projet et joint ses fichiers")]),
 							i("div", {
 								class: "aide-flux-fleche",
 								"aria-hidden": "true"
@@ -107,7 +111,7 @@ var _ = (e, t) => {
 							i("div", {
 								class: "aide-flux-bloc",
 								style: { "--c": "var(--vert)" }
-							}, [i("strong", null, "Le back-office"), i("span", null, "le rendez-vous ou la demande apparaît dans le menu")]),
+							}, [i("strong", null, "Votre boîte e-mail"), i("span", null, "la demande arrive avec ses fichiers, le visiteur reçoit un récapitulatif")]),
 							i("div", {
 								class: "aide-flux-fleche",
 								"aria-hidden": "true"
@@ -115,27 +119,24 @@ var _ = (e, t) => {
 							i("div", {
 								class: "aide-flux-bloc",
 								style: { "--c": "var(--bleu)" }
-							}, [i("strong", null, "Les e-mails"), i("span", null, "le visiteur et l'agence sont prévenus automatiquement")])
+							}, [i("strong", null, "Le back-office"), i("span", null, "vous y créez ensuite le client, le devis et la facture")])
 						], -1),
 						s[6] ||= i("table", { class: "aide-table" }, [i("thead", null, [i("tr", null, [i("th", null, "Page du site"), i("th", null, "Ce qu'on y trouve")])]), i("tbody", null, [
-							i("tr", null, [i("td", null, "Accueil"), i("td", null, "La présentation de l'agence et le bouton « Prendre rendez-vous ».")]),
-							i("tr", null, [i("td", null, "Agence"), i("td", null, "L'approche, les maîtrises d'ouvrage accompagnées, la démarche, la conception bioclimatique.")]),
+							i("tr", null, [i("td", null, "Accueil"), i("td", null, "La présentation de l'agence.")]),
+							i("tr", null, [i("td", null, "Agence"), i("td", null, "La présentation de l'agence, son approche et ses valeurs.")]),
 							i("tr", null, [i("td", null, "Prestations"), i("td", null, "Les prestations, les honoraires et les missions de l'architecte.")]),
 							i("tr", null, [i("td", null, "Contact"), i("td", null, [
-								a("Le téléphone, la "),
-								i("strong", null, "réservation d'un rendez-vous"),
-								a(" et la "),
-								i("strong", null, "description du projet"),
-								a(" : un questionnaire de découverte, ou un message libre (« Je préfère décrire mon projet moi-même »).")
+								a("Le téléphone, les horaires et le "),
+								i("strong", null, "formulaire de contact"),
+								a(" : le projet en quelques lignes et, au besoin, jusqu'à 10 fichiers PDF ou JPG (10 Mo en tout).")
 							])]),
-							i("tr", null, [i("td", null, "Annuler un rendez-vous"), i("td", null, "La page ouverte par le lien des e-mails de confirmation : le visiteur y annule son rendez-vous.")]),
 							i("tr", null, [i("td", null, "Mentions légales, Confidentialité"), i("td", null, "Les informations légales et l'usage des données des visiteurs.")])
 						])], -1),
-						s[7] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [i("li", null, [
-							a("Un visiteur ne peut réserver que les créneaux "),
-							i("strong", null, "que vous avez ouverts"),
-							a(" dans « Rendez-vous ». Sans créneau ouvert, il n'y a rien à réserver.")
-						]), i("li", null, "Tant que le site est en préparation, le public voit une page « Site en construction ».")])], -1)
+						s[7] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
+							i("li", null, "Le site ne propose pas de réserver un rendez-vous en ligne : vous en convenez avec le visiteur en lui répondant."),
+							i("li", null, "Le site ne garde aucune copie des demandes : conservez l'e-mail tant que vous en avez besoin."),
+							i("li", null, "Tant que le site est en préparation, le public voit une page « Site en construction ».")
+						])], -1)
 					], 8, x),
 					i("section", {
 						id: _[1].id,
@@ -210,8 +211,8 @@ var _ = (e, t) => {
 						s[22] ||= i("p", null, "Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.", -1),
 						s[23] ||= i("table", { class: "aide-table" }, [i("tbody", null, [
 							i("tr", null, [i("td", null, "Tableau de bord"), i("td", null, "Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.")]),
-							i("tr", null, [i("td", null, "Rendez-vous"), i("td", null, "Vos créneaux et les rendez-vous réservés depuis le site.")]),
-							i("tr", null, [i("td", null, "Demandes"), i("td", null, "Les questionnaires et messages envoyés depuis le site.")]),
+							i("tr", null, [i("td", null, "Rendez-vous"), i("td", null, "Vos créneaux. La réservation en ligne n'est pas proposée sur le site actuel.")]),
+							i("tr", null, [i("td", null, "Demandes"), i("td", null, "Les anciennes demandes. Les nouvelles arrivent dans votre boîte e-mail.")]),
 							i("tr", null, [i("td", null, "Articles"), i("td", null, "Vos prestations types, à reprendre dans les devis et factures.")]),
 							i("tr", null, [i("td", null, "Ventes"), i("td", null, "Clients, Devis, Factures, Paiements.")]),
 							i("tr", null, [i("td", null, "Achats"), i("td", null, "Fournisseurs, Factures fournisseurs, Dépenses, Paiements.")]),
@@ -223,6 +224,7 @@ var _ = (e, t) => {
 							class: "aide-icone"
 						})]), s[17] ||= i("div", null, [
 							i("h3", null, "Rendez-vous"),
+							i("p", null, [i("strong", null, "La réservation en ligne n'est pas proposée sur le site actuel :"), a(" un créneau ouvert ici n'y apparaît pas. Ce qui suit servira si elle est remise en place.")]),
 							i("p", null, "L'écran montre une semaine ; « ← Semaine précédente » et « Semaine suivante → » font défiler les semaines."),
 							i("p", null, [i("strong", null, "Ouvrir un créneau"), a(" (formulaire sous le calendrier) :")]),
 							i("div", { class: "aide-ecran" }, [i("div", { class: "aide-barre" }, "Rendez-vous"), i("div", { class: "aide-corps" }, [
@@ -254,6 +256,7 @@ var _ = (e, t) => {
 							class: "aide-icone"
 						})]), s[18] ||= i("div", null, [
 							i("h3", null, "Demandes"),
+							i("p", null, [i("strong", null, "Les demandes du site arrivent maintenant dans la boîte e-mail de l'agence"), a(", avec leurs fichiers. Cet écran ne garde que les anciennes.")]),
 							i("p", null, "À gauche, la liste « Reçues du site », la plus récente en haut ; à droite, la fiche de la demande choisie."),
 							i("ul", null, [
 								i("li", null, [
@@ -344,8 +347,12 @@ var _ = (e, t) => {
 						])], -1), i("tbody", null, [
 							s[27] ||= i("tr", null, [
 								i("td", null, "Une demande arrive du site"),
-								i("td", null, "« Votre demande a bien été reçue », avec le récapitulatif de ses réponses (précisant que ce n'est ni un devis ni un engagement)."),
-								i("td", null, "« Nouvelle demande », avec ses coordonnées, ses réponses et le lien vers la fiche.")
+								i("td", null, "« Votre demande a bien été reçue », avec le récapitulatif de son message et la liste de ses fichiers (précisant que ce n'est ni un devis ni un engagement)."),
+								i("td", null, [
+									a("« Nouvelle demande », avec ses coordonnées, son message et ses "),
+									i("strong", null, "fichiers en pièces jointes"),
+									a(". « Répondre » lui écrit directement.")
+								])
 							], -1),
 							s[28] ||= i("tr", null, [
 								i("td", null, "Un visiteur réserve un rendez-vous"),
@@ -374,7 +381,9 @@ var _ = (e, t) => {
 								i("strong", null, "le lieu sera défini avec l'agence"),
 								a(" : c'est à vous de le communiquer au visiteur.")
 							]),
-							i("li", null, "Si un envoi échoue, il est retenté automatiquement."),
+							i("li", null, "N'ouvrez les pièces jointes d'un inconnu qu'avec un antivirus à jour : le site vérifie leur format, pas leur contenu."),
+							i("li", null, "Les lignes sur les rendez-vous ne servent que si la réservation en ligne est remise sur le site."),
+							i("li", null, "Si l'envoi d'une demande échoue, le visiteur en est averti à l'écran et invité à réessayer ou à vous appeler."),
 							i("li", null, "Les devis et factures envoyés par « Envoyer par email » partent du logiciel lui-même, pas de ces e-mails automatiques.")
 						])], -1)
 					], 8, I),
@@ -382,8 +391,8 @@ var _ = (e, t) => {
 						id: _[4].id,
 						class: "aide-partie"
 					}, [i("h2", U, [s[34] ||= i("span", null, "5", -1), a(m(_[4].titre), 1)]), s[35] ||= i("dl", { class: "aide-faq" }, [
-						i("dt", null, "Personne ne peut réserver sur le site."),
-						i("dd", null, "Vérifiez dans « Rendez-vous » qu'il y a des créneaux ouverts, à venir et libres. Les créneaux passés ne sont plus proposés."),
+						i("dt", null, "Je ne vois pas une demande envoyée depuis le site."),
+						i("dd", null, "Elle est dans la boîte e-mail de l'agence, pas dans « Demandes ». Regardez aussi dans les courriers indésirables."),
 						i("dt", null, "Je veux changer l'heure d'un créneau."),
 						i("dd", null, "S'il est libre : « Supprimer », puis ouvrez-en un nouveau. S'il est réservé : prévenez d'abord le visiteur, ou annulez le rendez-vous (il reçoit un e-mail avec le lien pour en choisir un autre)."),
 						i("dt", null, "Un visiteur veut déplacer son rendez-vous."),
@@ -403,7 +412,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-50e469dd"]]), Y = "aide";
+}, [["__scopeId", "data-v-762be3b7"]]), Y = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

@@ -19,33 +19,32 @@
       <!-- 1. Le site -->
       <section :id="SOMMAIRE[0].id" class="aide-partie">
         <h2 class="aide-h2"><span>1</span>{{ SOMMAIRE[0].titre }}</h2>
-        <p>Le site public présente l'agence et permet aux visiteurs de vous contacter. Ce qu'ils y envoient arrive directement ici, dans le back-office.</p>
+        <p>Le site public présente l'agence et permet aux visiteurs de vous contacter. Leurs demandes arrivent <strong>dans la boîte e-mail de l'agence</strong>, fichiers joints compris ; elles ne passent pas par le back-office.</p>
 
-        <div class="aide-flux" aria-label="Du site au back-office">
+        <div class="aide-flux" aria-label="Du site à votre boîte e-mail">
           <div class="aide-flux-bloc" style="--c: var(--taupe)">
             <strong>Le site</strong>
-            <span>un visiteur réserve un créneau ou décrit son projet</span>
+            <span>un visiteur décrit son projet et joint ses fichiers</span>
           </div>
           <div class="aide-flux-fleche" aria-hidden="true">→</div>
           <div class="aide-flux-bloc" style="--c: var(--vert)">
-            <strong>Le back-office</strong>
-            <span>le rendez-vous ou la demande apparaît dans le menu</span>
+            <strong>Votre boîte e-mail</strong>
+            <span>la demande arrive avec ses fichiers, le visiteur reçoit un récapitulatif</span>
           </div>
           <div class="aide-flux-fleche" aria-hidden="true">→</div>
           <div class="aide-flux-bloc" style="--c: var(--bleu)">
-            <strong>Les e-mails</strong>
-            <span>le visiteur et l'agence sont prévenus automatiquement</span>
+            <strong>Le back-office</strong>
+            <span>vous y créez ensuite le client, le devis et la facture</span>
           </div>
         </div>
 
         <table class="aide-table">
           <thead><tr><th>Page du site</th><th>Ce qu'on y trouve</th></tr></thead>
           <tbody>
-            <tr><td>Accueil</td><td>La présentation de l'agence et le bouton « Prendre rendez-vous ».</td></tr>
-            <tr><td>Agence</td><td>L'approche, les maîtrises d'ouvrage accompagnées, la démarche, la conception bioclimatique.</td></tr>
+            <tr><td>Accueil</td><td>La présentation de l'agence.</td></tr>
+            <tr><td>Agence</td><td>La présentation de l'agence, son approche et ses valeurs.</td></tr>
             <tr><td>Prestations</td><td>Les prestations, les honoraires et les missions de l'architecte.</td></tr>
-            <tr><td>Contact</td><td>Le téléphone, la <strong>réservation d'un rendez-vous</strong> et la <strong>description du projet</strong> : un questionnaire de découverte, ou un message libre (« Je préfère décrire mon projet moi-même »).</td></tr>
-            <tr><td>Annuler un rendez-vous</td><td>La page ouverte par le lien des e-mails de confirmation : le visiteur y annule son rendez-vous.</td></tr>
+            <tr><td>Contact</td><td>Le téléphone, les horaires et le <strong>formulaire de contact</strong> : le projet en quelques lignes et, au besoin, jusqu'à 10 fichiers PDF ou JPG (10 Mo en tout).</td></tr>
             <tr><td>Mentions légales, Confidentialité</td><td>Les informations légales et l'usage des données des visiteurs.</td></tr>
           </tbody>
         </table>
@@ -53,7 +52,8 @@
         <div class="aide-encadre aide-savoir">
           <h3>Bon à savoir</h3>
           <ul>
-            <li>Un visiteur ne peut réserver que les créneaux <strong>que vous avez ouverts</strong> dans « Rendez-vous ». Sans créneau ouvert, il n'y a rien à réserver.</li>
+            <li>Le site ne propose pas de réserver un rendez-vous en ligne : vous en convenez avec le visiteur en lui répondant.</li>
+            <li>Le site ne garde aucune copie des demandes : conservez l'e-mail tant que vous en avez besoin.</li>
             <li>Tant que le site est en préparation, le public voit une page « Site en construction ».</li>
           </ul>
         </div>
@@ -142,8 +142,8 @@
         <table class="aide-table">
           <tbody>
             <tr><td>Tableau de bord</td><td>Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.</td></tr>
-            <tr><td>Rendez-vous</td><td>Vos créneaux et les rendez-vous réservés depuis le site.</td></tr>
-            <tr><td>Demandes</td><td>Les questionnaires et messages envoyés depuis le site.</td></tr>
+            <tr><td>Rendez-vous</td><td>Vos créneaux. La réservation en ligne n'est pas proposée sur le site actuel.</td></tr>
+            <tr><td>Demandes</td><td>Les anciennes demandes. Les nouvelles arrivent dans votre boîte e-mail.</td></tr>
             <tr><td>Articles</td><td>Vos prestations types, à reprendre dans les devis et factures.</td></tr>
             <tr><td>Ventes</td><td>Clients, Devis, Factures, Paiements.</td></tr>
             <tr><td>Achats</td><td>Fournisseurs, Factures fournisseurs, Dépenses, Paiements.</td></tr>
@@ -156,6 +156,7 @@
           <div class="aide-num"><BaseIcon name="CalendarDaysIcon" class="aide-icone" /></div>
           <div>
             <h3>Rendez-vous</h3>
+            <p><strong>La réservation en ligne n'est pas proposée sur le site actuel :</strong> un créneau ouvert ici n'y apparaît pas. Ce qui suit servira si elle est remise en place.</p>
             <p>L'écran montre une semaine ; « ← Semaine précédente » et « Semaine suivante → » font défiler les semaines.</p>
             <p><strong>Ouvrir un créneau</strong> (formulaire sous le calendrier) :</p>
             <div class="aide-ecran">
@@ -183,6 +184,7 @@
           <div class="aide-num"><BaseIcon name="InboxIcon" class="aide-icone" /></div>
           <div>
             <h3>Demandes</h3>
+            <p><strong>Les demandes du site arrivent maintenant dans la boîte e-mail de l'agence</strong>, avec leurs fichiers. Cet écran ne garde que les anciennes.</p>
             <p>À gauche, la liste « Reçues du site », la plus récente en haut ; à droite, la fiche de la demande choisie.</p>
             <ul>
               <li>La pastille <strong>« Nouvelle »</strong> signale une demande jamais ouverte. La première ouverture la marque comme lue.</li>
@@ -233,8 +235,8 @@
           <tbody>
             <tr>
               <td>Une demande arrive du site</td>
-              <td>« Votre demande a bien été reçue », avec le récapitulatif de ses réponses (précisant que ce n'est ni un devis ni un engagement).</td>
-              <td>« Nouvelle demande », avec ses coordonnées, ses réponses et le lien vers la fiche.</td>
+              <td>« Votre demande a bien été reçue », avec le récapitulatif de son message et la liste de ses fichiers (précisant que ce n'est ni un devis ni un engagement).</td>
+              <td>« Nouvelle demande », avec ses coordonnées, son message et ses <strong>fichiers en pièces jointes</strong>. « Répondre » lui écrit directement.</td>
             </tr>
             <tr>
               <td>Un visiteur réserve un rendez-vous</td>
@@ -264,7 +266,9 @@
           <h3>Bon à savoir</h3>
           <ul>
             <li>Pour un rendez-vous en présentiel, les e-mails précisent que <strong>le lieu sera défini avec l'agence</strong> : c'est à vous de le communiquer au visiteur.</li>
-            <li>Si un envoi échoue, il est retenté automatiquement.</li>
+            <li>N'ouvrez les pièces jointes d'un inconnu qu'avec un antivirus à jour : le site vérifie leur format, pas leur contenu.</li>
+            <li>Les lignes sur les rendez-vous ne servent que si la réservation en ligne est remise sur le site.</li>
+            <li>Si l'envoi d'une demande échoue, le visiteur en est averti à l'écran et invité à réessayer ou à vous appeler.</li>
             <li>Les devis et factures envoyés par « Envoyer par email » partent du logiciel lui-même, pas de ces e-mails automatiques.</li>
           </ul>
         </div>
@@ -274,8 +278,8 @@
       <section :id="SOMMAIRE[4].id" class="aide-partie">
         <h2 class="aide-h2"><span>5</span>{{ SOMMAIRE[4].titre }}</h2>
         <dl class="aide-faq">
-          <dt>Personne ne peut réserver sur le site.</dt>
-          <dd>Vérifiez dans « Rendez-vous » qu'il y a des créneaux ouverts, à venir et libres. Les créneaux passés ne sont plus proposés.</dd>
+          <dt>Je ne vois pas une demande envoyée depuis le site.</dt>
+          <dd>Elle est dans la boîte e-mail de l'agence, pas dans « Demandes ». Regardez aussi dans les courriers indésirables.</dd>
           <dt>Je veux changer l'heure d'un créneau.</dt>
           <dd>S'il est libre : « Supprimer », puis ouvrez-en un nouveau. S'il est réservé : prévenez d'abord le visiteur, ou annulez le rendez-vous (il reçoit un e-mail avec le lien pour en choisir un autre).</dd>
           <dt>Un visiteur veut déplacer son rendez-vous.</dt>
