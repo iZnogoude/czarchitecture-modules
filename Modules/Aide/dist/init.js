@@ -174,13 +174,13 @@ var _ = (e, t) => {
 							class: "aide-etape",
 							style: { "--c": "var(--vert)" }
 						}, [i("div", { class: "aide-num" }, "2"), i("div", null, [
-							i("h3", null, "Le back-office : « Welcome back »"),
-							i("p", null, "Cet écran est en anglais. C'est normal, il s'agit de la connexion du logiciel lui-même."),
+							i("h3", null, "Le back-office"),
+							i("p", null, "C'est la connexion du logiciel lui-même, avec le logo de l'agence."),
 							i("div", { class: "aide-ecran" }, [i("div", { class: "aide-barre" }, "…/login"), i("div", { class: "aide-corps" }, [
-								i("div", { class: "aide-titre" }, "Welcome back"),
+								i("div", { class: "aide-titre" }, "Back-office"),
 								i("div", { class: "aide-champ" }, [i("em", null, "Email"), i("b", null, "votre e-mail du back-office")]),
-								i("div", { class: "aide-champ" }, [i("em", null, "Password"), i("b", null, "mot de passe n° 2")]),
-								i("span", { class: "aide-bouton" }, "Login")
+								i("div", { class: "aide-champ" }, [i("em", null, "Mot de passe"), i("b", null, "mot de passe n° 2")]),
+								i("span", { class: "aide-bouton" }, "Se connecter")
 							])]),
 							i("ul", null, [i("li", null, [
 								a("L'"),
@@ -188,7 +188,7 @@ var _ = (e, t) => {
 								a(" et le "),
 								i("strong", null, "mot de passe n° 2"),
 								a(" sont ceux de votre compte dans le back-office.")
-							]), i("li", null, "N'utilisez pas le lien « Forgot Password? » : passez par le contact en bas de ce guide.")])
+							]), i("li", null, "N'utilisez pas le lien « Mot de passe oublié ? » : passez par le contact en bas de ce guide.")])
 						])], -1),
 						s[13] ||= i("div", {
 							class: "aide-etape",
@@ -409,8 +409,8 @@ var _ = (e, t) => {
 						i("dd", null, "Il utilise le lien de son e-mail de confirmation : il annule, puis choisit un autre créneau."),
 						i("dt", null, "Une demande n'a plus la pastille « Nouvelle »."),
 						i("dd", null, "Elle a déjà été ouverte une fois. Elle reste dans la liste, rien n'est supprimé."),
-						i("dt", null, "Certains écrans sont en anglais."),
-						i("dd", null, "La connexion (« Welcome back ») est celle du logiciel, en anglais. Le reste du back-office est en français."),
+						i("dt", null, "Certains mots sont en anglais."),
+						i("dd", null, "Le logiciel n'est pas traduit à 100 % : quelques phrases peuvent rester en anglais. Rien d'anormal."),
 						i("dt", null, "Un client n'arrive pas à se connecter à son espace."),
 						i("dd", null, "Vérifiez sur sa fiche que l'accès au portail est activé et que l'e-mail est le bon. Après plusieurs essais ratés d'affilée, l'espace client le fait patienter une minute. S'il a oublié son mot de passe : donnez-lui-en un nouveau provisoire depuis sa fiche (le lien « Mot de passe oublié ? » de l'espace client marche aussi, mais son e-mail est pour l'instant en anglais)."),
 						i("dt", null, "J'ai oublié un mot de passe, ou l'accès est bloqué."),
@@ -422,7 +422,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-c9e5352f"]]), Y = "aide";
+}, [["__scopeId", "data-v-ab62186c"]]), Y = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

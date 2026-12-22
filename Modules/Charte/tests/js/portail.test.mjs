@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { estPortailALaCharte, langueDeLaPage, texte, TITRE_CARTE } from '../../resources/js/portail.js'
+import { estGestionALaCharte, estPortailALaCharte, ICONE, langueDeLaPage, texte, TITRE_CARTE } from '../../resources/js/portail.js'
 
 const corps = (...classes) => ({ classList: { contains: (c) => classes.includes(c) } })
 
@@ -23,4 +23,11 @@ test('langue de la page', () => {
   assert.equal(langueDeLaPage('pt_BR'), 'pt')
   assert.equal(langueDeLaPage(''), null)
   assert.equal(langueDeLaPage('<script>'), null)
+})
+
+test('distingue le back-office du portail', () => {
+  assert.equal(estGestionALaCharte(corps('theme-czarchitecture-gestion')), true)
+  assert.equal(estGestionALaCharte(corps('theme-czarchitecture')), false)
+  assert.equal(estPortailALaCharte(corps('theme-czarchitecture-gestion')), false)
+  assert.match(ICONE, /^data:image\/svg\+xml,%3Csvg/)
 })

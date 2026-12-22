@@ -52,6 +52,10 @@ AUTHELIA_SMTP_SANS_TLS=true
 EOF
   echo "variables Authelia ajoutées à $(pwd)/.env"
 fi
+# Logo d'Authelia : dossier créé par ../authelia/preparer.sh (vide : logo d'origine).
+if ! grep -q '^AUTHELIA_LOGO_DOSSIER=' .env; then
+  echo 'AUTHELIA_LOGO_DOSSIER=/secrets/assets' >> .env
+fi
 # Certificats autosignés des hôtes gestion (Authelia) et portail (portail client).
 for hote in gestion portail; do
   if [ ! -e "certs/$hote.crt" ]; then

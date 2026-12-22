@@ -124,13 +124,41 @@ it('habille la page du portail : classe du thème, titre de l\'onglet, logo', fu
         ->assertSee('/modules/styles/charte', false);
 });
 
-it('rend au portail son apparence d\'origine à la désinstallation', function () {
+it('habille le back-office avec le même logo, et le garde quand on relance sans --logo', function () {
+    Artisan::call('charte:appliquer', ['--logo' => cz_fichier_logo(SVG_PROPRE), '--societe' => $this->societe]);
+    Artisan::call('charte:appliquer', ['--societe' => $this->societe]);
+    $logo = $this->reglages->getCompany($this->societe, 'customer_portal_logo');
+
+    expect($this->reglages->getGlobal('admin_portal_theme'))->toBe('czarchitecture-gestion')
+        ->and($this->reglages->getGlobal('admin_page_title'))->toBe('CZArchitecture')
+        ->and($this->reglages->getGlobal('login_page_heading'))->toBe('Back-office')
+        ->and($this->reglages->getGlobal('admin_portal_logo'))->toBe($logo)
+        ->and($this->reglages->getGlobal('login_page_logo'))->toBe($logo);
+
+    $this->reglages->putGlobal('profile_complete', InstallationState::COMPLETED);
+
+    get('/login')->assertOk()
+        ->assertSee('theme-czarchitecture-gestion', false)
+        ->assertSee('<title>CZArchitecture</title>', false);
+});
+
+it('sans logo connu, n\'en déclare pas au back-office', function () {
+    Artisan::call('charte:appliquer', ['--societe' => $this->societe]);
+
+    expect($this->reglages->getGlobal('admin_portal_theme'))->toBe('czarchitecture-gestion')
+        ->and($this->reglages->getGlobal('admin_portal_logo'))->toBeNull();
+});
+
+it('rend au portail et au back-office leur apparence d\'origine à la désinstallation', function () {
     Artisan::call('charte:appliquer', ['--logo' => cz_fichier_logo(SVG_PROPRE), '--societe' => $this->societe]);
 
     (new DataCleanup)->cleanup();
 
     foreach (['customer_portal_theme', 'customer_portal_page_title', 'customer_portal_logo'] as $cle) {
         expect($this->reglages->getCompany($this->societe, $cle))->toBeNull();
+    }
+    foreach (['admin_portal_theme', 'admin_page_title', 'login_page_heading', 'login_page_description', 'admin_portal_logo', 'login_page_logo'] as $cle) {
+        expect($this->reglages->getGlobal($cle))->toBeNull();
     }
     expect(Storage::disk('public')->files('charte'))->toBe([]);
 });

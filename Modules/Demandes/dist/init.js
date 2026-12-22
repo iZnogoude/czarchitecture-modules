@@ -155,7 +155,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-7db28bd0"]]), U = "demandes";
+}, [["__scopeId", "data-v-db66d28a"]]), U = "demandes";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "liste",

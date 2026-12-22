@@ -91,20 +91,20 @@
         <div class="aide-etape" style="--c: var(--vert)">
           <div class="aide-num">2</div>
           <div>
-            <h3>Le back-office : « Welcome back »</h3>
-            <p>Cet écran est en anglais. C'est normal, il s'agit de la connexion du logiciel lui-même.</p>
+            <h3>Le back-office</h3>
+            <p>C'est la connexion du logiciel lui-même, avec le logo de l'agence.</p>
             <div class="aide-ecran">
               <div class="aide-barre">…/login</div>
               <div class="aide-corps">
-                <div class="aide-titre">Welcome back</div>
+                <div class="aide-titre">Back-office</div>
                 <div class="aide-champ"><em>Email</em><b>votre e-mail du back-office</b></div>
-                <div class="aide-champ"><em>Password</em><b>mot de passe n° 2</b></div>
-                <span class="aide-bouton">Login</span>
+                <div class="aide-champ"><em>Mot de passe</em><b>mot de passe n° 2</b></div>
+                <span class="aide-bouton">Se connecter</span>
               </div>
             </div>
             <ul>
               <li>L'<strong>e-mail</strong> et le <strong>mot de passe n° 2</strong> sont ceux de votre compte dans le back-office.</li>
-              <li>N'utilisez pas le lien « Forgot Password? » : passez par le contact en bas de ce guide.</li>
+              <li>N'utilisez pas le lien « Mot de passe oublié ? » : passez par le contact en bas de ce guide.</li>
             </ul>
           </div>
         </div>
@@ -288,8 +288,8 @@
           <dd>Il utilise le lien de son e-mail de confirmation : il annule, puis choisit un autre créneau.</dd>
           <dt>Une demande n'a plus la pastille « Nouvelle ».</dt>
           <dd>Elle a déjà été ouverte une fois. Elle reste dans la liste, rien n'est supprimé.</dd>
-          <dt>Certains écrans sont en anglais.</dt>
-          <dd>La connexion (« Welcome back ») est celle du logiciel, en anglais. Le reste du back-office est en français.</dd>
+          <dt>Certains mots sont en anglais.</dt>
+          <dd>Le logiciel n'est pas traduit à 100 % : quelques phrases peuvent rester en anglais. Rien d'anormal.</dd>
           <dt>Un client n'arrive pas à se connecter à son espace.</dt>
           <dd>Vérifiez sur sa fiche que l'accès au portail est activé et que l'e-mail est le bon. Après plusieurs essais ratés d'affilée, l'espace client le fait patienter une minute. S'il a oublié son mot de passe : donnez-lui-en un nouveau provisoire depuis sa fiche (le lien « Mot de passe oublié ? » de l'espace client marche aussi, mais son e-mail est pour l'instant en anglais).</dd>
           <dt>J'ai oublié un mot de passe, ou l'accès est bloqué.</dt>
@@ -351,11 +351,11 @@ onMounted(async () => {
 <style scoped>
 /* Charte des fiches pratiques : fond ivoire, cartes blanches à liseré, quel que soit le thème. */
 .aide {
-  --ivoire: #F5F2EC; --pierre: #D9CCB9; --taupe: #8F7A65; --gris: #77736B; --anthracite: #49443E;
-  --vert: #4F7A5A; --vert-clair: #E3EDE5; --ambre: #B7791F; --ambre-clair: #FBF0DC; --bleu: #3E6A8A; --bleu-clair: #E2ECF3;
-  max-width: 820px; margin: 0 auto 48px; padding: 36px 32px 40px; border-radius: 12px;
+  --ivoire: #F5F2EC; --pierre: #D9CCB9; --taupe: #76624F; --gris: #67635B; --anthracite: #49443E;
+  --vert: #3F6B4A; --vert-clair: #E3EDE5; --ambre: #8A5714; --ambre-clair: #FBF0DC; --bleu: #156082; --bleu-clair: #E0ECF1;
+  max-width: 820px; margin: 0 auto 48px; padding: 36px 32px 40px;
   background: var(--ivoire); color: var(--anthracite);
-  font: 16px/1.55 "Montserrat", system-ui, sans-serif;
+  font: 16px/1.55 "CZ Montserrat", "Montserrat", system-ui, sans-serif;
 }
 .aide * { box-sizing: border-box; }
 .aide p { margin: 0 0 10px; }
@@ -367,61 +367,62 @@ onMounted(async () => {
 .aide li::marker { color: var(--taupe); font-weight: 600; }
 .aide li { margin-bottom: 6px; }
 
-.aide-entete { border-bottom: 2px solid var(--anthracite); padding-bottom: 16px; margin-bottom: 24px; position: relative; }
-.aide-marque { font: 600 13px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .12em; color: var(--taupe); text-transform: uppercase; }
-.aide h1 { margin: 6px 0 4px; font-size: 30px; font-weight: 600; color: var(--anthracite); }
+.aide-entete { border-bottom: 2px solid var(--bleu); padding-bottom: 16px; margin-bottom: 24px; position: relative; }
+.aide-marque { font: 600 13px "CZ JetBrains Mono", "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; color: var(--taupe); text-transform: uppercase; }
+.aide h1 { margin: 8px 0 6px; font: 600 28px/1.1 "CZ JetBrains Mono", "JetBrains Mono", ui-monospace, monospace; color: var(--bleu); }
+.aide h1::first-letter { font-size: 1.7em; line-height: .8; }
 .aide-sous-titre { color: var(--gris); max-width: 560px; }
 .aide-imprimer {
   position: absolute; top: 0; right: 0; cursor: pointer;
-  background: var(--anthracite); color: var(--ivoire); border: 0; border-radius: 5px;
-  font: 600 12px "Montserrat", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px;
+  background: var(--bleu); color: #fff; border: 0;
+  font: 600 12px "CZ Montserrat", "Montserrat", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px;
 }
-.aide-imprimer:hover { background: var(--taupe); }
+.aide-imprimer:hover { background: #104A65; }
 .aide-imprimer:focus-visible, .aide-sommaire a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 
-.aide-sommaire { background: #fff; border-radius: 10px; padding: 14px 20px; margin-bottom: 28px; }
+.aide-sommaire { background: #fff; padding: 14px 20px; margin-bottom: 28px; }
 .aide-sommaire ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
 .aide-sommaire a { color: var(--anthracite); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--pierre); }
-.aide-sommaire a:hover { color: var(--taupe); border-color: var(--taupe); }
+.aide-sommaire a:hover { color: var(--bleu); border-color: var(--bleu); }
 
 .aide-partie { margin-bottom: 36px; scroll-margin-top: 80px; }
-.aide-h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 23px; font-weight: 600; color: var(--anthracite); }
-.aide-h2 span { width: 36px; height: 36px; border-radius: 50%; background: var(--anthracite); color: var(--ivoire); display: grid; place-items: center; font-size: 17px; flex: none; }
+.aide-h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 23px; font-weight: 600; color: var(--bleu); }
+.aide-h2 span { width: 36px; height: 36px; background: var(--bleu); color: #fff; display: grid; place-items: center; font-size: 17px; flex: none; }
 .aide-h3 { margin: 18px 0 8px; font-size: 18px; color: var(--anthracite); }
 
 .aide-flux { display: flex; align-items: stretch; gap: 8px; margin: 14px 0 18px; flex-wrap: wrap; }
-.aide-flux-bloc { flex: 1 1 180px; background: #fff; border-radius: 10px; border-top: 5px solid var(--c); padding: 12px 14px; }
+.aide-flux-bloc { flex: 1 1 180px; background: #fff; border-top: 5px solid var(--c); padding: 12px 14px; }
 .aide-flux-bloc strong { display: block; color: var(--c); margin-bottom: 2px; }
 .aide-flux-bloc span { font-size: 14px; color: var(--gris); }
 .aide-flux-fleche { align-self: center; font-size: 22px; color: var(--taupe); }
 
-.aide-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin: 10px 0 6px; font-size: 15px; }
-.aide-table th { text-align: left; background: var(--pierre); padding: 8px 12px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.aide-table { width: 100%; border-collapse: collapse; background: #fff; overflow: hidden; margin: 10px 0 6px; font-size: 15px; }
+.aide-table th { text-align: left; color: var(--anthracite); background: var(--pierre); padding: 8px 12px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 .aide-table td { padding: 9px 12px; border-top: 1px solid var(--ivoire); vertical-align: top; }
 .aide-table td:first-child { font-weight: 600; white-space: nowrap; }
 .aide-mails td:first-child { white-space: normal; width: 24%; }
 
-.aide-adresse { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--anthracite); color: var(--ivoire); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
-.aide-adresse span { font-size: 14px; opacity: .8; }
-.aide-adresse strong { font: 600 19px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .02em; word-break: break-all; }
+.aide-adresse { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--bleu); color: #fff; padding: 16px 20px; margin-bottom: 20px; }
+.aide-adresse span { font-size: 14px; }
+.aide-adresse strong { font: 600 19px "CZ JetBrains Mono", "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; word-break: break-all; }
 
-.aide-etape { display: grid; grid-template-columns: 52px 1fr; gap: 16px; background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; border-left: 6px solid var(--c); }
-.aide-num { width: 52px; height: 52px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 700; }
+.aide-etape { display: grid; grid-template-columns: 52px 1fr; gap: 16px; background: #fff; padding: 20px; margin-bottom: 16px; border-left: 6px solid var(--c); }
+.aide-num { width: 52px; height: 52px; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 700; }
 .aide-icone { width: 26px; height: 26px; color: #fff; }
 .aide-etape h3 { margin: 2px 0 6px; font-size: 19px; color: var(--anthracite); }
 
-.aide-ecran { border: 1px solid var(--pierre); border-radius: 8px; overflow: hidden; margin: 10px 0 12px; max-width: 420px; }
-.aide-barre { background: var(--pierre); padding: 6px 10px; font: 12px "IBM Plex Mono", ui-monospace, monospace; color: var(--anthracite); }
+.aide-ecran { border: 1px solid var(--pierre); overflow: hidden; margin: 10px 0 12px; max-width: 420px; }
+.aide-barre { background: var(--pierre); padding: 6px 10px; font: 12px "CZ JetBrains Mono", "JetBrains Mono", ui-monospace, monospace; color: var(--anthracite); }
 .aide-corps { padding: 14px 16px; background: #FCFBF9; }
 .aide-titre { font-weight: 600; margin-bottom: 10px; }
-.aide-champ { display: flex; justify-content: space-between; gap: 12px; border: 1px solid #cfc8bd; border-radius: 5px; padding: 7px 10px; margin-bottom: 8px; background: #fff; font-size: 14px; }
+.aide-champ { display: flex; justify-content: space-between; gap: 12px; border: 1px solid #cfc8bd; padding: 7px 10px; margin-bottom: 8px; background: #fff; font-size: 14px; }
 .aide-champ em { font-style: normal; color: var(--gris); }
-.aide-champ b { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--c); }
+.aide-champ b { font-family: "CZ JetBrains Mono", "JetBrains Mono", ui-monospace, monospace; color: var(--c); }
 .aide-case { font-size: 14px; margin: 4px 0 10px; }
-.aide-bouton { display: inline-block; background: var(--c); color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; border-radius: 5px; }
+.aide-bouton { display: inline-block; background: var(--c); color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; }
 .aide-parcours li { margin-bottom: 8px; }
 
-.aide-encadre { border-radius: 10px; padding: 18px 20px; margin-top: 18px; }
+.aide-encadre { padding: 18px 20px; margin-top: 18px; }
 .aide-encadre h3 { margin: 0 0 8px; font-size: 17px; }
 .aide-encadre p { margin: 0; }
 .aide-savoir { background: var(--ambre-clair); border: 1px solid #ecd3a4; }
@@ -429,17 +430,17 @@ onMounted(async () => {
 .aide-bientot { background: var(--bleu-clair); border: 1px solid #c5d7e5; }
 .aide-bientot h3 { color: var(--bleu); }
 
-.aide-faq { margin: 0; background: #fff; border-radius: 10px; padding: 6px 20px; }
+.aide-faq { margin: 0; background: #fff; padding: 6px 20px; }
 .aide-faq dt { font-weight: 600; padding-top: 14px; }
 .aide-faq dd { margin: 4px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ivoire); color: var(--anthracite); }
 .aide-faq dd:last-child { border-bottom: 0; }
 
-.aide-contact { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--vert-clair); border: 1px solid #c3d8c8; border-left: 6px solid var(--vert); border-radius: 10px; padding: 16px 20px; }
+.aide-contact { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--vert-clair); border: 1px solid #c3d8c8; border-left: 6px solid var(--vert); padding: 16px 20px; }
 .aide-contact span { font-size: 14px; color: var(--vert); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 .aide-contact strong { white-space: pre-line; }
 
 @media (max-width: 640px) {
-  .aide { padding: 24px 16px; border-radius: 0; }
+  .aide { padding: 24px 16px; }
   .aide-imprimer { position: static; margin-top: 10px; }
   .aide-sommaire ol { columns: 1; }
   .aide-etape { grid-template-columns: 1fr; }

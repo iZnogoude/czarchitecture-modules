@@ -1,12 +1,33 @@
-import '../css/charte.css'
-import { estPortailALaCharte, langueDeLaPage, SOUS_TITRE_CONNEXION, texte, TITRE_CARTE } from './portail.js'
+import '../css/commun.css'
+import '../css/portail.css'
+import '../css/gestion.css'
+import { estGestionALaCharte, estPortailALaCharte, langueDeLaPage, poserIcone, SOUS_TITRE_CONNEXION, texte, TITRE_CARTE } from './portail.js'
 
 /*
- * Portail client à la charte. La feuille de style ne s'applique que sous
- * .theme-czarchitecture ; ce script ne fait rien ailleurs (back-office compris).
+ * Portail client et back-office à la charte. Les feuilles de style ne s'appliquent que
+ * sous nos deux classes de thème ; ce script ne fait rien ailleurs.
  */
+const portail = estPortailALaCharte(document.body)
+const gestion = estGestionALaCharte(document.body)
+
+if (portail || gestion) poserIcone(document)
+
+// Avant la connexion, l'application démarre en anglais : on charge la langue de la page
+// (celle du serveur). Après la connexion, elle prend celle de la société ou du compte.
+function chargerLangueDeLaPage(langue) {
+  if (!langue || langue === 'en') return
+  setTimeout(() => {
+    window.InvoiceShelf.loadLanguage(langue).catch(() => {})
+  }, 0)
+}
+
 window.InvoiceShelf.booting(() => {
-  if (!estPortailALaCharte(document.body)) return
+  if (gestion) {
+    chargerLangueDeLaPage(langueDeLaPage(document.documentElement.lang))
+    return
+  }
+
+  if (!portail) return
 
   // Sous-titre de la connexion : le cœur y réutilise la phrase de l'interrupteur
   // « Accès au portail » de l'écran client. Remplacé sur le portail seulement.
@@ -25,11 +46,5 @@ window.InvoiceShelf.booting(() => {
     set: () => {},
   })
 
-  // Avant la connexion, l'application démarre en anglais : on charge la langue de la
-  // page (celle du serveur). Après la connexion, le portail prend celle de la société.
-  if (langue && langue !== 'en') {
-    setTimeout(() => {
-      window.InvoiceShelf.loadLanguage(langue).catch(() => {})
-    }, 0)
-  }
+  chargerLangueDeLaPage(langue)
 })

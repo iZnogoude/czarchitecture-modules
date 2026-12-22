@@ -1,0 +1,124 @@
+/*
+ * Portail client à la charte : ce que commun.css ne règle pas. Tout est sous
+ * .theme-czarchitecture (réglage de société customer_portal_theme).
+ */
+.theme-czarchitecture :is(h2, h3) { font-weight: 500; color: var(--cz-anthracite); }
+
+/* Libellés de champs : petites capitales. */
+.theme-czarchitecture label {
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cz-anthracite);
+}
+
+/* Champs : filet bas, fond ivoire (formulaires du site). */
+.theme-czarchitecture input[type="email"],
+.theme-czarchitecture input[type="password"],
+.theme-czarchitecture input[type="text"] {
+  background-color: var(--cz-ivoire);
+  border-width: 0 0 1px;
+  border-color: var(--cz-anthracite);
+  box-shadow: none;
+}
+
+/* Boutons : capitales espacées. */
+.theme-czarchitecture button[type="submit"],
+.theme-czarchitecture .bg-btn-primary {
+  font-family: var(--cz-texte);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Liens d'accent soulignés. */
+.theme-czarchitecture a.text-primary-500 { color: var(--cz-bleu); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Connexion (mise en page « auth » du portail) ----------
+   Le logo (dessiné pour un fond blanc) et la carte forment un seul bloc blanc, avec
+   les repères de coupe du site aux angles. */
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl) { position: relative; }
+.theme-czarchitecture .max-w-md > .mb-10 {
+  margin-bottom: 0;
+  padding: 32px 32px 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--cz-filet);
+  border-bottom: 0;
+}
+.theme-czarchitecture .max-w-md > .mb-10 img { width: 150px; }
+.theme-czarchitecture .max-w-md > .mb-10 + .rounded-2xl {
+  border-color: var(--cz-filet);
+  border-top: 0;
+  box-shadow: none;
+}
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::before,
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--cz-bleu);
+  pointer-events: none;
+}
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::before { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
+.theme-czarchitecture .max-w-md:has(> .mb-10 + .rounded-2xl)::after { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
+.theme-czarchitecture .max-w-md > .rounded-2xl h1 { font-size: 26px; text-align: center; }
+.theme-czarchitecture .max-w-md > .rounded-2xl h1 + p {
+  text-align: center;
+  color: var(--cz-gris);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cz-filet);
+}
+
+/* ---------- Portail connecté ---------- */
+.theme-czarchitecture header.fixed {
+  height: 72px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: #FFFFFF;
+  border-color: var(--cz-filet);
+  box-shadow: none;
+}
+.theme-czarchitecture header.fixed img.h-6 { height: 52px; }
+.theme-czarchitecture header.fixed > div:first-child { gap: 36px; height: 100%; }
+.theme-czarchitecture header.fixed nav { gap: 28px; height: 100%; align-self: stretch; }
+.theme-czarchitecture header.fixed nav a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cz-gris);
+  border-bottom: 2px solid transparent;
+}
+.theme-czarchitecture header.fixed nav a:hover { color: var(--cz-anthracite); }
+.theme-czarchitecture header.fixed nav a.text-primary-500 {
+  color: var(--cz-bleu);
+  font-weight: 600;
+  border-bottom-color: var(--cz-bleu);
+  text-decoration: none;
+}
+.theme-czarchitecture header.fixed + main { margin-top: 72px; }
+.theme-czarchitecture header.fixed img.rounded-full { border-radius: 0; }
+
+/* Cartes chiffrées du tableau de bord : filet de couleur en haut. */
+.theme-czarchitecture main .grid > a.border,
+.theme-czarchitecture main .grid > div.border { border-top: 3px solid var(--cz-pierre); }
+.theme-czarchitecture main .grid > :nth-child(1).border { border-top-color: var(--cz-ambre); }
+.theme-czarchitecture main .grid > :nth-child(2).border { border-top-color: var(--cz-taupe); }
+.theme-czarchitecture main .grid > :nth-child(3).border { border-top-color: var(--cz-bleu); }
+.theme-czarchitecture main .grid > :nth-child(4).border { border-top-color: var(--cz-vert); }
+.theme-czarchitecture main .text-2xl.font-semibold { font-weight: 300; font-size: 28px; }
+.theme-czarchitecture main p.text-sm.font-medium.text-muted {
+  font-family: var(--cz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

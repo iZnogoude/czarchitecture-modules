@@ -4,11 +4,15 @@
 # Les valeurs qui changent entre le banc et le serveur viennent de l'environnement
 # ({{ env "…" }}, filtre « template » activé dans compose.yml).
 
-theme: auto
+# Clair, comme le back-office. Authelia ne permet de changer ni couleurs ni polices.
+theme: light
 
 server:
   # Portail servi sous /authelia du sous-domaine du back-office : aucun DNS en plus.
   address: 'tcp://:9091/authelia'
+  # Logo et icône de l'agence (logo.png, favicon.ico), gardés hors de ce dépôt.
+  # Vide par défaut : Authelia refuse de démarrer si le dossier indiqué n'existe pas.
+  asset_path: '{{ env "CZ_LOGO_DOSSIER" }}'
 
 log:
   level: info

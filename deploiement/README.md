@@ -45,11 +45,11 @@ $dc up -d --build
 $dc exec app php artisan invoiceshelf:install --admin-email=… --admin-password=… \
     --company=… --currency=EUR --timezone=Europe/Paris --language=fr --no-interaction
 $dc exec app php artisan install:module Evenements 0.1.0
-$dc exec app php artisan install:module RendezVous 0.2.0
-$dc exec app php artisan install:module Demandes 0.2.0
-$dc exec app php artisan install:module Aide 0.2.1
+$dc exec app php artisan install:module RendezVous 0.2.1
+$dc exec app php artisan install:module Demandes 0.2.1
+$dc exec app php artisan install:module Aide 0.3.0
 $dc exec app php artisan install:module Session 0.1.0
-$dc exec app php artisan install:module Charte 0.2.0
+$dc exec app php artisan install:module Charte 0.3.0
 $dc exec app php artisan install:module Devis 0.1.0
 $dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
 ```
@@ -61,11 +61,16 @@ docker exec -i czarchitecture-prod-app-1 sh -c 'cat > /tmp/site.json' < <site>/s
 $dc exec app php artisan demandes:importer-questionnaire /tmp/site.json
 ```
 
-Charte du portail client (logo de l'agence, gardé hors du dépôt ; SVG statique ou PNG) :
+Charte du back-office et du portail client (logo de l'agence, gardé hors du dépôt ; SVG statique ou PNG) :
 
 ```bash
 docker exec -i czarchitecture-prod-app-1 php artisan charte:appliquer --logo=- < <logo>.svg
 ```
+
+Page de connexion d'Authelia (facultatif ; ni couleurs ni polices ne s'y changent) : déposer
+`logo.png` (fond transparent) et `favicon.ico` dans `<dossier privé>/assets`, lisibles par le
+compte 8000, **puis** mettre `AUTHELIA_LOGO_DOSSIER=/secrets/assets` dans `.env` et relancer
+`authelia`. Dossier indiqué mais absent : Authelia ne démarre pas.
 
 Devis (mentions et prestations de l'agence, gardées hors du dépôt ; relançable, ne remplace
 rien de ce qui a été modifié dans l'interface) :

@@ -124,11 +124,11 @@ onMounted(() => charger(1))
 /* Styles autonomes (règle du SDK) : seules les variables de thème de l'hôte sont reprises. */
 .dem { display: grid; gap: 1.25rem; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr); align-items: start; }
 @media (max-width: 64rem) { .dem { grid-template-columns: minmax(0, 1fr); } }
-.dem-carte { background: var(--color-surface); border: 1px solid var(--color-line-default); border-radius: 0.75rem; padding: 1.25rem; }
+.dem-carte { background: var(--color-surface); border: 1px solid var(--color-line-default); border-radius: var(--radius-xl, 0.75rem); padding: 1.25rem; }
 .dem-titre { font-size: 1.05rem; font-weight: 600; color: var(--color-heading); margin: 0 0 0.75rem; }
 .dem-sous-titre { font-size: 0.95rem; font-weight: 600; color: var(--color-heading); margin: 1.25rem 0 0.5rem; }
 .dem-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-.dem-entree { width: 100%; text-align: left; display: grid; gap: 0.15rem; padding: 0.6rem 0.75rem; border: 1px solid transparent; border-radius: 0.5rem; background: var(--color-surface-secondary); color: var(--color-body); cursor: pointer; font-size: 0.875rem; }
+.dem-entree { width: 100%; text-align: left; display: grid; gap: 0.15rem; padding: 0.6rem 0.75rem; border: 1px solid transparent; border-radius: var(--radius-lg, 0.5rem); background: var(--color-surface-secondary); color: var(--color-body); cursor: pointer; font-size: 0.875rem; }
 .dem-entree:hover { background: var(--color-hover); }
 .dem-active { border-color: var(--color-primary-500); }
 .dem-non-lue strong { color: var(--color-heading); }
@@ -140,7 +140,7 @@ onMounted(() => charger(1))
 .dem-discret { color: var(--color-muted); font-size: 0.85rem; margin: 0; }
 .dem-erreur { color: var(--color-alert-error-text); font-size: 0.875rem; margin: 0; }
 .dem-pages { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; gap: 0.5rem; }
-.dem-bouton { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.35rem 0.7rem; background: var(--color-surface); color: var(--color-heading); cursor: pointer; font-size: 0.8rem; }
+.dem-bouton { border: 1px solid var(--color-line-default); border-radius: var(--radius-lg, 0.5rem); padding: 0.35rem 0.7rem; background: var(--color-surface); color: var(--color-heading); cursor: pointer; font-size: 0.8rem; }
 .dem-bouton:disabled { opacity: 0.5; cursor: default; }
 .dem-entree:focus-visible, .dem-bouton:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
 </style>

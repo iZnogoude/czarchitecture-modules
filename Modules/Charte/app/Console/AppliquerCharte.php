@@ -13,7 +13,8 @@ use Modules\Charte\Support\Logo;
 use Modules\Charte\Support\LogoRefuse;
 
 /**
- * Donne au portail client la charte de l'agence : thème, titre et, si fourni, logo.
+ * Donne au portail client et au back-office la charte de l'agence : thème, titre, textes
+ * de connexion et, si fourni, logo.
  * Relançable : sans --logo, le logo en place est gardé ; un nouveau logo remplace
  * l'ancien (nom tiré de son contenu, pour que les navigateurs ne gardent pas l'ancien).
  *
@@ -27,7 +28,7 @@ final class AppliquerCharte extends Command
         {--titre= : Titre de l\'onglet (par défaut celui de la configuration)}
         {--societe= : Société (par défaut SITE_PUBLIC_COMPANY_ID)}';
 
-    protected $description = 'Applique la charte de l\'agence au portail client';
+    protected $description = 'Applique la charte de l\'agence au portail client et au back-office';
 
     public function handle(SettingsStore $reglages): int
     {
@@ -73,10 +74,22 @@ final class AppliquerCharte extends Command
         $reglages->putCompany($societe, Charte::REGLAGE_THEME, Charte::THEME);
         $reglages->putCompany($societe, Charte::REGLAGE_TITRE, $titre);
 
-        $this->components->info("Charte appliquée au portail de la société {$societe}.");
+        $logo ??= $reglages->getCompany($societe, Charte::REGLAGE_LOGO);
+        $reglages->putGlobal(Charte::GESTION_THEME, Charte::THEME_GESTION);
+        $reglages->putGlobal(Charte::GESTION_TITRE, $titre);
+        $reglages->putGlobal(Charte::GESTION_CARTE, (string) config('charte.gestion.carte'));
+        $reglages->putGlobal(Charte::GESTION_SOUS_TITRE, (string) config('charte.gestion.sous_titre'));
+
+        if ($logo) {
+            foreach (Charte::GESTION_LOGOS as $cle) {
+                $reglages->putGlobal($cle, $logo);
+            }
+        }
+
+        $this->components->info("Charte appliquée au back-office et au portail de la société {$societe}.");
         $this->components->twoColumnDetail('Thème', Charte::THEME);
         $this->components->twoColumnDetail('Titre', $titre);
-        $this->components->twoColumnDetail('Logo', (string) ($logo ?? $reglages->getCompany($societe, Charte::REGLAGE_LOGO, 'aucun')));
+        $this->components->twoColumnDetail('Logo', (string) ($logo ?: 'aucun'));
 
         return self::SUCCESS;
     }

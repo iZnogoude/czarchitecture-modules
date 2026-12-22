@@ -1,0 +1,182 @@
+/*
+ * Charte de l'agence (celle du site) : polices et couleurs communes au portail client
+ * (.theme-czarchitecture) et au back-office (.theme-czarchitecture-gestion). Le cœur pose
+ * l'une ou l'autre classe sur <body> d'après ses réglages (commande charte:appliquer) ;
+ * sans elle, rien ici n'agit.
+ *
+ * Polices sous licence SIL OFL 1.1 (resources/fonts/LICENCE-*), intégrées à la feuille :
+ * rien n'est chargé d'ailleurs.
+ */
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/montserrat-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "CZ JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+
+/*
+ * Jetons du cœur (resources/css/themes.css). Posés sur <html> et non sur <body> : les
+ * graphiques du cœur lisent leurs couleurs là. Ce sélecteur passe devant :root et devant
+ * [data-theme="dark"] : portail et back-office restent clairs, comme le site.
+ */
+:root:has(> body:is(.theme-czarchitecture, .theme-czarchitecture-gestion)) {
+  --cz-ivoire: #F5F2EC; --cz-pierre: #D9CCB9; --cz-taupe: #8F7A65; --cz-gris: #67635B; --cz-anthracite: #49443E;
+  --cz-bleu: #156082; --cz-bleu-fonce: #104A65; --cz-bleu-clair: #E0ECF1;
+  --cz-vert: #3F6B4A; --cz-vert-clair: #E3EDE5; --cz-ambre: #8A5714; --cz-ambre-clair: #FBF0DC;
+  --cz-rouge: #A33A2C; --cz-rouge-clair: #F6E3DF;
+  --cz-filet: #DDD5C9;
+  --cz-rayure: repeating-linear-gradient(-45deg, var(--cz-pierre) 0 2px, transparent 2px 9px);
+  --cz-texte: "CZ Montserrat", system-ui, sans-serif;
+  --cz-mono: "CZ JetBrains Mono", ui-monospace, monospace;
+
+  --font-base: var(--cz-texte);
+  --font-sans: var(--cz-texte);
+
+  --color-primary-50: #EFF5F8;
+  --color-primary-100: #DDEAF0;
+  --color-primary-200: #BBD4E0;
+  --color-primary-300: #8AB4C8;
+  --color-primary-400: #4F8CA8;
+  --color-primary-500: #156082;
+  --color-primary-600: #156082;
+  --color-primary-700: #104A65;
+  --color-primary-800: #0D3C52;
+  --color-primary-900: #0A2E3F;
+  --color-primary-950: #071F2B;
+  --color-on-primary: #FFFFFF;
+
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #FBF9F5;
+  --color-surface-tertiary: #FFFFFF;
+  --color-surface-muted: #ECE6DC;
+
+  --color-heading: var(--cz-anthracite);
+  --color-body: #2B2824;
+  --color-muted: var(--cz-gris);
+  --color-subtle: var(--cz-gris);
+
+  --color-line-light: #EEE9E1;
+  --color-line-default: var(--cz-filet);
+  --color-line-strong: #B9AE9F;
+  --color-control-border: #8A8378;
+
+  --color-hover: #F8F5F0;
+  --color-hover-strong: #F0EBE3;
+
+  /* Menu et barre du haut sur téléphone : ivoire, texte foncé. */
+  --color-header-from: var(--cz-bleu);
+  --color-header-to: var(--cz-bleu);
+  --color-chrome: var(--cz-ivoire);
+  --color-chrome-raised: #FFFFFF;
+  --color-chrome-fg: var(--cz-anthracite);
+  --color-chrome-muted: var(--cz-gris);
+  --color-chrome-line: var(--cz-filet);
+  --color-chrome-hover: rgb(143 122 101 / 0.12);
+  --color-chrome-active: #FFFFFF;
+  --color-chrome-accent: var(--cz-bleu);
+  --color-hero-from: var(--cz-bleu);
+  --color-hero-to: var(--cz-bleu);
+
+  --glass-fill: #FFFFFF;
+  --glass-fill-strong: #FFFFFF;
+  --glass-highlight: #FFFFFF;
+  --glass-edge: var(--cz-filet);
+  --glass-bar: rgb(255 255 255 / 0.95);
+  --ambient-1: transparent;
+  --ambient-2: transparent;
+  --ambient-3: transparent;
+
+  --color-btn-primary: var(--cz-bleu);
+  --color-btn-primary-hover: var(--cz-bleu-fonce);
+  --color-danger: var(--cz-rouge);
+  --color-danger-hover: #8A2F23;
+  --color-btn-danger: var(--cz-rouge);
+  --color-btn-danger-hover: #8A2F23;
+
+  /* Statuts : texte foncé sur teinte claire, 4,5:1 au moins. */
+  --color-status-green: var(--cz-vert);
+  --color-status-green-bg: var(--cz-vert-clair);
+  --color-status-yellow: var(--cz-ambre);
+  --color-status-yellow-bg: var(--cz-ambre-clair);
+  --color-status-red: var(--cz-rouge);
+  --color-status-red-bg: var(--cz-rouge-clair);
+  --color-status-blue: var(--cz-bleu);
+  --color-status-blue-bg: var(--cz-bleu-clair);
+  --color-status-purple: #6F5F50;
+  --color-status-purple-bg: #EFE9E0;
+  --color-status-gray: #5F5B54;
+  --color-status-gray-bg: #EFEBE5;
+  --color-status-red-fill: #D9705F;
+  --color-status-yellow-fill: #E0A84A;
+  --color-status-blue-fill: #8AB4C8;
+
+  --color-alert-warning-bg: var(--cz-ambre-clair);
+  --color-alert-warning-text: #7A4E12;
+  --color-alert-error-bg: var(--cz-rouge-clair);
+  --color-alert-error-text: #8A2F23;
+  --color-alert-success-bg: var(--cz-vert-clair);
+  --color-alert-success-text: var(--cz-vert);
+  --color-alert-info-bg: var(--cz-bleu-clair);
+  --color-alert-info-text: var(--cz-bleu-fonce);
+
+  /* Graphiques : ventes, recettes, dépenses. */
+  --color-chart-1: #156082;
+  --color-chart-2: #A68A6D;
+  --color-chart-3: #C2572E;
+
+  --color-focus: var(--cz-bleu);
+  --color-overlay: rgb(43 40 36 / 0.45);
+
+  /* Angles droits, comme sur le site. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --shadow-card: none;
+
+  color-scheme: light;
+}
+
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) {
+  font-family: var(--cz-texte);
+  color: var(--color-body);
+  background-color: #FFFFFF;
+}
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) :focus-visible { outline: 2px solid var(--cz-bleu); outline-offset: 2px; }
+
+/* Titre de page : chasse fixe, bleu, grande initiale (le « lettrage » du site). */
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) h1 {
+  font-family: var(--cz-mono);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--cz-bleu);
+}
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) h1::first-letter { font-size: 1.7em; line-height: 0.8; }
+@media (max-width: 47.99rem) {
+  :is(.theme-czarchitecture, .theme-czarchitecture-gestion) h1 { font-size: 21px; }
+}
+
+/* En-têtes de tableaux et pastilles de statut : petites capitales à chasse fixe. */
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) th {
+  font-family: var(--cz-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cz-gris);
+}
+/* Le cœur met l'intitulé des colonnes dans un élément à lui. */
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) th * { text-transform: inherit; letter-spacing: inherit; font: inherit; }
+:is(.theme-czarchitecture, .theme-czarchitecture-gestion) [class*="bg-status-"][class*="text-status-"] {
+  font-family: var(--cz-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  border-radius: 0;
+}

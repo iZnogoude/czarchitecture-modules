@@ -1,0 +1,58 @@
+/*
+ * Back-office à la charte : ce que les couleurs de commun.css ne suffisent pas à régler.
+ * Tout est sous .theme-czarchitecture-gestion (réglage admin_portal_theme).
+ */
+
+/* ---------- Menu de gauche : bande rayée, logo sur blanc, ivoire ---------- */
+.theme-czarchitecture-gestion aside.fixed {
+  padding-inline-start: 10px;
+  background: linear-gradient(var(--cz-ivoire), var(--cz-ivoire)) 10px 0 no-repeat, var(--cz-rayure) #FFFFFF;
+  border-inline-end: 1px solid var(--cz-filet);
+}
+.theme-czarchitecture-gestion aside.fixed > div:first-child {
+  height: auto;
+  min-height: 56px;
+  margin-bottom: 10px;
+  padding-block: 10px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--cz-filet);
+}
+.theme-czarchitecture-gestion aside.fixed > div:first-child img { width: auto; height: 84px; max-width: none; }
+.theme-czarchitecture-gestion aside.fixed.w-16 { padding-inline-start: 0; background: var(--cz-ivoire); }
+.theme-czarchitecture-gestion aside.fixed nav p {
+  font-family: var(--cz-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.theme-czarchitecture-gestion aside.fixed nav a[aria-current="page"] { color: var(--cz-bleu); font-weight: 600; }
+
+/* ---------- Logo du logiciel (menu replié, chargement, connexion sans logo) ---------- */
+.theme-czarchitecture-gestion svg[aria-label="InvoiceShelf"] { display: none; }
+.theme-czarchitecture-gestion :has(> svg[aria-label="InvoiceShelf"])::before {
+  content: "CZArchitecture";
+  font: 600 22px/1.4 var(--cz-mono);
+  color: var(--cz-bleu);
+}
+.theme-czarchitecture-gestion :has(> svg[aria-label="InvoiceShelf"][viewBox="0 0 48 48"])::before { content: "CZ"; }
+
+/* ---------- Bandeau bleu du tableau de bord : textes clairs ---------- */
+.theme-czarchitecture-gestion .from-hero-from {
+  --color-chrome-fg: #FFFFFF;
+  --color-chrome-muted: #D5E4EB;
+  --color-chrome-line: rgb(255 255 255 / 0.25);
+  --color-chrome-hover: rgb(255 255 255 / 0.1);
+  --color-chrome-active: rgb(255 255 255 / 0.15);
+  --color-chrome-accent: #FFFFFF;
+}
+
+.theme-czarchitecture-gestion .from-hero-from .text-chrome-fg\/70 { color: var(--color-chrome-muted); }
+
+/* ---------- Choix clair/sombre : sans effet ici, donc retiré ---------- */
+.theme-czarchitecture-gestion header.glass-bar .flex-1 + .flex > button:last-child,
+.theme-czarchitecture-gestion [role="menu"] > .px-2:has(> [role="group"].grid-cols-3) { display: none; }
+
+/* ---------- Connexion ---------- */
+.theme-czarchitecture-gestion main > .mb-8 > img { width: auto; height: 150px; }
+.theme-czarchitecture-gestion main > article.max-w-md { box-shadow: none; border-top: 3px solid var(--cz-bleu); }

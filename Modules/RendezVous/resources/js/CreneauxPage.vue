@@ -202,7 +202,7 @@ onMounted(charger)
 /* Styles autonomes (règle du SDK) : seules les variables de thème de l'hôte sont reprises. */
 .rdv { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; }
 @media (max-width: 64rem) { .rdv { grid-template-columns: minmax(0, 1fr); } }
-.rdv-carte { background: var(--color-surface); border: 1px solid var(--color-line-default); border-radius: 0.75rem; padding: 1.25rem; }
+.rdv-carte { background: var(--color-surface); border: 1px solid var(--color-line-default); border-radius: var(--radius-xl, 0.75rem); padding: 1.25rem; }
 .rdv-entete { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .rdv-titre { font-size: 1.05rem; font-weight: 600; color: var(--color-heading); margin: 0 0 0.75rem; }
 .rdv-entete .rdv-titre { margin: 0; }
@@ -210,12 +210,12 @@ onMounted(charger)
 .rdv-jour { padding: 0.75rem 0; border-top: 1px solid var(--color-line-default); }
 .rdv-jour-titre { font-size: 0.9rem; font-weight: 600; color: var(--color-heading); margin: 0 0 0.5rem; }
 .rdv-jour-titre::first-letter { text-transform: uppercase; }
-.rdv-creneau { padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--color-surface-secondary); margin-bottom: 0.5rem; }
+.rdv-creneau { padding: 0.5rem 0.75rem; border-radius: var(--radius-lg, 0.5rem); background: var(--color-surface-secondary); margin-bottom: 0.5rem; }
 .rdv-reserve { background: var(--color-status-green-bg); }
 .rdv-passe { opacity: 0.6; }
 .rdv-ligne { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: var(--color-body); }
 .rdv-heure { font-weight: 600; color: var(--color-heading); font-variant-numeric: tabular-nums; }
-.rdv-pastille { font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-surface-tertiary); color: var(--color-body); }
+.rdv-pastille { font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-surface-muted); color: var(--color-body); }
 .rdv-etat { font-size: 0.85rem; font-weight: 600; color: var(--color-status-green); }
 .rdv-details { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--color-body); }
 .rdv-details dt { color: var(--color-muted); }
@@ -226,10 +226,10 @@ onMounted(charger)
 .rdv-formulaire { display: grid; gap: 0.9rem; }
 .rdv-champ { display: grid; gap: 0.3rem; font-size: 0.875rem; color: var(--color-body); border: 0; padding: 0; margin: 0; }
 /* Cases à cocher exclues : le thème hôte dessine leur coche en image de fond, qu'un `background` effacerait. */
-.rdv-champ input:not([type="checkbox"]), .rdv-champ select { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.45rem 0.6rem; background: var(--color-surface); color: var(--color-heading); }
+.rdv-champ input:not([type="checkbox"]), .rdv-champ select { border: 1px solid var(--color-line-default); border-radius: var(--radius-lg, 0.5rem); padding: 0.45rem 0.6rem; background: var(--color-surface); color: var(--color-heading); }
 .rdv-champ legend { margin-bottom: 0.3rem; }
 .rdv-case { display: flex; gap: 0.4rem; align-items: center; }
-.rdv-bouton { border: 1px solid var(--color-line-default); border-radius: 0.5rem; padding: 0.45rem 0.8rem; background: var(--color-surface); color: var(--color-heading); cursor: pointer; font-size: 0.875rem; }
+.rdv-bouton { border: 1px solid var(--color-line-default); border-radius: var(--radius-lg, 0.5rem); padding: 0.45rem 0.8rem; background: var(--color-surface); color: var(--color-heading); cursor: pointer; font-size: 0.875rem; }
 .rdv-bouton:hover { background: var(--color-hover); }
 .rdv-principal { background: var(--color-primary-500); border-color: var(--color-primary-500); color: #fff; }
 .rdv-principal:hover { background: var(--color-primary-600); }

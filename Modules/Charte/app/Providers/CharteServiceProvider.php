@@ -10,10 +10,10 @@ use Modules\Charte\Console\AppliquerCharte;
 use Modules\Charte\Console\PreparerDevis;
 
 /**
- * Charte de l'agence, sur le portail client et sur les devis PDF.
- * Portail : une feuille de style et un script chargés sur toutes les pages, qui
- * n'agissent que sous la classe .theme-czarchitecture (posée par le cœur sur le portail
- * seulement). Devis : un modèle PDF (resources/views/pdf) et ses mentions, modifiables
+ * Charte de l'agence, sur le portail client, le back-office et les devis PDF.
+ * Pages : une feuille de style et un script chargés partout, qui n'agissent que sous les
+ * classes .theme-czarchitecture (portail) et .theme-czarchitecture-gestion (back-office),
+ * posées par le cœur d'après les réglages de charte:appliquer. Devis : un modèle PDF (resources/views/pdf) et ses mentions, modifiables
  * dans le menu « Mentions des devis ». Ni table, ni permission.
  */
 class CharteServiceProvider extends ModuleServiceProvider

@@ -15,6 +15,9 @@ for secret in session chiffrement_stockage jwt; do
   fi
 done
 
+# Logo et icône de la page de connexion (logo.png, favicon.ico) : facultatifs.
+(umask 077 && mkdir -p "$dossier/assets")
+
 # Authelia lit ce dossier sous le compte 8000 (PUID/PGID de compose.yml).
 if [ "$(id -u)" = 0 ]; then
   chown -R 8000:8000 "$dossier"
