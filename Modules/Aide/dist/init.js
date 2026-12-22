@@ -285,6 +285,16 @@ var _ = (e, t) => {
 								i("li", null, [i("strong", null, "Clients"), a(" → « Nouveau client » : la fiche du client (nom, e-mail, adresse).")]),
 								i("li", null, [i("strong", null, "Devis"), a(" → « Nouveau devis » : le client, les lignes (reprises des Articles ou saisies), puis « Envoyer par email » ou « Marquer comme envoyé ».")]),
 								i("li", null, [
+									a("Vos prestations sont déjà dans "),
+									i("strong", null, "Articles"),
+									a(". Le prix proposé est un point de départ : ajustez-le dans chaque devis. Un prix à 0 € est à définir.")
+								]),
+								i("li", null, [
+									a("La réserve imprimée sur les devis, la mention de TVA et le bas de page se changent dans "),
+									i("strong", null, "« Mentions des devis »"),
+									a(" (menu de gauche), bouton « Paramètres » de la carte du même nom. Un champ vidé ne s'imprime plus.")
+								]),
+								i("li", null, [
 									a("Devis accepté → "),
 									i("strong", null, "« Convertir en facture »"),
 									a(" : la facture reprend tout le devis.")
@@ -412,7 +422,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-762be3b7"]]), Y = "aide";
+}, [["__scopeId", "data-v-c9e5352f"]]), Y = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

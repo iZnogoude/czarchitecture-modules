@@ -49,7 +49,7 @@ $dc exec app php artisan install:module RendezVous 0.2.0
 $dc exec app php artisan install:module Demandes 0.2.0
 $dc exec app php artisan install:module Aide 0.2.1
 $dc exec app php artisan install:module Session 0.1.0
-$dc exec app php artisan install:module Charte 0.1.0
+$dc exec app php artisan install:module Charte 0.2.0
 $dc exec app php artisan install:module Devis 0.1.0
 $dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
 ```
@@ -65,6 +65,13 @@ Charte du portail client (logo de l'agence, gardé hors du dépôt ; SVG statiqu
 
 ```bash
 docker exec -i czarchitecture-prod-app-1 php artisan charte:appliquer --logo=- < <logo>.svg
+```
+
+Devis (mentions et prestations de l'agence, gardées hors du dépôt ; relançable, ne remplace
+rien de ce qui a été modifié dans l'interface) :
+
+```bash
+docker exec -i czarchitecture-prod-app-1 php artisan charte:devis --fichier=- < <devis>.json
 ```
 
 Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`cz-mail:1025`).

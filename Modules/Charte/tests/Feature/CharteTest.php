@@ -40,10 +40,10 @@ function cz_fichier_logo(string $contenu, string $extension = 'svg'): string
     return $chemin;
 }
 
-it('s\'installe avec sa feuille et son script, sans menu', function () {
+it('s\'installe avec sa feuille, son script et l\'entrée des mentions', function () {
     expect(Registry::allScripts())->toHaveKey('charte')
         ->and(Registry::allStyles())->toHaveKey('charte')
-        ->and(Registry::allMenu())->not->toHaveKey('charte');
+        ->and(Registry::allMenu())->toHaveKey('charte');
 });
 
 it('accepte un PNG et un SVG statique', function () {

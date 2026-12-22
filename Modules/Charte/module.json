@@ -1,7 +1,7 @@
 {
     "name": "Charte",
     "alias": "charte",
-    "description": "Portail client aux couleurs de l'agence : thème, polices, logo, titre et page de connexion en français.",
+    "description": "Portail client aux couleurs de l'agence : thème, polices, logo, titre et page de connexion en français ; devis PDF à la charte et leurs mentions.",
     "keywords": [
         "charte",
         "portail",
@@ -16,7 +16,7 @@
     "requires": {},
     "schema_version": 2,
     "slug": "charte",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "AGPL-3.0-only",
     "compatibility": {
         "invoiceshelf": ">=3.0.0-alpha.17 <4.0.0",

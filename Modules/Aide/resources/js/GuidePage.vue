@@ -203,6 +203,8 @@
             <ol class="aide-parcours">
               <li><strong>Clients</strong> → « Nouveau client » : la fiche du client (nom, e-mail, adresse).</li>
               <li><strong>Devis</strong> → « Nouveau devis » : le client, les lignes (reprises des Articles ou saisies), puis « Envoyer par email » ou « Marquer comme envoyé ».</li>
+              <li>Vos prestations sont déjà dans <strong>Articles</strong>. Le prix proposé est un point de départ : ajustez-le dans chaque devis. Un prix à 0 € est à définir.</li>
+              <li>La réserve imprimée sur les devis, la mention de TVA et le bas de page se changent dans <strong>« Mentions des devis »</strong> (menu de gauche), bouton « Paramètres » de la carte du même nom. Un champ vidé ne s'imprime plus.</li>
               <li>Devis accepté → <strong>« Convertir en facture »</strong> : la facture reprend tout le devis.</li>
               <li><strong>Factures</strong> → « Envoyer par email », puis <strong>« Enregistrer un paiement »</strong> à réception du règlement.</li>
             </ol>
