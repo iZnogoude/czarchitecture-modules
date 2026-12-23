@@ -50,6 +50,15 @@ services:
       AIDE_CONTACT: ${AIDE_CONTACT:-}
       # Portail client sur son propre hôte (sans Authelia) : vide, il reste sur APP_URL.
       CUSTOMER_PORTAL_URL: ${CUSTOMER_PORTAL_URL:-}
+      # Connexion unique par Authelia. Secret vide : le back-office garde sa propre page.
+      OIDC_CLIENT_ID: backoffice
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_ISSUER: https://${AUTHELIA_DOMAINE:?AUTHELIA_DOMAINE manquant}/authelia
+      OIDC_CLIENT_AUTH: post
+      # Banc local seulement : adresses directes, le conteneur ne joignant pas *.localhost.
+      OIDC_AUTHORIZE_URL: ${OIDC_AUTHORIZE_URL:-}
+      OIDC_TOKEN_URL: ${OIDC_TOKEN_URL:-}
+      OIDC_USERINFO_URL: ${OIDC_USERINFO_URL:-}
       # Lien « Code source » (AGPL) : nos modules et la version du cœur qu'ils complètent.
       INVOICESHELF_SOURCE_URL: ${INVOICESHELF_SOURCE_URL:-https://github.com/iZnogoude/czarchitecture-modules}
       N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?N8N_WEBHOOK_SECRET manquant}
@@ -171,6 +180,7 @@ services:
       AUTHELIA_SESSION_SECRET_FILE: /secrets/session
       AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /secrets/chiffrement_stockage
       AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /secrets/jwt
+      AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE: /secrets/oidc_hmac
     read_only: true
     tmpfs:
       - /tmp:rw,nosuid,nodev,size=16m

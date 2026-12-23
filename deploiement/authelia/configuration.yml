@@ -40,6 +40,9 @@ authentication_backend:
   file:
     path: /secrets/utilisateurs.yml
     watch: false
+    # L'adresse e-mail est acceptée comme identifiant.
+    search:
+      email: true
     password:
       algorithm: argon2
 
@@ -101,3 +104,31 @@ notifier:
     address: '{{ env "CZ_SMTP_ADRESSE" }}'
     sender: '{{ env "CZ_SMTP_EXPEDITEUR" }}'
     disable_require_tls: {{ env "CZ_SMTP_SANS_TLS" }}
+
+# Connexion unique : le back-office demande à Authelia qui est connecté (OpenID Connect)
+# au lieu d'afficher sa propre page. Le lien se fait par l'adresse e-mail, la même des
+# deux côtés. Secrets créés par preparer.sh ; l'empreinte seule est lue ici.
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: principale
+        algorithm: RS256
+        use: sig
+        key: {{ secret "/secrets/oidc_cle.pem" | mindent 10 "|" | msquote }}
+    clients:
+      - client_id: backoffice
+        client_name: Back-office
+        client_secret: '{{ secret "/secrets/oidc_client_empreinte" }}'
+        public: false
+        authorization_policy: '{{ env "CZ_NIVEAU" }}'
+        # Un seul client, le nôtre : pas d'écran de confirmation.
+        consent_mode: implicit
+        require_pkce: true
+        pkce_challenge_method: S256
+        redirect_uris:
+          - 'https://{{ env "CZ_DOMAINE" }}/auth/oidc/callback'
+        scopes: [openid, profile, email]
+        grant_types: [authorization_code]
+        response_types: [code]
+        token_endpoint_auth_method: client_secret_post
+        userinfo_signed_response_alg: none

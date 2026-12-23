@@ -99,7 +99,7 @@ statiques `/build/*`, `/favicons/*`, `/modules/(scripts|styles)/*` (code public)
 | Fichier | Rôle |
 |---|---|
 | `authelia/configuration.yml` | Configuration publique, sans secret (valeurs du serveur par l'environnement) |
-| `authelia/preparer.sh` | Crée le dossier privé et les trois secrets (jamais affichés, jamais remplacés) |
+| `authelia/preparer.sh` | Crée le dossier privé, les secrets (jamais affichés, jamais remplacés) et les textes français de la page |
 | `authelia/gabarits/` | E-mails d'Authelia en français (code de vérification, alerte de sécurité) |
 | `authelia/ajouter-compte.sh` | Ajoute un compte ; le mot de passe est tapé deux fois, sans écho |
 | `npm/gestion-avance.conf` | Bloc à coller dans l'onglet « Advanced » de l'hôte `gestion` de nginx-proxy-manager |
@@ -109,6 +109,7 @@ Sur le serveur, depuis `deploiement/` (le dossier privé est hors du dépôt) :
 ```bash
 authelia/preparer.sh <dossier privé>
 authelia/ajouter-compte.sh <dossier privé> <identifiant> <e-mail> "<Nom>"
+echo "OIDC_CLIENT_SECRET=$(cat <dossier privé>/oidc_client)" >> .env   # une seule fois (connexion unique)
 $dc up -d authelia                           # puis $dc restart authelia après chaque nouveau compte
 ```
 
@@ -119,6 +120,17 @@ avec Force SSL et HTTP/2 ; onglet « Advanced » : le contenu de `npm/gestion-av
 À la première connexion, la personne enregistre son application TOTP : Authelia lui envoie
 d'abord un code par e-mail (en recette, il arrive dans Mailpit). Authelia limite les
 demandes répétées de ce code (attente de quelques minutes).
+
+**Une seule connexion.** Le back-office ne montre pas sa propre page : il demande à Authelia
+qui est connecté (OpenID Connect, réglages `OIDC_*` de `compose.yml`), et le module `Session`
+y envoie directement. On se connecte avec l'adresse e-mail ou l'identifiant.
+- Le compte doit exister des deux côtés avec la **même adresse e-mail** ; Authelia n'en crée
+  aucun dans le back-office. Compte retiré puis recréé dans Authelia et refusé ensuite :
+  `$dc exec app php artisan sso:unlink <e-mail>`.
+- `APP_URL` doit être l'adresse `https://gestion.<domaine>`, sinon l'API refuse la session.
+- La déconnexion ferme les deux sessions.
+- Si la liaison échoue, la page de connexion du back-office s'affiche en secours, avec le mot
+  de passe du back-office. `OIDC_CLIENT_SECRET` vide : retour aux deux connexions.
 
 Points notables :
 - Le préfixe `AUTHELIA_` est réservé à Authelia : nos valeurs passent par `CZ_*` dans le
@@ -192,7 +204,8 @@ Reproduit la production sur un poste, sans rien publier. Le back-office est sur
 http://localhost:8095, le site sur http://localhost:8096, n8n sur 8097 et Mailpit sur 8098
 (tous sur 127.0.0.1). https://gestion.czarchitecture.localhost (port 443, certificat
 autosigné) reproduit l'hôte NPM avec Authelia ; compte de test `agence-test`, mot de passe
-dans `local/authelia-test.txt`. https://portail.czarchitecture.localhost reproduit l'hôte
+dans `local/authelia-test.txt` (pour la connexion unique, créer un compte Authelia avec
+l'e-mail d'un compte du back-office). https://portail.czarchitecture.localhost reproduit l'hôte
 du portail client (`CUSTOMER_PORTAL_URL` du `.env` local), avec les limites de NPM. Pour s'y connecter au back-office, relancer `app` avec
 `APP_URL=https://gestion.czarchitecture.localhost SESSION_SECURE_COOKIE=true` devant la
 commande compose.

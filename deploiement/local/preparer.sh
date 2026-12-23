@@ -83,6 +83,20 @@ if [ ! -d authelia-prive ]; then
   echo "compte de test agence-test, mot de passe dans $(pwd)/authelia-test.txt"
 fi
 
+# Connexion unique. Banc plus ancien : relancer d'abord ../authelia/preparer.sh en root
+# sur authelia-prive, pour créer les nouveaux secrets.
+if ! grep -q '^OIDC_CLIENT_SECRET=' .env; then
+  secret=$(docker run --rm --entrypoint cat -v "$(pwd)/authelia-prive:/d:ro" authelia/authelia:4.39.28 /d/oidc_client)
+  cat >> .env <<EOF
+OIDC_CLIENT_SECRET=$secret
+OIDC_AUTHORIZE_URL=https://gestion.czarchitecture.localhost/authelia/api/oidc/authorization
+OIDC_TOKEN_URL=http://czarchitecture-proxy-local-proxy-1:8094/authelia/api/oidc/token
+OIDC_USERINFO_URL=http://czarchitecture-proxy-local-proxy-1:8094/authelia/api/oidc/userinfo
+EOF
+  unset secret
+  echo "variables de connexion unique ajoutées à $(pwd)/.env"
+fi
+
 if [ ! -e "$site/deploiement/.env" ]; then
   (umask 077 && cat > "$site/deploiement/.env" <<EOF
 VERSION_SITE=local

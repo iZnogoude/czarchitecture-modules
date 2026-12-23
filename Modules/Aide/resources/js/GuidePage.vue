@@ -62,55 +62,33 @@
       <!-- 2. Se connecter -->
       <section :id="SOMMAIRE[1].id" class="aide-partie">
         <h2 class="aide-h2"><span>2</span>{{ SOMMAIRE[1].titre }}</h2>
-        <p>Deux écrans, deux mots de passe, une minute.</p>
+        <p>Un seul écran, une adresse e-mail, un mot de passe.</p>
 
         <div class="aide-adresse"><span>Adresse à ouvrir dans votre navigateur</span><strong>{{ adresse }}</strong></div>
 
         <div class="aide-etape" style="--c: var(--taupe)">
           <div class="aide-num">1</div>
           <div>
-            <h3>La porte d'entrée : « Se connecter »</h3>
-            <p>Ce premier écran protège l'accès au back-office.</p>
+            <h3>La page « Se connecter »</h3>
+            <p>Elle porte le logo de l'agence et protège l'accès au back-office.</p>
             <div class="aide-ecran">
               <div class="aide-barre">…/authelia</div>
               <div class="aide-corps">
                 <div class="aide-titre">Se connecter</div>
-                <div class="aide-champ"><em>Nom d'utilisateur</em><b>votre identifiant</b></div>
-                <div class="aide-champ"><em>Mot de passe</em><b>mot de passe n° 1</b></div>
+                <div class="aide-champ"><em>Adresse e-mail</em><b>votre adresse e-mail</b></div>
+                <div class="aide-champ"><em>Mot de passe</em><b>votre mot de passe</b></div>
                 <div class="aide-case">☐ Se souvenir de moi</div>
                 <span class="aide-bouton">Se connecter</span>
               </div>
             </div>
             <ul>
-              <li>L'<strong>identifiant</strong> et le <strong>mot de passe n° 1</strong> sont ceux de cette porte d'entrée.</li>
               <li>Cochez <strong>« Se souvenir de moi »</strong> uniquement sur votre ordinateur personnel : vous restez connecté(e) environ un mois. Jamais sur un ordinateur partagé.</li>
             </ul>
           </div>
         </div>
 
-        <div class="aide-etape" style="--c: var(--vert)">
-          <div class="aide-num">2</div>
-          <div>
-            <h3>Le back-office</h3>
-            <p>C'est la connexion du logiciel lui-même, avec le logo de l'agence.</p>
-            <div class="aide-ecran">
-              <div class="aide-barre">…/login</div>
-              <div class="aide-corps">
-                <div class="aide-titre">Back-office</div>
-                <div class="aide-champ"><em>Email</em><b>votre e-mail du back-office</b></div>
-                <div class="aide-champ"><em>Mot de passe</em><b>mot de passe n° 2</b></div>
-                <span class="aide-bouton">Se connecter</span>
-              </div>
-            </div>
-            <ul>
-              <li>L'<strong>e-mail</strong> et le <strong>mot de passe n° 2</strong> sont ceux de votre compte dans le back-office.</li>
-              <li>N'utilisez pas le lien « Mot de passe oublié ? » : passez par le contact en bas de ce guide.</li>
-            </ul>
-          </div>
-        </div>
-
         <div class="aide-etape" style="--c: var(--anthracite)">
-          <div class="aide-num">3</div>
+          <div class="aide-num">2</div>
           <div>
             <h3>Vous y êtes</h3>
             <p>Le tableau de bord s'affiche. La suite de ce guide présente chaque écran.</p>
@@ -120,8 +98,8 @@
         <div class="aide-encadre aide-savoir">
           <h3>Bon à savoir</h3>
           <ul>
-            <li><strong>Deux mots de passe différents</strong> : un pour la porte d'entrée (étape 1), un pour le back-office (étape 2).</li>
-            <li><strong>5 erreurs de suite à l'étape 1</strong> bloquent l'accès pendant 30 minutes. Attendez, puis réessayez calmement.</li>
+            <li><strong>Se déconnecter</strong> : cliquez sur votre nom en bas du menu, puis « Déconnexion ».</li>
+            <li><strong>5 erreurs de suite</strong> bloquent l'accès pendant 30 minutes. Attendez, puis réessayez calmement.</li>
             <li><strong>Mot de passe oublié</strong> : il n'y a pas de bouton pour le refaire soi-même. Le contact en bas de ce guide vous en crée un nouveau.</li>
             <li>Ne transmettez jamais vos mots de passe par e-mail ou par SMS, à personne.</li>
           </ul>

@@ -143,28 +143,22 @@ var _ = (e, t) => {
 						class: "aide-partie"
 					}, [
 						i("h2", w, [s[8] ||= i("span", null, "2", -1), a(m(_[1].titre), 1)]),
-						s[10] ||= i("p", null, "Deux écrans, deux mots de passe, une minute.", -1),
+						s[10] ||= i("p", null, "Un seul écran, une adresse e-mail, un mot de passe.", -1),
 						i("div", T, [s[9] ||= i("span", null, "Adresse à ouvrir dans votre navigateur", -1), i("strong", null, m(Y.value), 1)]),
 						s[11] ||= i("div", {
 							class: "aide-etape",
 							style: { "--c": "var(--taupe)" }
 						}, [i("div", { class: "aide-num" }, "1"), i("div", null, [
-							i("h3", null, "La porte d'entrée : « Se connecter »"),
-							i("p", null, "Ce premier écran protège l'accès au back-office."),
+							i("h3", null, "La page « Se connecter »"),
+							i("p", null, "Elle porte le logo de l'agence et protège l'accès au back-office."),
 							i("div", { class: "aide-ecran" }, [i("div", { class: "aide-barre" }, "…/authelia"), i("div", { class: "aide-corps" }, [
 								i("div", { class: "aide-titre" }, "Se connecter"),
-								i("div", { class: "aide-champ" }, [i("em", null, "Nom d'utilisateur"), i("b", null, "votre identifiant")]),
-								i("div", { class: "aide-champ" }, [i("em", null, "Mot de passe"), i("b", null, "mot de passe n° 1")]),
+								i("div", { class: "aide-champ" }, [i("em", null, "Adresse e-mail"), i("b", null, "votre adresse e-mail")]),
+								i("div", { class: "aide-champ" }, [i("em", null, "Mot de passe"), i("b", null, "votre mot de passe")]),
 								i("div", { class: "aide-case" }, "☐ Se souvenir de moi"),
 								i("span", { class: "aide-bouton" }, "Se connecter")
 							])]),
 							i("ul", null, [i("li", null, [
-								a("L'"),
-								i("strong", null, "identifiant"),
-								a(" et le "),
-								i("strong", null, "mot de passe n° 1"),
-								a(" sont ceux de cette porte d'entrée.")
-							]), i("li", null, [
 								a("Cochez "),
 								i("strong", null, "« Se souvenir de moi »"),
 								a(" uniquement sur votre ordinateur personnel : vous restez connecté(e) environ un mois. Jamais sur un ordinateur partagé.")
@@ -172,44 +166,24 @@ var _ = (e, t) => {
 						])], -1),
 						s[12] ||= i("div", {
 							class: "aide-etape",
-							style: { "--c": "var(--vert)" }
-						}, [i("div", { class: "aide-num" }, "2"), i("div", null, [
-							i("h3", null, "Le back-office"),
-							i("p", null, "C'est la connexion du logiciel lui-même, avec le logo de l'agence."),
-							i("div", { class: "aide-ecran" }, [i("div", { class: "aide-barre" }, "…/login"), i("div", { class: "aide-corps" }, [
-								i("div", { class: "aide-titre" }, "Back-office"),
-								i("div", { class: "aide-champ" }, [i("em", null, "Email"), i("b", null, "votre e-mail du back-office")]),
-								i("div", { class: "aide-champ" }, [i("em", null, "Mot de passe"), i("b", null, "mot de passe n° 2")]),
-								i("span", { class: "aide-bouton" }, "Se connecter")
-							])]),
-							i("ul", null, [i("li", null, [
-								a("L'"),
-								i("strong", null, "e-mail"),
-								a(" et le "),
-								i("strong", null, "mot de passe n° 2"),
-								a(" sont ceux de votre compte dans le back-office.")
-							]), i("li", null, "N'utilisez pas le lien « Mot de passe oublié ? » : passez par le contact en bas de ce guide.")])
-						])], -1),
-						s[13] ||= i("div", {
-							class: "aide-etape",
 							style: { "--c": "var(--anthracite)" }
-						}, [i("div", { class: "aide-num" }, "3"), i("div", null, [i("h3", null, "Vous y êtes"), i("p", null, "Le tableau de bord s'affiche. La suite de ce guide présente chaque écran.")])], -1),
-						s[14] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
-							i("li", null, [i("strong", null, "Deux mots de passe différents"), a(" : un pour la porte d'entrée (étape 1), un pour le back-office (étape 2).")]),
-							i("li", null, [i("strong", null, "5 erreurs de suite à l'étape 1"), a(" bloquent l'accès pendant 30 minutes. Attendez, puis réessayez calmement.")]),
+						}, [i("div", { class: "aide-num" }, "2"), i("div", null, [i("h3", null, "Vous y êtes"), i("p", null, "Le tableau de bord s'affiche. La suite de ce guide présente chaque écran.")])], -1),
+						s[13] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
+							i("li", null, [i("strong", null, "Se déconnecter"), a(" : cliquez sur votre nom en bas du menu, puis « Déconnexion ».")]),
+							i("li", null, [i("strong", null, "5 erreurs de suite"), a(" bloquent l'accès pendant 30 minutes. Attendez, puis réessayez calmement.")]),
 							i("li", null, [i("strong", null, "Mot de passe oublié"), a(" : il n'y a pas de bouton pour le refaire soi-même. Le contact en bas de ce guide vous en crée un nouveau.")]),
 							i("li", null, "Ne transmettez jamais vos mots de passe par e-mail ou par SMS, à personne.")
 						])], -1),
-						s[15] ||= i("div", { class: "aide-encadre aide-bientot" }, [i("h3", null, "Bientôt : une sécurité en plus"), i("p", null, "Avant que les vrais dossiers de vos clients n'arrivent dans le back-office, l'étape 1 demandera aussi un code à 6 chiffres affiché par une application sur votre téléphone. Vous serez accompagné(e) pour l'installer (quelques minutes, une seule fois).")], -1)
+						s[14] ||= i("div", { class: "aide-encadre aide-bientot" }, [i("h3", null, "Bientôt : une sécurité en plus"), i("p", null, "Avant que les vrais dossiers de vos clients n'arrivent dans le back-office, l'étape 1 demandera aussi un code à 6 chiffres affiché par une application sur votre téléphone. Vous serez accompagné(e) pour l'installer (quelques minutes, une seule fois).")], -1)
 					], 8, C),
 					i("section", {
 						id: _[2].id,
 						class: "aide-partie"
 					}, [
-						i("h2", D, [s[16] ||= i("span", null, "3", -1), a(m(_[2].titre), 1)]),
-						s[21] ||= i("h3", { class: "aide-h3" }, "Le menu de gauche", -1),
-						s[22] ||= i("p", null, "Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.", -1),
-						s[23] ||= i("table", { class: "aide-table" }, [i("tbody", null, [
+						i("h2", D, [s[15] ||= i("span", null, "3", -1), a(m(_[2].titre), 1)]),
+						s[20] ||= i("h3", { class: "aide-h3" }, "Le menu de gauche", -1),
+						s[21] ||= i("p", null, "Chaque icône ouvre un écran ; son nom s'affiche au survol. En haut de la page, « Rechercher ou aller à… » mène à un écran ou à un document, et le bouton « Nouveau » en crée un directement.", -1),
+						s[22] ||= i("table", { class: "aide-table" }, [i("tbody", null, [
 							i("tr", null, [i("td", null, "Tableau de bord"), i("td", null, "Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.")]),
 							i("tr", null, [i("td", null, "Rendez-vous"), i("td", null, "Vos créneaux. La réservation en ligne n'est pas proposée sur le site actuel.")]),
 							i("tr", null, [i("td", null, "Demandes"), i("td", null, "Les anciennes demandes. Les nouvelles arrivent dans votre boîte e-mail.")]),
@@ -222,7 +196,7 @@ var _ = (e, t) => {
 						i("div", O, [i("div", k, [o(l, {
 							name: "CalendarDaysIcon",
 							class: "aide-icone"
-						})]), s[17] ||= i("div", null, [
+						})]), s[16] ||= i("div", null, [
 							i("h3", null, "Rendez-vous"),
 							i("p", null, [i("strong", null, "La réservation en ligne n'est pas proposée sur le site actuel :"), a(" un créneau ouvert ici n'y apparaît pas. Ce qui suit servira si elle est remise en place.")]),
 							i("p", null, "L'écran montre une semaine ; « ← Semaine précédente » et « Semaine suivante → » font défiler les semaines."),
@@ -254,7 +228,7 @@ var _ = (e, t) => {
 						i("div", A, [i("div", j, [o(l, {
 							name: "InboxIcon",
 							class: "aide-icone"
-						})]), s[18] ||= i("div", null, [
+						})]), s[17] ||= i("div", null, [
 							i("h3", null, "Demandes"),
 							i("p", null, [i("strong", null, "Les demandes du site arrivent maintenant dans la boîte e-mail de l'agence"), a(", avec leurs fichiers. Cet écran ne garde que les anciennes.")]),
 							i("p", null, "À gauche, la liste « Reçues du site », la plus récente en haut ; à droite, la fiche de la demande choisie."),
@@ -278,7 +252,7 @@ var _ = (e, t) => {
 						i("div", M, [i("div", N, [o(l, {
 							name: "DocumentTextIcon",
 							class: "aide-icone"
-						})]), s[19] ||= i("div", null, [
+						})]), s[18] ||= i("div", null, [
 							i("h3", null, "Clients, devis et factures"),
 							i("p", null, "Le parcours habituel, dans le menu « Ventes » :"),
 							i("ol", { class: "aide-parcours" }, [
@@ -310,7 +284,7 @@ var _ = (e, t) => {
 						i("div", P, [i("div", F, [o(l, {
 							name: "KeyIcon",
 							class: "aide-icone"
-						})]), s[20] ||= i("div", null, [
+						})]), s[19] ||= i("div", null, [
 							i("h3", null, "Donner accès à l'espace client"),
 							i("p", null, "L'espace client est le site où votre client retrouve ses devis, factures et paiements, à vos couleurs. Il a sa propre adresse et sa propre connexion : le client ne voit jamais le back-office."),
 							i("ol", { class: "aide-parcours" }, [
@@ -348,14 +322,14 @@ var _ = (e, t) => {
 						id: _[3].id,
 						class: "aide-partie"
 					}, [
-						i("h2", L, [s[24] ||= i("span", null, "4", -1), a(m(_[3].titre), 1)]),
-						s[32] ||= i("p", null, "Ces e-mails partent tout seuls, sans action de votre part. Les notifications « agence » arrivent à l'adresse de l'agence enregistrée sur le serveur.", -1),
-						i("table", R, [s[31] ||= i("thead", null, [i("tr", null, [
+						i("h2", L, [s[23] ||= i("span", null, "4", -1), a(m(_[3].titre), 1)]),
+						s[31] ||= i("p", null, "Ces e-mails partent tout seuls, sans action de votre part. Les notifications « agence » arrivent à l'adresse de l'agence enregistrée sur le serveur.", -1),
+						i("table", R, [s[30] ||= i("thead", null, [i("tr", null, [
 							i("th", null, "Quand"),
 							i("th", null, "Le visiteur reçoit"),
 							i("th", null, "L'agence reçoit")
 						])], -1), i("tbody", null, [
-							s[27] ||= i("tr", null, [
+							s[26] ||= i("tr", null, [
 								i("td", null, "Une demande arrive du site"),
 								i("td", null, "« Votre demande a bien été reçue », avec le récapitulatif de son message et la liste de ses fichiers (précisant que ce n'est ni un devis ni un engagement)."),
 								i("td", null, [
@@ -364,28 +338,28 @@ var _ = (e, t) => {
 									a(". « Répondre » lui écrit directement.")
 								])
 							], -1),
-							s[28] ||= i("tr", null, [
+							s[27] ||= i("tr", null, [
 								i("td", null, "Un visiteur réserve un rendez-vous"),
 								i("td", null, "La confirmation, le fichier à ajouter à son agenda et le lien pour annuler ou choisir un autre créneau."),
 								i("td", null, "« Nouveau rendez-vous », avec ses coordonnées et le fichier agenda.")
 							], -1),
-							s[29] ||= i("tr", null, [
+							s[28] ||= i("tr", null, [
 								i("td", null, "Le visiteur annule (lien de l'e-mail)"),
 								i("td", null, "La confirmation d'annulation et le lien pour choisir un autre créneau."),
 								i("td", null, "« Rendez-vous annulé » : le créneau est de nouveau proposé sur le site.")
 							], -1),
-							s[30] ||= i("tr", null, [
+							s[29] ||= i("tr", null, [
 								i("td", null, "Vous annulez (écran Rendez-vous)"),
 								i("td", null, "« L'agence a annulé votre rendez-vous », avec le lien pour choisir un autre créneau."),
 								i("td", null, "—")
 							], -1),
 							i("tr", null, [
-								s[25] ||= i("td", null, "Avant le rendez-vous", -1),
+								s[24] ||= i("td", null, "Avant le rendez-vous", -1),
 								J.rappel_heures ? (u(), r("td", z, "Un rappel, " + m(J.rappel_heures) + " heure" + m(J.rappel_heures > 1 ? "s" : "") + " avant, avec le lien pour annuler.", 1)) : J.charge ? (u(), r("td", B, "Aucun rappel pour l'instant : il n'est pas activé.")) : (u(), r("td", V, "…")),
-								s[26] ||= i("td", null, "—", -1)
+								s[25] ||= i("td", null, "—", -1)
 							])
 						])]),
-						s[33] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
+						s[32] ||= i("div", { class: "aide-encadre aide-savoir" }, [i("h3", null, "Bon à savoir"), i("ul", null, [
 							i("li", null, [
 								a("Pour un rendez-vous en présentiel, les e-mails précisent que "),
 								i("strong", null, "le lieu sera défini avec l'agence"),
@@ -400,7 +374,7 @@ var _ = (e, t) => {
 					i("section", {
 						id: _[4].id,
 						class: "aide-partie"
-					}, [i("h2", U, [s[34] ||= i("span", null, "5", -1), a(m(_[4].titre), 1)]), s[35] ||= i("dl", { class: "aide-faq" }, [
+					}, [i("h2", U, [s[33] ||= i("span", null, "5", -1), a(m(_[4].titre), 1)]), s[34] ||= i("dl", { class: "aide-faq" }, [
 						i("dt", null, "Je ne vois pas une demande envoyée depuis le site."),
 						i("dd", null, "Elle est dans la boîte e-mail de l'agence, pas dans « Demandes ». Regardez aussi dans les courriers indésirables."),
 						i("dt", null, "Je veux changer l'heure d'un créneau."),
@@ -416,13 +390,13 @@ var _ = (e, t) => {
 						i("dt", null, "J'ai oublié un mot de passe, ou l'accès est bloqué."),
 						i("dd", null, "Après 5 erreurs, attendez 30 minutes. Pour un mot de passe oublié, utilisez le contact ci-dessous.")
 					], -1)], 8, H),
-					i("div", W, [s[36] ||= i("span", null, "En cas de souci", -1), J.contact ? (u(), r("strong", G, m(J.contact), 1)) : J.charge ? (u(), r("strong", K, "Contactez la personne qui a installé votre back-office.")) : (u(), r("strong", q, "…"))])
+					i("div", W, [s[35] ||= i("span", null, "En cas de souci", -1), J.contact ? (u(), r("strong", G, m(J.contact), 1)) : J.charge ? (u(), r("strong", K, "Contactez la personne qui a installé votre back-office.")) : (u(), r("strong", q, "…"))])
 				])]),
 				_: 1
 			});
 		};
 	}
-}, [["__scopeId", "data-v-ab62186c"]]), Y = "aide";
+}, [["__scopeId", "data-v-9d1850f0"]]), Y = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

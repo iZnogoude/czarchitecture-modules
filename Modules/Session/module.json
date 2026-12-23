@@ -1,7 +1,7 @@
 {
     "name": "Session",
     "alias": "session",
-    "description": "Session perdue devant un portail d'authentification (proxy) : recharge la page au lieu d'afficher des écrans cassés.",
+    "description": "Back-office derrière un portail d'authentification (proxy) : une seule connexion, déconnexion des deux, et rechargement de la page quand la session est perdue.",
     "keywords": [
         "session",
         "authentification",
@@ -16,7 +16,7 @@
     "requires": {},
     "schema_version": 2,
     "slug": "session",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "AGPL-3.0-only",
     "compatibility": {
         "invoiceshelf": ">=3.0.0-alpha.17 <4.0.0",
