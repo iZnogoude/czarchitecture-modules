@@ -20,6 +20,10 @@ if (! function_exists('cz_reinitialiser_sequences')) {
      */
     function cz_reinitialiser_sequences(): void
     {
+        if (DB::getDriverName() !== 'pgsql') {
+            return;
+        }
+
         DB::unprepared(<<<'SQL'
             DO $$
             DECLARE r record;

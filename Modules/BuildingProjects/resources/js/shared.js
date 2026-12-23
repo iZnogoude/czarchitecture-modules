@@ -1,0 +1,31 @@
+export const API = '/api/v1/building-projects'
+export const PAGES = '/admin/modules/building-projects'
+export const PHASES = ['design', 'tender', 'works', 'handover', 'closed']
+export const INSURANCE_STATES = ['expired', 'expiring', 'missing', 'valid']
+
+/** Comparable text: lower case, no accents. */
+export function plain(text) {
+  return String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+/** True when every word of the query is somewhere in the fields. */
+export function matches(query, fields) {
+  const text = plain(fields.filter(Boolean).join(' '))
+  return plain(query).split(/\s+/).every((word) => text.includes(word))
+}
+
+/** 'YYYY-MM-DD' as the reader writes it, without any time zone shift. */
+export function formatDate(day, locale) {
+  if (!day) return ''
+  return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'short' }).format(new Date(`${day}T00:00:00Z`))
+}
+
+/** The API answers with codes: { fields: { name: code }, general: code }. */
+export function readError(error) {
+  const { status, data } = error?.response ?? {}
+  if (status === 422 && data?.errors) {
+    return { fields: Object.fromEntries(Object.entries(data.errors).map(([k, v]) => [k, v[0]])), general: 'fields' }
+  }
+  if (status === 409) return { fields: {}, general: data?.message ?? 'network' }
+  return { fields: {}, general: { 403: 'forbidden', 404: 'not_found' }[status] ?? 'network' }
+}

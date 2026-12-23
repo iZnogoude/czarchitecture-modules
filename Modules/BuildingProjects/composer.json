@@ -1,0 +1,15 @@
+{
+    "name": "iznogoude/invoiceshelf-building-projects",
+    "description": "InvoiceShelf module: construction projects linking a customer to the contractors working for them.",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*",
+        "invoiceshelf/modules": "^3.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\BuildingProjects\\": "app/"
+        }
+    }
+}

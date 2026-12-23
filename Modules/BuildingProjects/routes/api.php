@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Modules\BuildingProjects\Http\Controllers\ContractorsController;
+use Modules\BuildingProjects\Http\Controllers\OptionsController;
+use Modules\BuildingProjects\Http\Controllers\ProjectsController;
+use Modules\BuildingProjects\Http\Middleware\RequireAbility;
+
+Route::prefix('api/v1/building-projects')
+    ->name('building-projects.')
+    ->middleware(['api', 'auth:sanctum', 'company', 'bouncer', RequireAbility::class.':building-projects:manage-projects'])
+    ->where(['id' => '[0-9]{1,18}', 'lot' => '[0-9]{1,18}'])
+    ->group(function (): void {
+        Route::get('options', [OptionsController::class, 'index']);
+        Route::post('options', [OptionsController::class, 'store']);
+        Route::put('options/{id}', [OptionsController::class, 'update']);
+        Route::delete('options/{id}', [OptionsController::class, 'destroy']);
+
+        Route::get('contractors', [ContractorsController::class, 'index']);
+        Route::post('contractors', [ContractorsController::class, 'store']);
+        Route::get('contractors/{id}', [ContractorsController::class, 'show']);
+        Route::put('contractors/{id}', [ContractorsController::class, 'update']);
+        Route::post('contractors/{id}/archive', [ContractorsController::class, 'archive']);
+        Route::post('contractors/{id}/restore', [ContractorsController::class, 'restore']);
+
+        Route::get('customers', [ProjectsController::class, 'customers']);
+        Route::get('projects', [ProjectsController::class, 'index']);
+        Route::post('projects', [ProjectsController::class, 'store']);
+        Route::get('projects/{id}', [ProjectsController::class, 'show']);
+        Route::put('projects/{id}', [ProjectsController::class, 'update']);
+        Route::post('projects/{id}/archive', [ProjectsController::class, 'archive']);
+        Route::post('projects/{id}/restore', [ProjectsController::class, 'restore']);
+        Route::post('projects/{id}/lots', [ProjectsController::class, 'addLot']);
+        Route::delete('projects/{id}/lots/{lot}', [ProjectsController::class, 'removeLot']);
+    });

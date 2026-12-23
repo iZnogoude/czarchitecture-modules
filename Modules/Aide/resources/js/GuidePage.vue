@@ -122,6 +122,8 @@
             <tr><td>Tableau de bord</td><td>Les sommes à encaisser et à payer, la trésorerie, les factures dues et les devis récents.</td></tr>
             <tr><td>Rendez-vous</td><td>Vos créneaux. La réservation en ligne n'est pas proposée sur le site actuel.</td></tr>
             <tr><td>Demandes</td><td>Les anciennes demandes. Les nouvelles arrivent dans votre boîte e-mail.</td></tr>
+            <tr><td>Projets</td><td>Vos projets : le client, la phase et les entreprises.</td></tr>
+            <tr><td>Entreprises</td><td>Les entreprises du bâtiment et les autres intervenants, avec leur assurance.</td></tr>
             <tr><td>Articles</td><td>Vos prestations types, à reprendre dans les devis et factures.</td></tr>
             <tr><td>Ventes</td><td>Clients, Devis, Factures, Paiements.</td></tr>
             <tr><td>Achats</td><td>Fournisseurs, Factures fournisseurs, Dépenses, Paiements.</td></tr>
@@ -169,6 +171,26 @@
               <li>La fiche indique la date, la <strong>source</strong> (« Questionnaire de découverte » ou « Message court »), le profil (Particulier ou Professionnel), l'e-mail, le téléphone, la date du consentement, puis toutes les <strong>réponses</strong>.</li>
               <li>L'e-mail et le téléphone sont cliquables pour écrire ou appeler.</li>
               <li>Au-delà de 25 demandes, « Plus anciennes → » affiche la page suivante.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--taupe)">
+          <div class="aide-num"><BaseIcon name="BuildingOffice2Icon" class="aide-icone" /></div>
+          <div>
+            <h3>Projets et entreprises</h3>
+            <p>Un <strong>projet</strong> relie un client aux entreprises qui y travaillent, des études à la réception.</p>
+            <ol class="aide-parcours">
+              <li><strong>Entreprises</strong> → « Nouvelle entreprise » : type, métier, contacts, assurance décennale. Le premier contact est le contact principal.</li>
+              <li><strong>Projets</strong> → « Nouveau projet » : choisissez un client déjà créé, la phase et l'adresse.</li>
+              <li>Dans le projet, <strong>« Ajouter une entreprise »</strong> : l'entreprise et le lot qui lui est confié.</li>
+            </ol>
+            <ul>
+              <li><strong>Assurance</strong> : une alerte s'affiche si la décennale est expirée ou expire dans les 30 jours.</li>
+              <li><strong>« Types et métiers »</strong> : ces listes sont à vous. Une entrée déjà utilisée se renomme, elle ne se supprime pas.</li>
+              <li><strong>« Archiver »</strong> retire une fiche de la liste sans rien perdre ; « Voir les archives » la retrouve.</li>
+              <li>Les projets d'un client apparaissent aussi en bas de sa fiche.</li>
+              <li>Ces entreprises sont payées par vos clients. Vos propres achats restent dans <strong>Fournisseurs</strong>.</li>
             </ul>
           </div>
         </div>
