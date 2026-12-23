@@ -43,6 +43,8 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?MAIL_FROM_ADDRESS manquant}
       MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Back-office}
+      # Mode test : tous les e-mails du back-office vers cette boîte. Vide : vrais destinataires.
+      MAILS_TEST_VERS: ${MAILS_TEST_VERS:-}
       # Module BuildingProjects : contrôle du SIRET des entreprises, couleur des e-mails.
       BUILDING_PROJECTS_REGISTRATION: siret
       BUILDING_PROJECTS_MAIL_COLOR: "#156082"

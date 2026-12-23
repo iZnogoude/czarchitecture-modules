@@ -52,6 +52,7 @@ $dc exec app php artisan install:module Session 0.2.0
 $dc exec app php artisan install:module Charte 0.3.0
 $dc exec app php artisan install:module Devis 0.1.0
 $dc exec app php artisan install:module BuildingProjects 0.4.0
+$dc exec app php artisan install:module MailsTest 0.1.0
 $dc restart app                              # obligatoire : les routes sont mises en cache au démarrage
 ```
 
@@ -79,6 +80,10 @@ rien de ce qui a été modifié dans l'interface) :
 ```bash
 docker exec -i czarchitecture-prod-app-1 php artisan charte:devis --fichier=- < <devis>.json
 ```
+
+Mode test des e-mails : `MAILS_TEST_VERS=<boîte>` dans `.env`, puis `$dc up -d app`. Tout ce qu'envoie le
+back-office arrive dans cette boîte, l'objet commençant par `[CLIENT]`, `[ENTREPRISE]`, `[AGENCE]` ou
+`[AUTRE]`. Pour le couper : vider la ligne, puis `$dc up -d app`. Ni n8n ni Authelia ne sont concernés.
 
 Workflow n8n. En recette, l'identifiant SMTP de dev vise le Mailpit du compose (`cz-mail:1025`).
 En production, importer à la place l'identifiant du SMTP de l'agence, qui n'est jamais versionné :

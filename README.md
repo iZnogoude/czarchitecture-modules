@@ -39,6 +39,7 @@ cp .env.example .env        # puis remplir DB_PASSWORD et INSTALL_ADMIN_PASSWORD
 ./bo artisan install:module Charte 0.3.0
 ./bo artisan install:module Devis 0.1.0
 ./bo artisan install:module BuildingProjects 0.4.0
+./bo artisan install:module MailsTest 0.1.0   # facultatif, voir plus bas
 ./bo n8n-importer           # workflow n8n des e-mails (../n8n), identifiant SMTP Mailpit
 ```
 
@@ -54,6 +55,7 @@ Modules :
 | `Charte` | Back-office et portail client aux couleurs de l'agence, sous `.theme-czarchitecture-gestion` et `.theme-czarchitecture` : couleurs du cœur redéfinies à la racine (`commun.css`, toujours claires : le choix clair/sombre est retiré), polices Montserrat et JetBrains Mono intégrées (SIL OFL, `resources/fonts/`), angles droits, pages de connexion en français. `charte:appliquer --logo=<fichier>` règle thème, titres et logo des deux (SVG statique ou PNG, contrôlé avant publication) ; à relancer sans `--logo` après une mise à jour du module ; le logo de l'agence n'est pas dans ce dépôt. Devis PDF : modèle à la charte (`resources/views/pdf`, polices Montserrat et JetBrains Mono), mentions modifiables dans le menu « Mentions des devis » ; `charte:devis --fichier=<json>` dépose le modèle, règle numéros et dates, ajoute mentions et prestations (données de l'agence, hors de ce dépôt) sans jamais écraser ce qui a été modifié. Tests `node --test Modules/Charte/tests/js/*.test.mjs` |
 | `Devis` | Réponse du client à un devis depuis le portail : le cœur (3.0.0-alpha.17) n'affiche ses boutons Accepter et Refuser que pour un brouillon, statut que le portail ne montre jamais. Encadré « Votre réponse » sur un devis envoyé ou consulté, avec confirmation, par l'API du portail du cœur ; s'efface si le cœur affiche ses propres boutons. À retirer quand le correctif sera publié en amont. Tests `node --test Modules/Devis/tests/js/*.test.mjs` |
 | `BuildingProjects` | Projets et entreprises du bâtiment : un client, des entreprises par lot, contacts, assurance et alertes d'échéance ; encadré sur la fiche client. Documents versionnés, chacun avec son circuit de validation modifiable en cours de route ; le client accepte ou refuse dans son portail, un e-mail le prévient ; fichiers sur un disque privé. Écrit en anglais, écrans en français et en anglais, sans rien de propre à l'agence, pour être publié à part (voir son README). Fonctionne aussi hors de PostgreSQL |
+| `MailsTest` | Mode test : si `MAILS_TEST_VERS` est rempli, tous les e-mails du back-office arrivent dans cette boîte, avec `[CLIENT]`, `[ENTREPRISE]`, `[AGENCE]` ou `[AUTRE]` en tête d'objet et l'adresse prévue dans le nom du destinataire. Vide, il ne fait rien |
 
 RendezVous ajoute le fichier calendrier, l'annulation par lien signé (`/api/public/reservations/{id}/consulter` et `/annuler`), l'annulation par l'agence et un rappel (`RDV_RAPPEL_HEURES`, désactivé tant qu'il est vide).
 
