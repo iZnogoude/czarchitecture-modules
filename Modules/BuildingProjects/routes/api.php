@@ -47,6 +47,8 @@ Route::prefix('api/v1/building-projects')
         Route::get('documents/{id}/versions/{version}/file', [DocumentsController::class, 'file']);
         Route::post('documents/{id}/restart', [DocumentsController::class, 'restart']);
         Route::post('documents/{id}/drop', [DocumentsController::class, 'drop']);
+        Route::post('documents/{id}/notify', [DocumentsController::class, 'notify']);
+        Route::post('documents/{id}/portal', [DocumentsController::class, 'openPortal']);
         Route::post('documents/{id}/steps', [DocumentsController::class, 'addStep']);
         Route::put('documents/{id}/steps/{step}', [DocumentsController::class, 'updateStep']);
         Route::delete('documents/{id}/steps/{step}', [DocumentsController::class, 'removeStep']);

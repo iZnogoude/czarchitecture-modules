@@ -39,7 +39,8 @@
                       <small>{{ line(s) }}</small>
                       <p v-if="s.comment" class="bpr-comment">{{ s.comment }}</p>
                       <button v-if="s.proof_name" type="button" class="bpr-link" @click="openProof(s)">{{ host.t('see_proof') }}</button>
-                      <div v-if="s.state === 'current' && !frozen" class="bpr-pills">
+                      <CustomerTurn v-if="s.state === 'current' && !frozen && doc.customer_turn" :host="host" :turn="doc.customer_turn" :customer-id="doc.project.customer_id" :busy="busy" @notify="act('notify', 'email_sent')" @open-portal="open = 'portal'" />
+                      <div v-else-if="s.state === 'current' && !frozen" class="bpr-pills">
                         <button v-if="s.action === 'deposit'" type="button" class="bpr-btn bpr-primary" @click="open = 'version'">{{ host.t('add_new_version') }}</button>
                         <button v-else-if="s.action === 'task'" type="button" class="bpr-btn bpr-primary" :disabled="busy" @click="act(`steps/${s.id}/accept`)">{{ host.t('done') }}</button>
                         <template v-else>
@@ -69,7 +70,7 @@
           <div>
             <section class="bpr-card bpr-pad">
               <h2>{{ version.file_name }}</h2>
-              <FilePreview :host="host" :document-id="doc.id" :version="version" />
+              <FilePreview :host="host" :base="url" :version="version" />
               <dl>
                 <dt>{{ host.t('type') }}</dt><dd>{{ doc.type }}</dd>
                 <template v-if="doc.contractor"><dt>{{ host.t('contractor') }}</dt><dd><router-link :to="`${PAGES}/contractors/${doc.contractor.id}`">{{ doc.contractor.name }}</router-link></dd></template>
@@ -91,10 +92,11 @@
         </div>
       </div>
 
-      <VersionDialog v-if="open === 'version'" :host="host" :document="doc" @close="open = ''" @saved="show" />
-      <AnswerDialog v-if="open === 'accept' || open === 'refuse'" :host="host" :document="doc" :step="current" :refusing="open === 'refuse'" @close="open = ''" @saved="show" />
+      <VersionDialog v-if="open === 'version'" :host="host" :document="doc" @close="open = ''" @saved="(d) => show(d)" />
+      <AnswerDialog v-if="open === 'accept' || open === 'refuse'" :host="host" :document="doc" :step="current" :refusing="open === 'refuse'" @close="open = ''" @saved="(d) => show(d)" />
       <StepDialog v-if="open === 'step'" :host="host" :step="step" :open-steps="doc.steps.filter(isOpen)" :send="sendStep" @close="open = ''" />
       <ConfirmDialog v-if="open === 'remove'" :host="host" :title="host.t('remove_step')" :text="host.t('confirm_remove_step', { step: step.label })" :submit-label="host.t('remove')" with-reason :action="removeStep" @close="open = ''" />
+      <ConfirmDialog v-if="open === 'portal'" :host="host" :title="host.t('open_portal_title')" :text="host.t('open_portal_text', { name: doc.project.customer, email: doc.customer_turn.email })" :submit-label="host.t('open_portal')" :action="openPortal" @close="open = ''" />
       <ConfirmDialog v-if="open === 'drop'" :host="host" :title="host.t('drop')" :text="host.t('confirm_drop', { name: doc.name })" :submit-label="host.t('drop')" :action="drop" @close="open = ''" />
     </template>
   </BasePage>
@@ -105,6 +107,7 @@ import { computed, onMounted, ref } from 'vue'
 import AnswerDialog from './AnswerDialog.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import { formatAmount, rounds, sentence, who } from './documents.js'
+import CustomerTurn from './CustomerTurn.vue'
 import DocumentState from './DocumentState.vue'
 import FilePreview from './FilePreview.vue'
 import { API, formatDate, formatMoment, PAGES, readError } from './shared.js'
@@ -117,7 +120,7 @@ const url = `${API}/documents/${props.id}`
 const doc = ref(null)
 const error = ref('')
 const busy = ref(false)
-/** Dialog on screen: version, accept, refuse, step, remove, drop. */
+/** Dialog on screen: version, accept, refuse, portal, step, remove, drop. */
 const open = ref('')
 const step = ref(null)
 const chosen = ref(null)
@@ -131,11 +134,13 @@ const isOpen = (s) => ['waiting', 'current'].includes(s.state)
 /** Who acts, and when: decided, due, or replaced. */
 function line(s) {
   const { t } = props.host
-  const facts = [who(s, t, doc.value)]
+  // The customer of the project may have changed since: the answer keeps the name it was given under.
+  const facts = [s.channel === 'portal' ? s.decided_by : who(s, t, doc.value)]
   const at = formatMoment(s.at, t('locale'))
   if (s.state === 'done') facts.push(t('done_on', { date: at, version: s.version }))
   if (s.state === 'refused') facts.push(t('refused_on', { date: at, version: s.version }))
-  if (s.channel) facts.push(t('recorded_by', { name: s.decided_by, channel: t(`channels.${s.channel}`).toLowerCase() }))
+  if (s.channel === 'portal') facts.push(t('in_portal'))
+  else if (s.channel) facts.push(t('recorded_by', { name: s.decided_by, channel: t(`channels.${s.channel}`).toLowerCase() }))
   else if (s.decided_by) facts.push(s.decided_by)
   if (s.state === 'replaced') facts.push(t('replaced'))
   if (s.state === 'skipped') facts.push(t('skipped'))
@@ -143,17 +148,19 @@ function line(s) {
   else if (s.days && s.state === 'waiting') facts.push(t('within', { days: s.days }))
   return facts.join(' · ')
 }
-function show(document) {
+/** An email that could not leave is said by the page itself, not by a "saved". */
+function show(document, message = 'saved') {
   doc.value = document
   chosen.value = null
   open.value = ''
-  props.host.notify('success', props.host.t('saved'))
+  if (document.customer_turn?.failed) props.host.notify('error', props.host.t('notice_failed', { email: document.customer_turn.email }))
+  else props.host.notify('success', props.host.t(message))
 }
 /** For buttons without a dialog; a conflict means someone acted meanwhile, so the page is read again. */
-async function act(path) {
+async function act(path, message) {
   busy.value = true
   try {
-    show((await props.host.client.post(`${url}/${path}`)).data.document)
+    show((await props.host.client.post(`${url}/${path}`)).data.document, message)
   } catch (e) {
     props.host.notify('error', props.host.error(readError(e).general))
     if (e?.response?.status === 409) await load()
@@ -172,6 +179,7 @@ async function sendStep(fields, { before, reason }) {
   show(data.document)
 }
 const removeStep = async (reason) => show((await props.host.client.delete(`${url}/steps/${step.value.id}`, { data: { reason } })).data.document)
+const openPortal = async () => show((await props.host.client.post(`${url}/portal`)).data.document, 'portal_opened')
 const drop = async () => show((await props.host.client.post(`${url}/drop`)).data.document)
 
 async function openProof(s) {

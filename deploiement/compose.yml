@@ -43,8 +43,9 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?MAIL_FROM_ADDRESS manquant}
       MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Back-office}
-      # Module BuildingProjects : contrôle du SIRET des entreprises.
+      # Module BuildingProjects : contrôle du SIRET des entreprises, couleur des e-mails.
       BUILDING_PROJECTS_REGISTRATION: siret
+      BUILDING_PROJECTS_MAIL_COLOR: "#156082"
       SITE_PUBLIC_COMPANY_ID: ${SITE_PUBLIC_COMPANY_ID:-1}
       SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:?SITE_PUBLIC_URL manquant}
       NOTIFICATIONS_AGENCE_EMAIL: ${NOTIFICATIONS_AGENCE_EMAIL:?NOTIFICATIONS_AGENCE_EMAIL manquant}

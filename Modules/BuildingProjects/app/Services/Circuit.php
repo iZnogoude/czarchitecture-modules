@@ -144,7 +144,10 @@ final class Circuit
     public function change(int $stepId, array $fields): void
     {
         $this->mustRun();
-        $this->steps[$this->openIndex($stepId)]->fill($fields);
+        $step = $this->steps[$this->openIndex($stepId)]->fill($fields);
+        if ($step->isDirty('actor')) {
+            $step->fill(['notified_at' => null, 'notice_failed' => false]);
+        }
     }
 
     public function remove(int $stepId): DocumentStep
@@ -212,7 +215,7 @@ final class Circuit
 
     private function begin(DocumentStep $step): void
     {
-        $step->fill(['state' => 'current', 'started_on' => today()->toDateString()]);
+        $step->fill(['state' => 'current', 'started_on' => today()->toDateString(), 'notified_at' => null, 'notice_failed' => false]);
     }
 
     private function lastRound(): int

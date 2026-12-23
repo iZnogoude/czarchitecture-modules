@@ -12,8 +12,15 @@ export function who(step, t, document) {
   return t(`actors.${step.actor}`)
 }
 
+/** A customer's own answer: its wording and colour. */
+export function answerOf(answer) {
+  const key = answer.state === 'refused' ? 'refused' : answer.action === 'task' ? 'done' : 'accepted'
+  return { key, tone: key === 'refused' ? 'red' : 'green', text: `portal.${key}` }
+}
+
 export function stateOf(document, t) {
   if (document.state !== 'running' || !document.step) return { tone: TONES[document.state] ?? 'grey', text: t(`document_states.${document.state}`) }
+  if (document.step.untold) return { tone: 'amber', text: t('customer_untold', { name: who(document.step, t, document) }) }
   return document.step.actor === 'office'
     ? { tone: 'amber', text: t('your_turn', { step: document.step.label }) }
     : { tone: 'blue', text: t('waiting_for', { name: who(document.step, t, document) }) }
@@ -22,8 +29,9 @@ export function stateOf(document, t) {
 /** The sentence of a history entry. */
 export function sentence(event, t, document) {
   const d = event.data
-  const parts = [t(`events.${event.kind}`, { step: d.step, version: d.version, file: d.file, before: d.before?.label })]
-  if (d.channel) parts.push(t('answer_received', { name: who(d, t, document), channel: t(`channels.${d.channel}`).toLowerCase() }))
+  const parts = [t(`events.${event.kind}`, { step: d.step, version: d.version, file: d.file, before: d.before?.label, email: d.email })]
+  if (d.channel === 'portal') parts.push(t('answered_in_portal'))
+  else if (d.channel) parts.push(t('answer_received', { name: who(d, t, document), channel: t(`channels.${d.channel}`).toLowerCase() }))
   if (d.comment) parts.push(t('comment_was', { text: d.comment }))
   if (d.reason) parts.push(t('reason_was', { text: d.reason }))
   return parts.join(' ')

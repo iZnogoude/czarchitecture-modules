@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { formatAmount, parseAmount, rounds, sentence, stateOf, who } from '../../resources/js/documents.js'
+import { answerOf, formatAmount, parseAmount, rounds, sentence, stateOf, who } from '../../resources/js/documents.js'
 import { MESSAGES } from '../../resources/js/messages.js'
 
 const t = (key, values = {}) => `${key}(${Object.values(values).filter((v) => v !== undefined).join(',')})`
@@ -47,4 +47,15 @@ test('both languages have the same texts, and every key used exists', () => {
   for (const file of readdirSync(folder)) {
     for (const [, key] of readFileSync(new URL(file, folder), 'utf8').matchAll(/\bt\('([a-z_.]+)'/g)) assert.ok(fr.includes(key), `${file}: ${key}`)
   }
+})
+
+test('a customer who was not told is for the office to deal with', () => {
+  assert.deepEqual(stateOf({ ...doc, step: { label: 'X', actor: 'customer', untold: true } }, t), { tone: 'amber', text: 'customer_untold(Mrs Sample)' })
+})
+
+test('an answer given in the portal is said so', () => {
+  assert.equal(sentence({ kind: 'accepted', data: { step: 'Approval', version: 1, actor: 'customer', channel: 'portal' } }, t, doc), 'events.accepted(Approval,1) answered_in_portal()')
+  assert.equal(answerOf({ state: 'done', action: 'decision' }).key, 'accepted')
+  assert.equal(answerOf({ state: 'done', action: 'task' }).key, 'done')
+  assert.equal(answerOf({ state: 'refused', action: 'decision' }).tone, 'red')
 })

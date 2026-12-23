@@ -204,11 +204,13 @@
             <ol class="aide-parcours">
               <li><strong>« Déposer un document »</strong> : le projet, le type, l'entreprise s'il y en a une, puis le fichier. Le document suit alors le circuit de son type.</li>
               <li>Quand c'est à vous : <strong>« Accepter »</strong> ou <strong>« Refuser »</strong>, avec un motif.</li>
-              <li>Quand c'est au client ou à l'entreprise : envoyez-lui le document vous-même, puis <strong>« Saisir son accord »</strong> ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.</li>
+              <li>Quand c'est au client : un e-mail le prévient, et il répond lui-même dans son portail, menu « Documents ». S'il n'y a pas accès, la page du document le dit : <strong>« Donner l'accès et prévenir »</strong>.</li>
+              <li>Quand c'est à l'entreprise : envoyez-lui le document vous-même, puis <strong>« Saisir son accord »</strong> ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.</li>
               <li>Après un refus : <strong>« Demander une nouvelle version »</strong> ouvre un second tour, ou « Abandonner » arrête le circuit.</li>
             </ol>
             <ul>
-              <li><strong>Aucun e-mail ne part tout seul</strong> pour ces documents.</li>
+              <li><strong>Ce que voit le client</strong> : seulement les documents arrivés à son étape, dans la version transmise. Jamais vos étapes, ni vos commentaires.</li>
+              <li><strong>Ses réponses</strong> vous arrivent par e-mail, et le document avance tout seul. Il n'y a pas de relance automatique : « Renvoyer l'e-mail » le prévient à nouveau.</li>
               <li><strong>Changer le circuit en cours de route</strong> : « Ajouter une étape », « Modifier » ou « Retirer » sur les étapes à venir. Une raison est demandée, et seul ce document change.</li>
               <li><strong>Nouvelle version</strong> : les validations déjà données sont à redemander, car elles portaient sur l'ancien fichier.</li>
               <li><strong>« Types et circuits »</strong> (écran Documents) : vos types de documents et leurs étapes habituelles. Un type sans étape est seulement classé.</li>

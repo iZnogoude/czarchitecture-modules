@@ -11,6 +11,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use InvoiceShelf\Modules\Contracts\Host\CompanyDataReader;
+use Modules\BuildingProjects\Jobs\TellOffice;
 use Modules\BuildingProjects\Models\Document;
 use Modules\BuildingProjects\Models\DocumentStep;
 use Modules\BuildingProjects\Models\DocumentType;
@@ -26,7 +27,7 @@ final class DocumentsService
 
     private const SUMMARY = ['project', 'type', 'contractor', 'latestVersion', 'currentStep.actorType'];
 
-    public function __construct(private readonly FileStore $files, private readonly CompanyDataReader $host) {}
+    public function __construct(private readonly FileStore $files, private readonly CompanyDataReader $host, private readonly Notices $notices) {}
 
     /** @return Paginator<int, Document> */
     public function view(int $company, string $view): Paginator
@@ -74,7 +75,7 @@ final class DocumentsService
                 'currency' => $this->host->findCustomer($company, $project->customer_id)['currency']['code'] ?? null, 'state' => $circuit->state(),
             ]);
             $this->addVersion($document, $user, 1, $data['amount'] ?? null, $stored);
-            $this->store($document, $circuit);
+            $this->store($document, $circuit, $user);
 
             return $document->id;
         });
@@ -83,7 +84,7 @@ final class DocumentsService
     /** `$after`: the version the member was looking at, so that a double click adds one version. */
     public function newVersion(int $company, int $id, string $user, int $after, ?int $amount, UploadedFile $file): void
     {
-        $this->withFile($company, $file, fn (array $stored) => $this->act($company, $id, function (Circuit $circuit, Document $document) use ($user, $after, $amount, $stored): void {
+        $this->withFile($company, $file, fn (array $stored) => $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($user, $after, $amount, $stored): void {
             if ((int) $document->versions()->max('number') !== $after) {
                 throw new DomainException('changed');
             }
@@ -95,7 +96,7 @@ final class DocumentsService
     /** @param  array{channel?: string|null, comment?: string|null}  $answer */
     public function accept(int $company, int $id, int $step, string $user, array $answer, ?UploadedFile $proof): void
     {
-        $run = fn (?array $stored) => $this->act($company, $id, function (Circuit $circuit, Document $document) use ($step, $user, $answer, $stored): void {
+        $run = fn (?array $stored) => $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($step, $user, $answer, $stored): void {
             $done = $circuit->complete($step, $this->answer($circuit, $step, $document, $user, $answer, $stored));
             $this->log($document, $user, $done->action === 'task' ? 'completed' : 'accepted', $this->facts($done));
         });
@@ -106,14 +107,32 @@ final class DocumentsService
     /** @param  array{channel?: string|null, comment: string}  $answer */
     public function refuse(int $company, int $id, int $step, string $user, array $answer): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($step, $user, $answer): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($step, $user, $answer): void {
             $this->log($document, $user, 'refused', $this->facts($circuit->refuse($step, $this->answer($circuit, $step, $document, $user, $answer, null))));
+        });
+    }
+
+    /** `$version`: the one on the customer's screen, so that nobody accepts a file they have not seen. */
+    public function answerAsCustomer(int $company, int $customer, string $name, int $id, int $step, int $version, bool $refusing, ?string $comment): void
+    {
+        $this->act($company, $id, $name, function (Circuit $circuit, Document $document) use ($customer, $name, $step, $version, $refusing, $comment): void {
+            $current = $circuit->current();
+            if ($current?->id !== $step || ! $current->isForCustomer() || $document->project->customer_id !== $customer) {
+                throw new DomainException('not_current');
+            }
+            if ((int) $document->versions()->max('number') !== $version) {
+                throw new DomainException('changed');
+            }
+            $answer = [...$this->decision($name, $version), 'channel' => 'portal', 'customer_id' => $customer, 'comment' => $comment];
+            $done = $refusing ? $circuit->refuse($step, $answer) : $circuit->complete($step, $answer);
+            $this->log($document, $name, $refusing ? 'refused' : ($done->action === 'task' ? 'completed' : 'accepted'), $this->facts($done));
+            DB::afterCommit(fn () => TellOffice::dispatchAfterResponse($step, $name));
         });
     }
 
     public function restart(int $company, int $id, string $user): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($user): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($user): void {
             $circuit->restart();
             $this->log($document, $user, 'restarted');
         });
@@ -121,7 +140,7 @@ final class DocumentsService
 
     public function drop(int $company, int $id, string $user): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($user): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($user): void {
             $circuit->drop();
             $this->log($document, $user, 'dropped');
         });
@@ -130,7 +149,7 @@ final class DocumentsService
     /** @param  array<string, mixed>  $fields */
     public function addStep(int $company, int $id, string $user, array $fields, ?int $before, string $reason): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($user, $fields, $before, $reason): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($user, $fields, $before, $reason): void {
             $this->checkActor($document, $fields);
             $circuit->insert(new DocumentStep($fields), $before);
             $this->log($document, $user, 'step_added', ['step' => $fields['label'], 'reason' => $reason]);
@@ -140,7 +159,7 @@ final class DocumentsService
     /** @param  array<string, mixed>  $fields */
     public function changeStep(int $company, int $id, int $step, string $user, array $fields, string $reason): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($step, $user, $fields, $reason): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($step, $user, $fields, $reason): void {
             $this->checkActor($document, $fields);
             $before = $document->steps->firstWhere('id', $step)?->only(TypeStep::FIELDS);
             $circuit->change($step, $fields);
@@ -150,7 +169,7 @@ final class DocumentsService
 
     public function removeStep(int $company, int $id, int $step, string $user, string $reason): void
     {
-        $this->act($company, $id, function (Circuit $circuit, Document $document) use ($step, $user, $reason): void {
+        $this->act($company, $id, $user, function (Circuit $circuit, Document $document) use ($step, $user, $reason): void {
             $this->log($document, $user, 'step_removed', ['step' => $circuit->remove($step)->label, 'reason' => $reason]);
         });
     }
@@ -161,20 +180,20 @@ final class DocumentsService
      *
      * @param  Closure(Circuit, Document): void  $change
      */
-    private function act(int $company, int $id, Closure $change): void
+    private function act(int $company, int $id, string $user, Closure $change): void
     {
-        DB::transaction(function () use ($company, $id, $change): void {
+        DB::transaction(function () use ($company, $id, $user, $change): void {
             $document = Document::query()->where('company_id', $company)->lockForUpdate()->findOrFail($id);
             if ($document->project->archived_at !== null) {
                 throw new DomainException('project_archived');
             }
             $circuit = new Circuit(array_values($document->steps->all()), $document->state);
             $change($circuit, $document);
-            $this->store($document, $circuit);
+            $this->store($document, $circuit, $user);
         });
     }
 
-    private function store(Document $document, Circuit $circuit): void
+    private function store(Document $document, Circuit $circuit, string $user): void
     {
         $steps = $circuit->steps();
         $kept = array_filter(array_map(fn (DocumentStep $s): ?int => $s->id, $steps));
@@ -184,6 +203,9 @@ final class DocumentsService
             $document->steps()->save($step);
         }
         $document->fill(['state' => $circuit->state()])->save();
+        if ($circuit->current()?->isForCustomer()) {
+            DB::afterCommit(fn () => $this->notices->tellCustomer($document->id, $user));
+        }
     }
 
     /** @param  array{file_name: string, path: string, size: int, sha256: string}  $stored */
@@ -229,6 +251,9 @@ final class DocumentsService
         if ($step?->id !== $stepId) {
             throw new DomainException('not_current');
         }
+        if ($step->isForCustomer()) {
+            throw new DomainException('customer_answers');
+        }
         $forSomeoneElse = $step->actor !== 'office' && $step->action === 'decision';
         if ($forSomeoneElse && empty($answer['channel'])) {
             throw ValidationException::withMessages(['channel' => 'required']);
@@ -266,7 +291,9 @@ final class DocumentsService
     /** @return Builder<Document> */
     private function inView(int $company, string $view): Builder
     {
-        $office = fn (Builder $q) => $q->where('actor', 'office');
+        // A customer who was not told waits for the office too.
+        $office = fn (Builder $q) => $q->where(fn (Builder $r) => $r->where('actor', 'office')
+            ->orWhere(fn (Builder $c) => $c->where('actor', 'customer')->where('action', '!=', 'deposit')->whereNull('notified_at')));
         $query = Document::query()->where('company_id', $company)
             ->whereHas('project', fn (Builder $q) => $q->whereNull('archived_at'));
 

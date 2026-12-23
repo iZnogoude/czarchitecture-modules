@@ -26,10 +26,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $comment
  * @property string|null $proof_name
  * @property string|null $proof_path
+ * @property int|null $customer_id the customer who answered from the portal
+ * @property CarbonImmutable|null $notified_at
+ * @property bool $notice_failed
  * @property Option|null $actorType
  */
 class DocumentStep extends Model
 {
+    /** Channels a member may record; an answer given in the portal is 'portal'. */
     public const CHANNELS = ['email', 'letter', 'phone', 'in_person'];
 
     protected $table = 'bpr_document_steps';
@@ -37,11 +41,18 @@ class DocumentStep extends Model
     protected $fillable = [
         'position', 'round', ...TypeStep::FIELDS, 'state', 'started_on',
         'decided_at', 'decided_by', 'version', 'channel', 'comment', 'proof_name', 'proof_path',
+        'customer_id', 'notified_at', 'notice_failed',
     ];
 
     protected function casts(): array
     {
-        return ['round' => 'integer', 'started_on' => 'immutable_date', 'decided_at' => 'immutable_datetime'];
+        return ['round' => 'integer', 'started_on' => 'immutable_date', 'decided_at' => 'immutable_datetime', 'version' => 'integer', 'customer_id' => 'integer', 'notified_at' => 'immutable_datetime', 'notice_failed' => 'boolean'];
+    }
+
+    /** @return BelongsTo<Document, $this> */
+    public function document(): BelongsTo
+    {
+        return $this->belongsTo(Document::class);
     }
 
     /** @return BelongsTo<Option, $this> */
@@ -53,6 +64,12 @@ class DocumentStep extends Model
     public function isOpen(): bool
     {
         return in_array($this->state, ['waiting', 'current'], true);
+    }
+
+    /** Answered by the customer themselves, in the portal. Files they bring are deposited by the office. */
+    public function isForCustomer(): bool
+    {
+        return $this->actor === 'customer' && $this->action !== 'deposit';
     }
 
     /** Last day to act, once it is this step's turn. */

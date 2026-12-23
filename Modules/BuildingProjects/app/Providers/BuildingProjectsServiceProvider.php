@@ -6,6 +6,7 @@ namespace Modules\BuildingProjects\Providers;
 
 use InvoiceShelf\Modules\Registry;
 use InvoiceShelf\Modules\Support\ModuleServiceProvider;
+use Lavary\Menu\Facade as Menu;
 
 class BuildingProjectsServiceProvider extends ModuleServiceProvider
 {
@@ -41,5 +42,14 @@ class BuildingProjectsServiceProvider extends ModuleServiceProvider
         Registry::registerStyle(self::SLUG, $path.'/dist/style.css');
 
         $this->loadRoutesFrom($path.'/routes/api.php');
+        $this->loadRoutesFrom($path.'/routes/portal.php');
+
+        // The host has no registration for the portal's menu: its entry is added to the menu itself.
+        $this->app->booted(function (): void {
+            $menu = Menu::get('customer_portal_menu');
+            $menu?->add('building_projects.documents', '/customer/documents');
+            // Settings stay last.
+            $menu?->sortBy(fn (array $items): array => [...array_slice($items, 0, -2), ...array_reverse(array_slice($items, -2))]);
+        });
     }
 }

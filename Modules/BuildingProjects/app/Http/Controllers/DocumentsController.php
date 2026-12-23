@@ -17,13 +17,15 @@ use Modules\BuildingProjects\Models\DocumentEvent;
 use Modules\BuildingProjects\Models\DocumentStep;
 use Modules\BuildingProjects\Models\DocumentVersion;
 use Modules\BuildingProjects\Models\TypeStep;
+use Modules\BuildingProjects\Services\Customers;
 use Modules\BuildingProjects\Services\DocumentsService;
 use Modules\BuildingProjects\Services\FileStore;
+use Modules\BuildingProjects\Services\Notices;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class DocumentsController extends Controller
 {
-    public function __construct(private readonly DocumentsService $documents, private readonly FileStore $files) {}
+    public function __construct(private readonly DocumentsService $documents, private readonly FileStore $files, private readonly Customers $customers, private readonly Notices $notices) {}
 
     /** One view of the company's documents, or every document of `project_id`. */
     public function index(Request $request): JsonResponse
@@ -81,6 +83,21 @@ final class DocumentsController extends Controller
     public function drop(Request $request, int $id): JsonResponse
     {
         return $this->change($request, $id, fn (int $company, string $user) => $this->documents->drop($company, $id, $user));
+    }
+
+    /** Sends the customer the email again. */
+    public function notify(Request $request, int $id): JsonResponse
+    {
+        return $this->change($request, $id, fn (int $company, string $user) => $this->notices->tellCustomerAgain($company, $id, $user));
+    }
+
+    /** Opens the portal to the customer of the document, then tells them. */
+    public function openPortal(Request $request, int $id): JsonResponse
+    {
+        return $this->change($request, $id, function (int $company, string $user) use ($request, $id): void {
+            $this->customers->openPortal($company, $this->documents->find($company, $id)->project->customer_id, $request->user());
+            $this->notices->tellCustomer($id, $user);
+        });
     }
 
     public function addStep(StepRequest $request, int $id): JsonResponse
@@ -162,7 +179,7 @@ final class DocumentsController extends Controller
             'name' => $d->name,
             'state' => $d->state,
             'type' => $d->type->label,
-            'project' => ['id' => $d->project->id, 'name' => $d->project->name, 'customer' => $d->project->customer_name, 'archived' => $d->project->archived_at !== null],
+            'project' => ['id' => $d->project->id, 'name' => $d->project->name, 'customer_id' => $d->project->customer_id, 'customer' => $d->project->customer_name, 'archived' => $d->project->archived_at !== null],
             'contractor' => $d->contractor?->only(['id', 'name']),
             'version' => $d->latestVersion?->number,
             'amount' => $d->latestVersion?->amount,
@@ -170,6 +187,7 @@ final class DocumentsController extends Controller
             'step' => $step === null ? null : [
                 'label' => $step->label, 'actor' => $step->actor, 'actor_label' => $step->actorType?->label,
                 'due_on' => $step->dueOn()?->toDateString(), 'late' => $step->dueOn()?->lt(today()) ?? false,
+                'untold' => $step->isForCustomer() && $step->notified_at === null,
             ],
         ];
     }
@@ -177,12 +195,17 @@ final class DocumentsController extends Controller
     private function detail(int $company, int $id, int $status = 200): JsonResponse
     {
         $document = $this->documents->find($company, $id);
+        $step = $document->currentStep;
 
         return response()->json(['document' => [
             ...$this->summary($document),
+            'customer_turn' => ! $step?->isForCustomer() ? null : [
+                ...$this->customers->portal($company, $document->project->customer_id),
+                'notified_at' => $step->notified_at?->toIso8601String(), 'failed' => $step->notice_failed,
+            ],
             'versions' => $document->versions->map(fn (DocumentVersion $v): array => [
                 ...$v->only(['number', 'amount', 'file_name', 'size', 'sha256', 'user_name']),
-                'shown' => in_array(pathinfo($v->path, PATHINFO_EXTENSION), FileStore::SHOWN, true) ? pathinfo($v->path, PATHINFO_EXTENSION) : null,
+                'shown' => FileStore::shown($v->path),
                 'at' => $v->created_at->toIso8601String(),
             ])->values(),
             'steps' => $document->steps->map(fn (DocumentStep $s): array => [

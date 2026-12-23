@@ -240,7 +240,7 @@ it('hides everything from another company', function () {
 
 it('refuses every route to a member without the ability, and to a visitor', function () {
     $routes = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), ltrim(BPR, '/')));
-    expect($routes)->toHaveCount(36);
+    expect($routes)->toHaveCount(38);
 
     $call = fn ($r) => $this->json($r->methods()[0], '/'.str_replace(['{id}', '{lot}', '{step}', '{version}'], '1', $r->uri()));
 

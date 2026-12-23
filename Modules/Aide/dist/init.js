@@ -309,7 +309,12 @@ var _ = (e, t) => {
 									a(", avec un motif.")
 								]),
 								i("li", null, [
-									a("Quand c'est au client ou à l'entreprise : envoyez-lui le document vous-même, puis "),
+									a("Quand c'est au client : un e-mail le prévient, et il répond lui-même dans son portail, menu « Documents ». S'il n'y a pas accès, la page du document le dit : "),
+									i("strong", null, "« Donner l'accès et prévenir »"),
+									a(".")
+								]),
+								i("li", null, [
+									a("Quand c'est à l'entreprise : envoyez-lui le document vous-même, puis "),
 									i("strong", null, "« Saisir son accord »"),
 									a(" ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.")
 								]),
@@ -320,7 +325,8 @@ var _ = (e, t) => {
 								])
 							]),
 							i("ul", null, [
-								i("li", null, [i("strong", null, "Aucun e-mail ne part tout seul"), a(" pour ces documents.")]),
+								i("li", null, [i("strong", null, "Ce que voit le client"), a(" : seulement les documents arrivés à son étape, dans la version transmise. Jamais vos étapes, ni vos commentaires.")]),
+								i("li", null, [i("strong", null, "Ses réponses"), a(" vous arrivent par e-mail, et le document avance tout seul. Il n'y a pas de relance automatique : « Renvoyer l'e-mail » le prévient à nouveau.")]),
 								i("li", null, [i("strong", null, "Changer le circuit en cours de route"), a(" : « Ajouter une étape », « Modifier » ou « Retirer » sur les étapes à venir. Une raison est demandée, et seul ce document change.")]),
 								i("li", null, [i("strong", null, "Nouvelle version"), a(" : les validations déjà données sont à redemander, car elles portaient sur l'ancien fichier.")]),
 								i("li", null, [i("strong", null, "« Types et circuits »"), a(" (écran Documents) : vos types de documents et leurs étapes habituelles. Un type sans étape est seulement classé.")]),
@@ -474,7 +480,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-4af5f390"]]), Q = "aide";
+}, [["__scopeId", "data-v-b29422ab"]]), Q = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

@@ -16,9 +16,9 @@
 
 <script setup>
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { API, readError } from './shared.js'
+import { readError } from './shared.js'
 
-const props = defineProps({ host: { type: Object, required: true }, documentId: { type: Number, required: true }, version: { type: Object, required: true } })
+const props = defineProps({ host: { type: Object, required: true }, /** API address of the document. */ base: { type: String, required: true }, version: { type: Object, required: true } })
 const url = ref('')
 const error = ref('')
 const busy = ref(false)
@@ -29,7 +29,7 @@ async function load() {
   error.value = ''
   const { number } = props.version
   try {
-    const { data } = await props.host.client.get(`${API}/documents/${props.documentId}/versions/${number}/file`, { responseType: 'blob' })
+    const { data } = await props.host.client.get(`${props.base}/versions/${number}/file`, { responseType: 'blob' })
     if (number === props.version.number) url.value = URL.createObjectURL(data)
   } catch (e) {
     error.value = readError(e).general

@@ -59,6 +59,14 @@ final class FileStore
         $this->disk()->deleteDirectory(self::FOLDER);
     }
 
+    /** How the screens can show the file: its extension, or null. */
+    public static function shown(string $path): ?string
+    {
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+
+        return in_array($extension, self::SHOWN, true) ? $extension : null;
+    }
+
     public function response(string $path, string $name): StreamedResponse
     {
         abort_unless($this->disk()->exists($path), 404);

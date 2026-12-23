@@ -9,6 +9,7 @@ use App\Domains\Contacts\Models\Customer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Modules\BuildingProjects\Lifecycle\DataCleanup;
 use Tests\TestCase;
@@ -75,6 +76,7 @@ beforeEach(function () {
     $this->option = $options['types'][1]['id'];
     $this->contractor = postJson(DOCS.'/contractors', ['name' => 'Test Masonry', 'type_id' => $options['types'][0]['id'], 'trade_id' => $options['trades'][0]['id'], 'contacts' => []])->json('contractor.id');
     $this->project = postJson(DOCS.'/projects', ['name' => 'House', 'customer_id' => Customer::factory()->create(['company_id' => $this->company])->id, 'phase' => 'works'])->json('project.id');
+    Mail::fake();
     postJson(DOCS."/projects/{$this->project}/lots", ['contractor_id' => $this->contractor, 'label' => 'Walls'])->assertCreated();
     $this->types = getJson(DOCS.'/document-types')->assertOk()->json('types');
 });
@@ -90,16 +92,21 @@ it('takes a quote from deposit to the end, with who, when, how and which version
     getJson(DOCS.'/documents')->assertJsonPath('counts', ['mine' => 1, 'others' => 0, 'closed' => 0])->assertJsonPath('documents.0.step.actor', 'office');
 
     bpd_decide($id)->assertOk();
-    getJson(DOCS.'/documents?view=others')->assertJsonCount(1, 'documents')->assertJsonPath('documents.0.step.actor', 'customer');
-    bpd_decide($id)->assertUnprocessable()->assertJsonPath('errors.channel.0', 'required');
+    getJson(DOCS.'/documents?view=others')->assertJsonCount(1, 'documents')->assertJsonPath('documents.0.step.actor', 'customer')->assertJsonPath('documents.0.step.untold', false);
+    bpd_decide($id)->assertConflict()->assertJsonPath('message', 'customer_answers');
+    bpd_decide($id, 'refuse', ['comment' => 'X', 'channel' => 'phone'])->assertConflict()->assertJsonPath('message', 'customer_answers');
 
+    // Someone without a portal: the office records what they said.
     $step = bpd_current($id)['id'];
+    putJson(DOCS."/documents/{$id}/steps/{$step}", ['label' => 'Advice', 'actor' => 'type', 'actor_type_id' => $this->option, 'action' => 'decision', 'reason' => 'Engineer first'])->assertOk();
+    bpd_decide($id)->assertUnprocessable()->assertJsonPath('errors.channel.0', 'required');
+    bpd_decide($id, 'accept', ['channel' => 'portal'])->assertJsonPath('errors.channel.0', 'invalid');
     bpd_send("/documents/{$id}/steps/{$step}/accept", ['channel' => 'email', 'comment' => 'Go ahead', 'file' => bpd_file('answer.pdf')])->assertOk();
     bpd_decide($id)->assertOk()->assertJsonPath('document.state', 'done');
 
     $approval = bpd_doc($id)['steps'][2];
     expect($approval)->toMatchArray(['state' => 'done', 'version' => 1, 'channel' => 'email', 'comment' => 'Go ahead', 'proof_name' => 'answer.pdf', 'decided_by' => $this->owner->name]);
-    expect(array_column(bpd_doc($id)['events'], 'kind'))->toBe(['completed', 'accepted', 'accepted', 'version']);
+    expect(array_column(bpd_doc($id)['events'], 'kind'))->toBe(['completed', 'accepted', 'step_changed', 'notified', 'accepted', 'version']);
     get(DOCS."/documents/{$id}/steps/{$step}/proof")->assertOk()->assertHeader('content-type', 'application/pdf');
     getJson(DOCS.'/documents?view=closed')->assertJsonCount(1, 'documents');
     getJson(DOCS."/documents?project_id={$this->project}")->assertJsonCount(1, 'documents');
@@ -143,7 +150,7 @@ it('changes the steps of one document, with a reason, and not its type', functio
 
     $advice = bpd_current($id)['id'];
     putJson(DOCS."/documents/{$id}/steps/{$advice}", ['label' => 'Opinion', 'actor' => 'office', 'action' => 'task', 'reason' => 'Simpler'])->assertOk()
-        ->assertJsonPath('document.step', ['label' => 'Opinion', 'actor' => 'office', 'actor_label' => null, 'due_on' => null, 'late' => false]);
+        ->assertJsonPath('document.step', ['label' => 'Opinion', 'actor' => 'office', 'actor_label' => null, 'due_on' => null, 'late' => false, 'untold' => false]);
     deleteJson(DOCS."/documents/{$id}/steps/{$advice}")->assertJsonPath('errors.reason.0', 'required');
     deleteJson(DOCS."/documents/{$id}/steps/{$advice}", ['reason' => 'Useless'])->assertOk()->assertJsonPath('document.step.label', 'Review and hand over to the customer');
     deleteJson(DOCS."/documents/{$id}/steps/".bpd_doc($id)['steps'][0]['id'], ['reason' => 'X'])->assertConflict()->assertJsonPath('message', 'step_locked');

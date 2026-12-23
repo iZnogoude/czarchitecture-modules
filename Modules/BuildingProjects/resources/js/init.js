@@ -7,6 +7,9 @@ import DocumentPage from './DocumentPage.vue'
 import DocumentsPage from './DocumentsPage.vue'
 import DocumentTypesPage from './DocumentTypesPage.vue'
 import { MESSAGES } from './messages.js'
+import { addPortalPages } from './portal.js'
+import PortalDocumentPage from './PortalDocumentPage.vue'
+import PortalDocumentsPage from './PortalDocumentsPage.vue'
 import ProjectPage from './ProjectPage.vue'
 import ProjectsPage from './ProjectsPage.vue'
 
@@ -46,6 +49,8 @@ window.InvoiceShelf.booting((app, router, extensions) => {
       id, module: MODULE, path, component: withHost(component), meta: { ability: ABILITY, title: `building_projects.${title}` },
     })
   }
+
+  addPortalPages(router, MODULE, [['documents', withHost(PortalDocumentsPage)], ['documents/:id(\\d+)', withHost(PortalDocumentPage)]])
 
   extensions.registerEntityPanel('customer', {
     id: `${MODULE}.customer-projects`,

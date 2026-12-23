@@ -1,4 +1,6 @@
 export const API = '/api/v1/building-projects'
+/** The same documents, for the customer signed in to the portal of a company. */
+export const portalApi = (company) => `/api/v1/${company}/customer/building-projects/documents`
 export const PAGES = '/admin/modules/building-projects'
 export const PHASES = ['design', 'tender', 'works', 'handover', 'closed']
 export const INSURANCE_STATES = ['expired', 'expiring', 'missing', 'valid']
@@ -33,5 +35,5 @@ export function readError(error) {
     return { fields: Object.fromEntries(Object.entries(data.errors).map(([k, v]) => [k, v[0]])), general: 'fields' }
   }
   if (status === 409) return { fields: {}, general: data?.message ?? 'network' }
-  return { fields: {}, general: { 403: 'forbidden', 404: 'not_found', 413: 'file_too_big' }[status] ?? 'network' }
+  return { fields: {}, general: { 401: 'signed_out', 403: 'forbidden', 404: 'not_found', 413: 'file_too_big' }[status] ?? 'network' }
 }

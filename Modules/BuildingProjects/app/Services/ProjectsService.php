@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use InvoiceShelf\Modules\Contracts\Host\CompanyDataReader;
 use Modules\BuildingProjects\Models\Contractor;
+use Modules\BuildingProjects\Models\Document;
+use Modules\BuildingProjects\Models\DocumentStep;
 use Modules\BuildingProjects\Models\Lot;
 use Modules\BuildingProjects\Models\Project;
 
@@ -60,7 +62,13 @@ final class ProjectsService
             throw ValidationException::withMessages(['customer_id' => 'invalid']);
         }
 
-        $project->fill($data)->save();
+        $project->fill($data);
+        if ($project->exists && $project->isDirty('customer_id')) {
+            // The new customer was told nothing about the documents waiting for them.
+            DocumentStep::query()->where('state', 'current')->whereIn('document_id', Document::query()->where('project_id', $project->id)->select('id'))
+                ->update(['notified_at' => null, 'notice_failed' => false]);
+        }
+        $project->save();
 
         return $this->find($company, $project->id);
     }
