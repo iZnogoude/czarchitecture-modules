@@ -1,0 +1,59 @@
+/*
+ * The page of the contractors' portal. Loaded before the modules' sheets: these colours are
+ * only what is used when no theme of the customer portal sets its own. The components are in
+ * ../style.css, already loaded as the module's sheet.
+ */
+:root {
+  --font-base: system-ui, sans-serif;
+  --color-surface: #fff; --color-hover: #f3f4f6; --color-heading: #111827; --color-body: #374151; --color-muted: #5b6472;
+  --color-line-light: #eceef1; --color-line-default: #dfe3e8; --color-line-strong: #aeb6c1; --color-control-border: #7d8694;
+  --color-primary-600: #1d4f8c; --color-btn-primary: #1d4f8c; --color-btn-primary-hover: #163d6d; --color-on-primary: #fff;
+  --color-alert-success-bg: #e4f2e7; --color-alert-success-text: #22562e;
+  --color-alert-warning-bg: #fcf1d9; --color-alert-warning-text: #70480a;
+  --color-alert-error-bg: #fbe5e2; --color-alert-error-text: #8d2418;
+  --color-alert-info-bg: #e3edf8; --color-alert-info-text: #173f70;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-surface); color: var(--color-body); font-family: var(--font-base); line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+.bpr-page h1 { margin: 0; font-size: 1.55rem; line-height: 1.2; color: var(--color-heading); overflow-wrap: anywhere; }
+.bpr-page h2 { font-size: 1rem; }
+.bpr-page p:empty { display: none; }
+.bpr-page .bpr-door input.bpr-hidden { width: 1px; min-height: 1px; padding: 0; border: 0; }
+
+.bpr-top { display: flex; align-items: center; gap: 1.75rem; min-height: 4.5rem; padding: 0 1.5rem; border-bottom: 1px solid var(--color-line-default); }
+.bpr-brand { color: var(--color-heading); text-decoration: none; }
+.bpr-brand img { display: block; max-width: 11rem; max-height: 3.4rem; }
+.bpr-top nav { align-self: stretch; display: flex; }
+.bpr-top nav a { display: flex; align-items: center; border-bottom: 2px solid transparent; color: var(--color-body); font-size: 0.9rem; text-decoration: none; }
+.bpr-top nav a[aria-current] { border-color: var(--color-primary-600); color: var(--color-primary-600); font-weight: 600; }
+.bpr-me { margin-inline-start: auto; text-align: end; font-size: 0.9rem; overflow-wrap: anywhere; }
+.bpr-me small { display: block; color: var(--color-muted); }
+.bpr-main { max-width: 68rem; margin: 0 auto; padding: 1.75rem 1.5rem 3.5rem; }
+.bpr-main:focus { outline: 0; }
+.bpr-main section > h2 { margin-bottom: 0.7rem; }
+.bpr-main .bpr-awaited { margin-bottom: 0.75rem; }
+.bpr-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.bpr-head p { margin: 0.35rem 0 0; }
+.bpr-head .bpr-pill { margin-top: 0.5rem; }
+
+.bpr-door { max-width: 27rem; margin: 0 auto; padding: 8vh 1rem 2rem; }
+.bpr-door .bpr-pad { padding: 1.75rem; }
+.bpr-door .bpr-brand img { max-height: 7rem; }
+.bpr-door h1 { margin-bottom: 1rem; }
+.bpr-door form { display: grid; gap: 1rem; }
+.bpr-door form p { margin: 0; }
+.bpr-door label { display: block; margin-bottom: 0.25rem; }
+.bpr-door form div p { margin-top: 0.3rem; font-size: 0.85rem; }
+.bpr-door .bpr-link { justify-self: start; }
+
+.bpr-toast { position: fixed; inset-inline-end: 1.25rem; bottom: 1.25rem; z-index: 10; max-width: min(24rem, calc(100vw - 2.5rem)); margin: 0; padding: 0.8rem 1.1rem; background: var(--color-heading); color: var(--color-surface); font-size: 0.9rem; }
+
+@media (max-width: 40rem) {
+  .bpr-top { gap: 1rem; padding: 0 1rem; }
+  .bpr-brand img { max-width: 5rem; }
+  .bpr-top nav { display: none; }
+  .bpr-main { padding: 1.25rem 1rem 3rem; }
+  .bpr-main .bpr-awaited .bpr-btn, .bpr-head .bpr-btn { width: 100%; }
+}

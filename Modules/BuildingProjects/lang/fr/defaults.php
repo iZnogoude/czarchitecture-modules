@@ -10,13 +10,13 @@ return [
             ['Dépôt du devis', 'contractor', 'deposit'],
             ['Visa et transmission au client', 'office', 'decision'],
             ['Accord du client', 'customer', 'decision'],
-            ["Envoi du bon pour accord à l'entreprise", 'office', 'task'],
+            ['Bon pour accord', 'office', 'handover'],
         ]],
         ["Facture d'entreprise", true, [
             ['Dépôt de la facture', 'contractor', 'deposit'],
             ['Visa et transmission au client', 'office', 'decision'],
             ['Validation du client', 'customer', 'decision'],
-            ["Retour à l'entreprise", 'office', 'task'],
+            ['Facture validée', 'office', 'handover'],
         ]],
         ['CCTP', false, [
             ['Dépôt du CCTP', 'office', 'deposit'],

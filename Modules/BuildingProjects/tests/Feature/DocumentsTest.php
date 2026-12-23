@@ -106,7 +106,7 @@ it('takes a quote from deposit to the end, with who, when, how and which version
 
     $approval = bpd_doc($id)['steps'][2];
     expect($approval)->toMatchArray(['state' => 'done', 'version' => 1, 'channel' => 'email', 'comment' => 'Go ahead', 'proof_name' => 'answer.pdf', 'decided_by' => $this->owner->name]);
-    expect(array_column(bpd_doc($id)['events'], 'kind'))->toBe(['completed', 'accepted', 'step_changed', 'notified', 'accepted', 'version']);
+    expect(array_column(bpd_doc($id)['events'], 'kind'))->toBe(['handed_over', 'accepted', 'step_changed', 'notified', 'accepted', 'version']);
     get(DOCS."/documents/{$id}/steps/{$step}/proof")->assertOk()->assertHeader('content-type', 'application/pdf');
     getJson(DOCS.'/documents?view=closed')->assertJsonCount(1, 'documents');
     getJson(DOCS."/documents?project_id={$this->project}")->assertJsonCount(1, 'documents');
@@ -118,7 +118,7 @@ it('refuses with a reason, then follows a second round on a new version', functi
     bpd_decide($id, 'refuse', ['comment' => 'Too much'])->assertOk()->assertJsonPath('document.state', 'refused');
     getJson(DOCS.'/documents')->assertJsonPath('counts.mine', 1);
 
-    postJson(DOCS."/documents/{$id}/restart")->assertOk()->assertJsonPath('document.step.actor', 'contractor');
+    postJson(DOCS."/documents/{$id}/restart", ['message' => 'Too high'])->assertOk()->assertJsonPath('document.step.actor', 'contractor');
     bpd_send("/documents/{$id}/versions", ['after' => 1, 'amount' => '17000', 'file' => bpd_file('quote-b.pdf')])->assertOk()
         ->assertJsonPath('document.version', 2)->assertJsonPath('document.amount', 1700000)->assertJsonPath('document.versions.1.amount', 1840050);
     expect(bpd_current($id))->toMatchArray(['actor' => 'office', 'round' => 2]);

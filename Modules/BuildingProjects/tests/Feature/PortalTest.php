@@ -204,7 +204,7 @@ it('asks why a document is refused, then shows the new version only once handed 
     bpp_answer($id, 'refuse', ['comment' => 'Too many sockets'])->assertOk()->assertJsonPath('document.answer.state', 'refused');
 
     bpp_office();
-    postJson(OFFICE."/documents/{$id}/restart")->assertOk();
+    postJson(OFFICE."/documents/{$id}/restart", ['message' => 'Again'])->assertOk();
     post(OFFICE."/documents/{$id}/versions", ['after' => 1, 'amount' => '900', 'file' => bpp_file('two')], ['Accept' => 'application/json'])->assertOk();
     bpp_customer();
     getJson(bpp_url("/{$id}"))->assertJsonPath('document.pending', null)->assertJsonCount(1, 'document.versions')->assertJsonPath('document.amount', 123456);
@@ -314,7 +314,7 @@ it('never shows a new customer of the project what the previous one answered', f
 
 it('refuses visitors, members and customers whose access was removed', function () {
     $id = bpp_document();
-    $routes = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_contains($r->uri(), 'customer/building-projects'));
+    $routes = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_contains($r->uri(), 'customer/building-projects/documents'));
     expect($routes)->toHaveCount(5);
     $call = fn ($r) => $this->json($r->methods()[0], '/'.str_replace(['{company}', '{id}', '{version}'], [$this->slug, $id, '1'], $r->uri()));
 

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Controller;
 use Modules\BuildingProjects\Http\Requests\AnswerRequest;
+use Modules\BuildingProjects\Http\Requests\AskRequest;
 use Modules\BuildingProjects\Http\Requests\DocumentRequest;
 use Modules\BuildingProjects\Http\Requests\StepRequest;
 use Modules\BuildingProjects\Http\Requests\VersionRequest;
@@ -17,6 +18,7 @@ use Modules\BuildingProjects\Models\DocumentEvent;
 use Modules\BuildingProjects\Models\DocumentStep;
 use Modules\BuildingProjects\Models\DocumentVersion;
 use Modules\BuildingProjects\Models\TypeStep;
+use Modules\BuildingProjects\Services\ContractorDocuments;
 use Modules\BuildingProjects\Services\Customers;
 use Modules\BuildingProjects\Services\DocumentsService;
 use Modules\BuildingProjects\Services\FileStore;
@@ -25,7 +27,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class DocumentsController extends Controller
 {
-    public function __construct(private readonly DocumentsService $documents, private readonly FileStore $files, private readonly Customers $customers, private readonly Notices $notices) {}
+    public function __construct(private readonly DocumentsService $documents, private readonly FileStore $files, private readonly Customers $customers, private readonly Notices $notices, private readonly ContractorDocuments $forContractor) {}
 
     /** One view of the company's documents, or every document of `project_id`. */
     public function index(Request $request): JsonResponse
@@ -75,20 +77,20 @@ final class DocumentsController extends Controller
             ->refuse($company, $id, $step, $user, $request->safe()->only(['channel', 'comment'])));
     }
 
-    public function restart(Request $request, int $id): JsonResponse
+    public function restart(AskRequest $request, int $id): JsonResponse
     {
-        return $this->change($request, $id, fn (int $company, string $user) => $this->documents->restart($company, $id, $user));
+        return $this->change($request, $id, fn (int $company, string $user) => $this->documents->restart($company, $id, $user, $request->validated('message')));
     }
 
-    public function drop(Request $request, int $id): JsonResponse
+    public function drop(AskRequest $request, int $id): JsonResponse
     {
-        return $this->change($request, $id, fn (int $company, string $user) => $this->documents->drop($company, $id, $user));
+        return $this->change($request, $id, fn (int $company, string $user) => $this->documents->drop($company, $id, $user, $request->boolean('tell'), $request->validated('message')));
     }
 
-    /** Sends the customer the email again. */
+    /** Sends the customer or the contractor the email again. */
     public function notify(Request $request, int $id): JsonResponse
     {
-        return $this->change($request, $id, fn (int $company, string $user) => $this->notices->tellCustomerAgain($company, $id, $user));
+        return $this->change($request, $id, fn (int $company, string $user) => $this->notices->tellAgain($company, $id, $user));
     }
 
     /** Opens the portal to the customer of the document, then tells them. */
@@ -96,7 +98,7 @@ final class DocumentsController extends Controller
     {
         return $this->change($request, $id, function (int $company, string $user) use ($request, $id): void {
             $this->customers->openPortal($company, $this->documents->find($company, $id)->project->customer_id, $request->user());
-            $this->notices->tellCustomer($id, $user);
+            $this->notices->tellTurn($id, $user);
         });
     }
 
@@ -196,6 +198,7 @@ final class DocumentsController extends Controller
     {
         $document = $this->documents->find($company, $id);
         $step = $document->currentStep;
+        $told = $document->contractor_id === null || $document->project->archived_at !== null ? null : $this->notices->contractorStep($document);
 
         return response()->json(['document' => [
             ...$this->summary($document),
@@ -203,13 +206,20 @@ final class DocumentsController extends Controller
                 ...$this->customers->portal($company, $document->project->customer_id),
                 'notified_at' => $step->notified_at?->toIso8601String(), 'failed' => $step->notice_failed,
             ],
+            // The step the contractor is told about, and whether they can be.
+            'contractor_turn' => $told === null ? null : [
+                'step' => $told->id, 'access' => $this->notices->contractorAccess($document),
+                'notified_at' => $told->notified_at?->toIso8601String(), 'failed' => $told->notice_failed,
+            ],
+            'contractor_access' => $document->contractor_id === null ? null : $this->notices->contractorAccess($document),
+            'contractor_sees' => $this->forContractor->sees($document),
             'versions' => $document->versions->map(fn (DocumentVersion $v): array => [
                 ...$v->only(['number', 'amount', 'file_name', 'size', 'sha256', 'user_name']),
                 'shown' => FileStore::shown($v->path),
                 'at' => $v->created_at->toIso8601String(),
             ])->values(),
             'steps' => $document->steps->map(fn (DocumentStep $s): array => [
-                ...$s->only(['id', 'round', ...TypeStep::FIELDS, 'state', 'decided_by', 'version', 'channel', 'comment', 'proof_name']),
+                ...$s->only(['id', 'round', ...TypeStep::FIELDS, 'state', 'decided_by', 'version', 'channel', 'comment', 'proof_name', 'request']),
                 'actor_label' => $s->actorType?->label,
                 'due_on' => $s->dueOn()?->toDateString(),
                 'at' => $s->decided_at?->toIso8601String(),

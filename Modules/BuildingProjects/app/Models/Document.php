@@ -17,13 +17,14 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $name
  * @property string|null $currency
  * @property string $state filed | running | refused | done | dropped
+ * @property string|null $closing_note why it stops, for the contractor
  * @property CarbonImmutable $created_at
  */
 class Document extends Model
 {
     protected $table = 'bpr_documents';
 
-    protected $fillable = ['company_id', 'project_id', 'type_id', 'contractor_id', 'name', 'currency', 'state'];
+    protected $fillable = ['company_id', 'project_id', 'type_id', 'contractor_id', 'name', 'currency', 'state', 'closing_note'];
 
     /** @return BelongsTo<Project, $this> */
     public function project(): BelongsTo

@@ -282,6 +282,8 @@ var _ = (e, t) => {
 								i("li", null, [i("strong", null, "« Types et métiers »"), a(" : ces listes sont à vous. Une entrée déjà utilisée se renomme, elle ne se supprime pas.")]),
 								i("li", null, [i("strong", null, "« Archiver »"), a(" retire une fiche de la liste sans rien perdre ; « Voir les archives » la retrouve.")]),
 								i("li", null, "Les projets d'un client apparaissent aussi en bas de sa fiche."),
+								i("li", null, [i("strong", null, "Accès au portail"), a(" : dans la fiche de l'entreprise, « Donner l'accès » à côté d'un contact lui envoie une invitation, valable 7 jours. Il choisit son mot de passe, que vous ne connaissez jamais. « Couper l'accès » le déconnecte tout de suite.")]),
+								i("li", null, [i("strong", null, "Ce que voit l'entreprise"), a(" : le nom, l'adresse et son lot pour les projets où elle travaille, et ses propres documents. Jamais le nom du client, les autres entreprises, ni vos commentaires.")]),
 								i("li", null, [
 									a("Ces entreprises sont payées par vos clients. Vos propres achats restent dans "),
 									i("strong", null, "Fournisseurs"),
@@ -314,14 +316,19 @@ var _ = (e, t) => {
 									a(".")
 								]),
 								i("li", null, [
-									a("Quand c'est à l'entreprise : envoyez-lui le document vous-même, puis "),
+									a("Quand c'est à l'entreprise : un e-mail la prévient, et elle répond ou dépose elle-même dans son portail. Sans accès au portail, prévenez-la vous-même, puis saisissez sa réponse avec "),
 									i("strong", null, "« Saisir son accord »"),
-									a(" ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.")
+									a(" ou « Saisir son refus ».")
 								]),
 								i("li", null, [
 									a("Après un refus : "),
 									i("strong", null, "« Demander une nouvelle version »"),
-									a(" ouvre un second tour, ou « Abandonner » arrête le circuit.")
+									a(" ouvre un second tour, ou « Abandonner » arrête le circuit. Si le document vient de l'entreprise, vous lui écrivez un message : il reprend le motif du refus, à relire avant d'envoyer.")
+								]),
+								i("li", null, [
+									a("Quand le client a accepté : "),
+									i("strong", null, "« Transmettre à l'entreprise »"),
+									a(" lui donne le bon pour accord (ou la facture validée), avec vos modalités.")
 								])
 							]),
 							i("ul", null, [
@@ -480,7 +487,7 @@ var _ = (e, t) => {
 			});
 		};
 	}
-}, [["__scopeId", "data-v-b29422ab"]]), Q = "aide";
+}, [["__scopeId", "data-v-519522af"]]), Q = "aide";
 window.InvoiceShelf.booting((e, t, n) => {
 	n.registerPage({
 		id: "guide",

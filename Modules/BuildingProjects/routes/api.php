@@ -11,7 +11,7 @@ use Modules\BuildingProjects\Http\Middleware\RequireAbility;
 Route::prefix('api/v1/building-projects')
     ->name('building-projects.')
     ->middleware(['api', 'auth:sanctum', 'company', 'bouncer', RequireAbility::class.':building-projects:manage-projects'])
-    ->where(['id' => '[0-9]{1,18}', 'lot' => '[0-9]{1,18}', 'step' => '[0-9]{1,18}', 'version' => '[0-9]{1,5}'])
+    ->where(['id' => '[0-9]{1,18}', 'contact' => '[0-9]{1,18}', 'lot' => '[0-9]{1,18}', 'step' => '[0-9]{1,18}', 'version' => '[0-9]{1,5}'])
     ->group(function (): void {
         Route::get('options', [OptionsController::class, 'index']);
         Route::post('options', [OptionsController::class, 'store']);
@@ -22,6 +22,8 @@ Route::prefix('api/v1/building-projects')
         Route::post('contractors', [ContractorsController::class, 'store']);
         Route::get('contractors/{id}', [ContractorsController::class, 'show']);
         Route::put('contractors/{id}', [ContractorsController::class, 'update']);
+        Route::post('contractors/{id}/contacts/{contact}/access', [ContractorsController::class, 'invite']);
+        Route::delete('contractors/{id}/contacts/{contact}/access', [ContractorsController::class, 'cut']);
         Route::post('contractors/{id}/archive', [ContractorsController::class, 'archive']);
         Route::post('contractors/{id}/restore', [ContractorsController::class, 'restore']);
 

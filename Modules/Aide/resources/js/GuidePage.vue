@@ -191,6 +191,8 @@
               <li><strong>« Types et métiers »</strong> : ces listes sont à vous. Une entrée déjà utilisée se renomme, elle ne se supprime pas.</li>
               <li><strong>« Archiver »</strong> retire une fiche de la liste sans rien perdre ; « Voir les archives » la retrouve.</li>
               <li>Les projets d'un client apparaissent aussi en bas de sa fiche.</li>
+              <li><strong>Accès au portail</strong> : dans la fiche de l'entreprise, « Donner l'accès » à côté d'un contact lui envoie une invitation, valable 7 jours. Il choisit son mot de passe, que vous ne connaissez jamais. « Couper l'accès » le déconnecte tout de suite.</li>
+              <li><strong>Ce que voit l'entreprise</strong> : le nom, l'adresse et son lot pour les projets où elle travaille, et ses propres documents. Jamais le nom du client, les autres entreprises, ni vos commentaires.</li>
               <li>Ces entreprises sont payées par vos clients. Vos propres achats restent dans <strong>Fournisseurs</strong>.</li>
             </ul>
           </div>
@@ -205,8 +207,9 @@
               <li><strong>« Déposer un document »</strong> : le projet, le type, l'entreprise s'il y en a une, puis le fichier. Le document suit alors le circuit de son type.</li>
               <li>Quand c'est à vous : <strong>« Accepter »</strong> ou <strong>« Refuser »</strong>, avec un motif.</li>
               <li>Quand c'est au client : un e-mail le prévient, et il répond lui-même dans son portail, menu « Documents ». S'il n'y a pas accès, la page du document le dit : <strong>« Donner l'accès et prévenir »</strong>.</li>
-              <li>Quand c'est à l'entreprise : envoyez-lui le document vous-même, puis <strong>« Saisir son accord »</strong> ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.</li>
-              <li>Après un refus : <strong>« Demander une nouvelle version »</strong> ouvre un second tour, ou « Abandonner » arrête le circuit.</li>
+              <li>Quand c'est à l'entreprise : un e-mail la prévient, et elle répond ou dépose elle-même dans son portail. Sans accès au portail, prévenez-la vous-même, puis saisissez sa réponse avec <strong>« Saisir son accord »</strong> ou « Saisir son refus ».</li>
+              <li>Après un refus : <strong>« Demander une nouvelle version »</strong> ouvre un second tour, ou « Abandonner » arrête le circuit. Si le document vient de l'entreprise, vous lui écrivez un message : il reprend le motif du refus, à relire avant d'envoyer.</li>
+              <li>Quand le client a accepté : <strong>« Transmettre à l'entreprise »</strong> lui donne le bon pour accord (ou la facture validée), avec vos modalités.</li>
             </ol>
             <ul>
               <li><strong>Ce que voit le client</strong> : seulement les documents arrivés à son étape, dans la version transmise. Jamais vos étapes, ni vos commentaires.</li>

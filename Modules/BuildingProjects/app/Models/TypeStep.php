@@ -20,8 +20,11 @@ class TypeStep extends Model
     /** `type`: any contractor type of the company's list, named by `actor_type_id`. */
     public const ACTORS = ['office', 'customer', 'contractor', 'type'];
 
-    /** `deposit` uploads a version, `decision` accepts or refuses, `task` is simply done. */
-    public const ACTIONS = ['deposit', 'decision', 'task'];
+    /**
+     * `deposit` uploads a version, `decision` accepts or refuses, `task` is simply done,
+     * `handover` gives the approval to the contractor.
+     */
+    public const ACTIONS = ['deposit', 'decision', 'task', 'handover'];
 
     public const FIELDS = ['label', 'actor', 'actor_type_id', 'action', 'days'];
 

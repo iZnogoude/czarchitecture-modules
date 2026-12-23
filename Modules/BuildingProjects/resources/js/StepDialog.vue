@@ -4,6 +4,7 @@
       <TextField v-model="form.label" :host="host" :label="host.t('step_name')" :error="errors.label" required wide />
       <SelectField v-model="form.actor" :host="host" :label="host.t('who_acts')" :options="actors" :error="errors.actor ?? errors.actor_type_id" required />
       <SelectField v-model="form.action" :host="host" :label="host.t('what_to_do')" :options="ACTIONS.map((a) => ({ id: a, label: host.t(`actions.${a}`) }))" :error="errors.action" required />
+      <p v-if="form.action === 'handover'" class="bpr-quiet bpr-wide">{{ host.t('handover_hint') }}</p>
       <TextField v-model="form.days" :host="host" :label="host.t('days')" :hint="host.t('optional')" :error="errors.days" inputmode="numeric" />
       <template v-if="openSteps">
         <SelectField v-if="!step" v-model="form.before" :host="host" :label="host.t('place')" :options="places" required />

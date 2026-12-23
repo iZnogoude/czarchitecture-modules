@@ -6,8 +6,13 @@ import { resolve } from 'node:path'
 // Construit le front d'un module : MODULE=RendezVous vite build.
 // Sortie dans Modules/<Module>/dist (init.js + style.css), commitée comme le demande le SDK.
 const module = process.env.MODULE
+// PAGE=contractors : une page à part du même module (resources/js/<page>/main.js, sortie
+// dist/<page>.js et .css), avec son propre Vue puisque l'hôte n'y est pas chargé. À
+// construire après init.js, qui vide dist/.
+const page = process.env.PAGE
 const racine = resolve(import.meta.dirname, 'Modules', module ?? '')
-if (!module || !existsSync(resolve(racine, 'resources/js/init.js'))) {
+const entree = resolve(racine, 'resources/js', page ? `${page}/main.js` : 'init.js')
+if (!module || !existsSync(entree)) {
   throw new Error('Préciser MODULE=<Nom> (un dossier de Modules/ avec resources/js/init.js).')
 }
 
@@ -29,15 +34,16 @@ function vueDeLHote() {
 }
 
 export default defineConfig({
+  define: page ? { 'process.env.NODE_ENV': '"production"' } : {},
   build: {
     outDir: resolve(racine, 'dist'),
-    emptyOutDir: true,
+    emptyOutDir: !page,
     lib: {
-      entry: resolve(racine, 'resources/js/init.js'),
+      entry: entree,
       formats: ['es'],
-      fileName: () => 'init.js',
-      cssFileName: 'style',
+      fileName: () => `${page ?? 'init'}.js`,
+      cssFileName: page ?? 'style',
     },
   },
-  plugins: [vueDeLHote(), vue({ template: { transformAssetUrls: { base: null, includeAbsolute: false } } })],
+  plugins: [...(page ? [] : [vueDeLHote()]), vue({ template: { transformAssetUrls: { base: null, includeAbsolute: false } } })],
 })

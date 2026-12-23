@@ -17,7 +17,7 @@
         <div v-else-if="doc.state === 'refused'" class="bpr-notice bpr-red">
           <p><strong>{{ host.t('refused_question') }}</strong></p>
           <div class="bpr-pills">
-            <button type="button" class="bpr-btn bpr-primary" :disabled="busy" @click="act('restart')">{{ host.t('ask_new_version') }}</button>
+            <button type="button" class="bpr-btn bpr-primary" :disabled="busy" @click="fromContractor ? open = 'ask' : act('restart')">{{ host.t('ask_new_version') }}</button>
             <button type="button" class="bpr-btn" :disabled="busy" @click="open = 'drop'">{{ host.t('drop') }}</button>
           </div>
         </div>
@@ -37,15 +37,20 @@
                     <div>
                       <strong>{{ s.label }}</strong>
                       <small>{{ line(s) }}</small>
+                      <p v-if="s.request" class="bpr-comment">{{ s.request }}</p>
                       <p v-if="s.comment" class="bpr-comment">{{ s.comment }}</p>
                       <button v-if="s.proof_name" type="button" class="bpr-link" @click="openProof(s)">{{ host.t('see_proof') }}</button>
                       <CustomerTurn v-if="s.state === 'current' && !frozen && doc.customer_turn" :host="host" :turn="doc.customer_turn" :customer-id="doc.project.customer_id" :busy="busy" @notify="act('notify', 'email_sent')" @open-portal="open = 'portal'" />
-                      <div v-else-if="s.state === 'current' && !frozen" class="bpr-pills">
-                        <button v-if="s.action === 'deposit'" type="button" class="bpr-btn bpr-primary" @click="open = 'version'">{{ host.t('add_new_version') }}</button>
+                      <ContractorTurn v-if="doc.contractor_turn?.step === s.id" :host="host" :turn="doc.contractor_turn" :contractor-id="doc.contractor.id" :handed-over="s.action === 'handover'" :busy="busy" @notify="act('notify', 'email_sent')" />
+                      <div v-if="s.state === 'current' && !frozen && !doc.customer_turn" class="bpr-pills">
+                        <button v-if="s.action === 'deposit'" type="button" class="bpr-btn" :class="{ 'bpr-primary': !theirs(s) }" @click="open = 'version'">{{ host.t(theirs(s) ? 'add_for_them' : 'add_new_version') }}</button>
+                        <button v-else-if="s.action === 'handover'" type="button" class="bpr-btn bpr-primary" @click="open = 'handover'">{{ host.t('hand_over') }}</button>
+                        <p v-else-if="theirs(s)" class="bpr-quiet">{{ host.t('answers_in_portal') }}</p>
                         <button v-else-if="s.action === 'task'" type="button" class="bpr-btn bpr-primary" :disabled="busy" @click="act(`steps/${s.id}/accept`)">{{ host.t('done') }}</button>
                         <template v-else>
                           <button type="button" class="bpr-btn bpr-primary" @click="open = 'accept'">{{ host.t(s.actor === 'office' ? 'accept' : 'record_approval') }}</button>
-                          <button type="button" class="bpr-btn" @click="open = 'refuse'">{{ host.t(s.actor === 'office' ? 'refuse' : 'record_refusal') }}</button>
+                          <button v-if="s.actor === 'office' && fromContractor" type="button" class="bpr-btn" @click="open = 'ask'">{{ host.t('ask_new_version') }}</button>
+                          <button v-else type="button" class="bpr-btn" @click="open = 'refuse'">{{ host.t(s.actor === 'office' ? 'refuse' : 'record_refusal') }}</button>
                         </template>
                       </div>
                     </div>
@@ -97,7 +102,10 @@
       <StepDialog v-if="open === 'step'" :host="host" :step="step" :open-steps="doc.steps.filter(isOpen)" :send="sendStep" @close="open = ''" />
       <ConfirmDialog v-if="open === 'remove'" :host="host" :title="host.t('remove_step')" :text="host.t('confirm_remove_step', { step: step.label })" :submit-label="host.t('remove')" with-reason :action="removeStep" @close="open = ''" />
       <ConfirmDialog v-if="open === 'portal'" :host="host" :title="host.t('open_portal_title')" :text="host.t('open_portal_text', { name: doc.project.customer, email: doc.customer_turn.email })" :submit-label="host.t('open_portal')" :action="openPortal" @close="open = ''" />
-      <ConfirmDialog v-if="open === 'drop'" :host="host" :title="host.t('drop')" :text="host.t('confirm_drop', { name: doc.name })" :submit-label="host.t('drop')" :action="drop" @close="open = ''" />
+      <MessageDialog v-if="open === 'ask'" :host="host" :title="host.t('ask_new_version')" :text="doc.contractor_access === 'open' ? '' : host.t('contractor_access.none')" :submit-label="host.t(doc.contractor_access === 'open' ? 'ask_and_tell' : 'ask_new_version')" :label="host.t('message_for', { name: doc.contractor.name })" :hint="host.t(refusal ? 'message_from_refusal' : 'message_read')" :start="refusal" required :action="ask" @close="open = ''" />
+      <MessageDialog v-if="open === 'handover'" :host="host" :title="current.label" :text="host.t(doc.contractor_access === 'none' ? 'hand_over_alone' : 'hand_over_text', { name: doc.name, version: doc.version, contractor: doc.contractor.name })" :submit-label="host.t('hand_over')" :label="host.t('hand_over_terms')" :hint="host.t('hand_over_terms_hint')" field="comment" :action="handOver" @close="open = ''" />
+      <MessageDialog v-if="open === 'drop' && doc.contractor_sees && doc.contractor_access !== 'none'" :host="host" :title="host.t('drop')" :text="host.t('confirm_drop', { name: doc.name })" :submit-label="host.t('drop')" :choice="host.t('tell_contractor', { name: doc.contractor.name })" :label="host.t('message_for', { name: doc.contractor.name })" :hint="host.t('optional')" :action="drop" @close="open = ''" />
+      <ConfirmDialog v-else-if="open === 'drop'" :host="host" :title="host.t('drop')" :text="host.t('confirm_drop', { name: doc.name })" :submit-label="host.t('drop')" :action="drop" @close="open = ''" />
     </template>
   </BasePage>
 </template>
@@ -107,9 +115,11 @@ import { computed, onMounted, ref } from 'vue'
 import AnswerDialog from './AnswerDialog.vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import { formatAmount, rounds, sentence, who } from './documents.js'
+import ContractorTurn from './ContractorTurn.vue'
 import CustomerTurn from './CustomerTurn.vue'
 import DocumentState from './DocumentState.vue'
 import FilePreview from './FilePreview.vue'
+import MessageDialog from './MessageDialog.vue'
 import { API, formatDate, formatMoment, PAGES, readError } from './shared.js'
 import StepDialog from './StepDialog.vue'
 import VersionDialog from './VersionDialog.vue'
@@ -120,7 +130,7 @@ const url = `${API}/documents/${props.id}`
 const doc = ref(null)
 const error = ref('')
 const busy = ref(false)
-/** Dialog on screen: version, accept, refuse, portal, step, remove, drop. */
+/** Dialog on screen: version, accept, refuse, ask, handover, portal, step, remove, drop. */
 const open = ref('')
 const step = ref(null)
 const chosen = ref(null)
@@ -129,6 +139,15 @@ const current = computed(() => doc.value.steps.find((s) => s.state === 'current'
 const groups = computed(() => rounds(doc.value.steps))
 const frozen = computed(() => doc.value.project.archived || ['done', 'dropped'].includes(doc.value.state))
 const editable = computed(() => !frozen.value && doc.value.state === 'running')
+/** The round starts with a deposit of the contractor: a new version is asked of them. */
+const fromContractor = computed(() => {
+  const round = Math.max(...doc.value.steps.map((s) => s.round))
+  const first = doc.value.steps.find((s) => s.round === round)
+  return first?.actor === 'contractor' && first.action === 'deposit'
+})
+const refusal = computed(() => (doc.value.state === 'refused' ? doc.value.steps.findLast((s) => s.state === 'refused')?.comment ?? '' : ''))
+/** The contractor does it themselves, in their portal. */
+const theirs = (s) => s.actor === 'contractor' && doc.value.contractor_access === 'open'
 const isOpen = (s) => ['waiting', 'current'].includes(s.state)
 
 /** Who acts, and when: decided, due, or replaced. */
@@ -154,6 +173,7 @@ function show(document, message = 'saved') {
   chosen.value = null
   open.value = ''
   if (document.customer_turn?.failed) props.host.notify('error', props.host.t('notice_failed', { email: document.customer_turn.email }))
+  else if (document.contractor_turn?.failed) props.host.notify('error', props.host.t('contractor_notice_failed'))
   else props.host.notify('success', props.host.t(message))
 }
 /** For buttons without a dialog; a conflict means someone acted meanwhile, so the page is read again. */
@@ -180,7 +200,9 @@ async function sendStep(fields, { before, reason }) {
 }
 const removeStep = async (reason) => show((await props.host.client.delete(`${url}/steps/${step.value.id}`, { data: { reason } })).data.document)
 const openPortal = async () => show((await props.host.client.post(`${url}/portal`)).data.document, 'portal_opened')
-const drop = async () => show((await props.host.client.post(`${url}/drop`)).data.document)
+const drop = async (fields) => show((await props.host.client.post(`${url}/drop`, typeof fields === 'object' ? fields : {})).data.document)
+const ask = async (fields) => show((await props.host.client.post(`${url}/restart`, fields)).data.document)
+const handOver = async (fields) => show((await props.host.client.post(`${url}/steps/${current.value.id}/accept`, fields)).data.document)
 
 async function openProof(s) {
   try {

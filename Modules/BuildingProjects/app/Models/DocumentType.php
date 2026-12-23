@@ -31,6 +31,14 @@ class DocumentType extends Model
     /** A document of this type cannot exist without naming a contractor. */
     public function needsContractor(): bool
     {
-        return $this->from_contractor || $this->steps->contains('actor', 'contractor');
+        return $this->from_contractor || $this->steps->contains('actor', 'contractor') || $this->steps->contains('action', 'handover');
+    }
+
+    /** The contractor can start one from their portal. */
+    public function isDepositedByContractor(): bool
+    {
+        $first = $this->steps->first();
+
+        return $first?->actor === 'contractor' && $first->action === 'deposit';
     }
 }

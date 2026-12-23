@@ -1,10 +1,10 @@
 const { Fragment: e, computed: t, createBlock: n, createCommentVNode: r, createElementBlock: i, createElementVNode: a, createSlots: o, createTextVNode: s, createVNode: c, defineComponent: l, guardReactiveProps: u, h: d, mergeProps: f, normalizeClass: p, normalizeProps: m, onBeforeUnmount: h, onMounted: g, openBlock: _, reactive: v, ref: y, renderList: b, renderSlot: x, resolveComponent: S, toDisplayString: C, unref: w, vModelCheckbox: T, vModelDynamic: E, vModelSelect: D, vModelText: O, watch: k, withCtx: A, withDirectives: j, withKeys: M, withModifiers: N } = window.__invoiceshelf_vue;
 // Modules/BuildingProjects/resources/js/FormDialog.vue
-var ee = {
+var P = {
 	key: 0,
 	class: "bpr-dialog-error bpr-red",
 	role: "alert"
-}, P = { class: "bpr-dialog-body" }, F = { class: "bpr-dialog-foot" }, te = ["disabled"], ne = ["disabled"], I = {
+}, F = { class: "bpr-dialog-body" }, I = { class: "bpr-dialog-foot" }, ee = ["disabled"], L = ["disabled"], R = {
 	__name: "FormDialog",
 	props: {
 		host: {
@@ -46,25 +46,25 @@ var ee = {
 			onSubmit: n[0] ||= N((e) => t.$emit("submit"), ["prevent"])
 		}, [
 			a("h2", { id: c }, C(e.title), 1),
-			e.error ? (_(), i("p", ee, C(e.host.error(e.error)), 1)) : r("", !0),
-			a("div", P, [x(t.$slots, "default")]),
-			a("div", F, [a("button", {
+			e.error ? (_(), i("p", P, C(e.host.error(e.error)), 1)) : r("", !0),
+			a("div", F, [x(t.$slots, "default")]),
+			a("div", I, [a("button", {
 				type: "button",
 				class: "bpr-btn",
 				disabled: e.busy,
 				onClick: l
-			}, C(e.submitLabel ? e.host.t("cancel") : e.host.t("close")), 9, te), e.submitLabel ? (_(), i("button", {
+			}, C(e.submitLabel ? e.host.t("cancel") : e.host.t("close")), 9, ee), e.submitLabel ? (_(), i("button", {
 				key: 0,
 				type: "submit",
 				class: "bpr-btn bpr-primary",
 				disabled: e.busy || !e.ready
-			}, C(e.submitLabel), 9, ne)) : r("", !0)])
+			}, C(e.submitLabel), 9, L)) : r("", !0)])
 		], 32)], 544));
 	}
-}, re = {
+}, te = {
 	key: 0,
 	"aria-hidden": "true"
-}, ie = ["id"], L = {
+}, ne = ["id"], z = {
 	__name: "Field",
 	props: {
 		host: {
@@ -89,7 +89,7 @@ var ee = {
 	setup(e) {
 		let t = `bpr-${Math.random().toString(36).slice(2)}`;
 		return (n, o) => (_(), i("div", { class: p({ "bpr-wide": e.wide }) }, [
-			a("label", { for: t }, [s(C(e.label), 1), e.required ? (_(), i("span", re, " *")) : r("", !0)]),
+			a("label", { for: t }, [s(C(e.label), 1), e.required ? (_(), i("span", te, " *")) : r("", !0)]),
 			x(n.$slots, "default", {
 				id: t,
 				describedby: e.error || e.hint ? `${t}-help` : void 0,
@@ -99,21 +99,21 @@ var ee = {
 				key: 0,
 				id: `${t}-help`,
 				class: p(e.error ? "bpr-error" : "bpr-quiet")
-			}, C(e.error ? e.host.error(e.error) : e.hint), 11, ie)) : r("", !0)
+			}, C(e.error ? e.host.error(e.error) : e.hint), 11, ne)) : r("", !0)
 		], 2));
 	}
-}, R = [
+}, re = [
 	"id",
 	"aria-describedby",
 	"aria-invalid"
-], ae = [
+], ie = [
 	"id",
 	"type",
 	"inputmode",
 	"required",
 	"aria-describedby",
 	"aria-invalid"
-], z = {
+], B = {
 	__name: "TextField",
 	props: {
 		host: {
@@ -153,7 +153,7 @@ var ee = {
 			get: () => a.modelValue ?? "",
 			set: (e) => o("update:modelValue", e)
 		});
-		return (t, r) => (_(), n(L, m(u({
+		return (t, r) => (_(), n(z, m(u({
 			host: e.host,
 			label: e.label,
 			error: e.error,
@@ -168,7 +168,7 @@ var ee = {
 				rows: "3",
 				"aria-describedby": t.describedby,
 				"aria-invalid": t.invalid
-			}, null, 8, R)), [[O, s.value]]) : j((_(), i("input", {
+			}, null, 8, re)), [[O, s.value]]) : j((_(), i("input", {
 				key: 1,
 				id: t.id,
 				"onUpdate:modelValue": r[1] ||= (e) => s.value = e,
@@ -178,49 +178,49 @@ var ee = {
 				"aria-describedby": t.describedby,
 				"aria-invalid": t.invalid,
 				autocomplete: "off"
-			}, null, 8, ae)), [[E, s.value]])]),
+			}, null, 8, ie)), [[E, s.value]])]),
 			_: 1
 		}, 16));
 	}
-}, B = "/api/v1/building-projects", oe = (e) => `/api/v1/${e}/customer/building-projects/documents`, V = "/admin/modules/building-projects", se = [
+}, V = "/api/v1/building-projects", ae = (e) => `/api/v1/${e}/customer/building-projects/documents`, H = "/admin/modules/building-projects", oe = [
 	"design",
 	"tender",
 	"works",
 	"handover",
 	"closed"
-], ce = [
+], se = [
 	"expired",
 	"expiring",
 	"missing",
 	"valid"
 ];
-function le(e) {
+function ce(e) {
 	return String(e ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
-function ue(e, t) {
-	let n = le(t.filter(Boolean).join(" "));
-	return le(e).split(/\s+/).every((e) => n.includes(e));
+function le(e, t) {
+	let n = ce(t.filter(Boolean).join(" "));
+	return ce(e).split(/\s+/).every((e) => n.includes(e));
 }
-function H(e, t) {
+function U(e, t) {
 	return e ? new Intl.DateTimeFormat(t, {
 		timeZone: "UTC",
 		dateStyle: "short"
 	}).format(/* @__PURE__ */ new Date(`${e}T00:00:00Z`)) : "";
 }
-function U(e, t) {
+function W(e, t) {
 	return e ? new Intl.DateTimeFormat(t, {
 		dateStyle: "short",
 		timeStyle: "short"
 	}).format(new Date(e)) : "";
 }
-function W(e) {
+function G(e) {
 	let { status: t, data: n } = e?.response ?? {};
 	return t === 422 && n?.errors ? {
 		fields: Object.fromEntries(Object.entries(n.errors).map(([e, t]) => [e, t[0]])),
 		general: "fields"
-	} : t === 409 ? {
+	} : t === 409 || t === 429 ? {
 		fields: {},
-		general: n?.message ?? "network"
+		general: (t === 429 && !/^\w+$/.test(n?.message ?? "") ? "too_many" : n?.message) ?? "network"
 	} : {
 		fields: {},
 		general: {
@@ -232,14 +232,14 @@ function W(e) {
 	};
 }
 // Modules/BuildingProjects/resources/js/useSubmit.js
-function G() {
+function K() {
 	let e = y(!1), t = y(""), n = y({});
 	async function r(r) {
 		e.value = !0, t.value = "", n.value = {};
 		try {
 			return await r(), !0;
 		} catch (e) {
-			return {fields: n.value, general: t.value} = W(e), !1;
+			return {fields: n.value, general: t.value} = G(e), !1;
 		} finally {
 			e.value = !1;
 		}
@@ -252,10 +252,10 @@ function G() {
 	};
 }
 // Modules/BuildingProjects/resources/js/ConfirmDialog.vue
-var de = {
+var ue = {
 	key: 0,
 	class: "bpr-fields"
-}, K = {
+}, q = {
 	__name: "ConfirmDialog",
 	props: {
 		host: {
@@ -282,11 +282,11 @@ var de = {
 	},
 	emits: ["close"],
 	setup(e, { emit: t }) {
-		let o = e, s = t, l = y(""), { busy: u, error: d, errors: f, submit: p } = G();
+		let o = e, s = t, l = y(""), { busy: u, error: d, errors: f, submit: p } = K();
 		async function m() {
 			await p(() => o.action(l.value)) && s("close");
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.title,
 			"submit-label": e.submitLabel,
@@ -295,7 +295,7 @@ var de = {
 			onClose: o[1] ||= (e) => t.$emit("close"),
 			onSubmit: m
 		}, {
-			default: A(() => [a("p", null, C(e.text), 1), e.withReason ? (_(), i("div", de, [c(z, {
+			default: A(() => [a("p", null, C(e.text), 1), e.withReason ? (_(), i("div", ue, [c(B, {
 				modelValue: l.value,
 				"onUpdate:modelValue": o[0] ||= (e) => l.value = e,
 				host: e.host,
@@ -321,16 +321,62 @@ var de = {
 			"error"
 		]));
 	}
-}, fe = [
+}, de = { key: 0 }, fe = { key: 1 }, pe = {
+	key: 1,
+	class: "bpr-tools-inline"
+}, me = ["aria-label"], he = ["aria-label"], ge = { key: 2 }, _e = {
+	__name: "ContactAccess",
+	props: {
+		host: {
+			type: Object,
+			required: !0
+		},
+		contact: {
+			type: Object,
+			required: !0
+		},
+		frozen: Boolean
+	},
+	emits: ["give", "cut"],
+	setup(n) {
+		let o = {
+			active: "green",
+			invited: "amber",
+			expired: "red",
+			cut: "grey"
+		}, s = n, c = t(() => ["invited", "expired"].includes(s.contact.access?.state)), l = (e) => W(e, s.host.t("locale"));
+		return (t, s) => (_(), i(e, null, [n.contact.access ? (_(), i(e, { key: 0 }, [
+			a("span", { class: p(["bpr-pill", `bpr-${o[n.contact.access.state]}`]) }, C(n.host.t(`access_states.${n.contact.access.state}`)), 3),
+			n.contact.access.state === "active" && n.contact.access.last_seen_at ? (_(), i("small", de, C(n.host.t("last_seen", { date: l(n.contact.access.last_seen_at) })), 1)) : r("", !0),
+			n.contact.access.state === "invited" ? (_(), i("small", fe, C(n.host.t("invited_until", { date: l(n.contact.access.until) })), 1)) : r("", !0)
+		], 64)) : r("", !0), n.frozen ? r("", !0) : (_(), i("div", pe, [
+			n.contact.access?.state === "active" || n.contact.access?.state === "invited" ? (_(), i("button", {
+				key: 0,
+				type: "button",
+				class: "bpr-link",
+				"aria-label": `${n.host.t("cut_access")} : ${n.contact.name}`,
+				onClick: s[0] ||= (e) => t.$emit("cut")
+			}, C(n.host.t("cut_access")), 9, me)) : r("", !0),
+			n.contact.access?.state !== "active" && n.contact.email ? (_(), i("button", {
+				key: 1,
+				type: "button",
+				class: "bpr-link",
+				"aria-label": `${n.host.t(c.value ? "invite_again" : "give_access")} : ${n.contact.name}`,
+				onClick: s[1] ||= (e) => t.$emit("give")
+			}, C(n.host.t(c.value ? "invite_again" : "give_access")), 9, he)) : r("", !0),
+			n.contact.email ? r("", !0) : (_(), i("small", ge, C(n.host.t("access_needs_email")), 1))
+		]))], 64));
+	}
+}, ve = [
 	"id",
 	"value",
 	"required",
 	"aria-describedby",
 	"aria-invalid"
-], pe = {
+], ye = {
 	value: "",
 	disabled: ""
-}, me = ["value"], q = {
+}, be = ["value"], J = {
 	__name: "SelectField",
 	props: {
 		host: {
@@ -362,7 +408,7 @@ var de = {
 		function c(e) {
 			s("update:modelValue", o.options.find((t) => String(t.id) === e.target.value)?.id ?? null);
 		}
-		return (r, o) => (_(), n(L, m(u({
+		return (r, o) => (_(), n(z, m(u({
 			host: t.host,
 			label: t.label,
 			error: t.error,
@@ -376,14 +422,14 @@ var de = {
 				"aria-describedby": n.describedby,
 				"aria-invalid": n.invalid,
 				onChange: c
-			}, [a("option", pe, C(t.host.t("choose")), 1), (_(!0), i(e, null, b(t.options, (e) => (_(), i("option", {
+			}, [a("option", ye, C(t.host.t("choose")), 1), (_(!0), i(e, null, b(t.options, (e) => (_(), i("option", {
 				key: e.id,
 				value: e.id
-			}, C(e.label), 9, me))), 128))], 40, fe)]),
+			}, C(e.label), 9, be))), 128))], 40, ve)]),
 			_: 1
 		}, 16));
 	}
-}, he = { class: "bpr-fields" }, ge = { class: "bpr-fields" }, _e = ["onClick"], ve = { class: "bpr-fields" }, ye = {
+}, xe = { class: "bpr-fields" }, Se = { class: "bpr-fields" }, Ce = ["onClick"], we = { class: "bpr-fields" }, Te = {
 	__name: "ContractorForm",
 	props: {
 		host: {
@@ -404,73 +450,73 @@ var de = {
 			role: "",
 			email: "",
 			phone: ""
-		}), f = s.contractor, p = v({
-			name: f?.name ?? "",
-			type_id: f?.type.id ?? null,
-			trade_id: f?.trade.id ?? null,
-			registration_number: f?.registration_number ?? "",
-			address: f?.address ?? "",
-			insurer: f?.insurer ?? "",
-			insurance_policy: f?.insurance_policy ?? "",
-			insurance_until: f?.insurance_until ?? "",
-			note: f?.note ?? "",
-			contacts: f ? f.contacts.map((e) => ({
+		}), f = (e) => !!e.access && e.email?.trim().toLowerCase() !== p.contacts.find((t) => t.id === e.id)?.email?.toLowerCase(), p = s.contractor, m = v({
+			name: p?.name ?? "",
+			type_id: p?.type.id ?? null,
+			trade_id: p?.trade.id ?? null,
+			registration_number: p?.registration_number ?? "",
+			address: p?.address ?? "",
+			insurer: p?.insurer ?? "",
+			insurance_policy: p?.insurance_policy ?? "",
+			insurance_until: p?.insurance_until ?? "",
+			note: p?.note ?? "",
+			contacts: p ? p.contacts.map((e) => ({
 				key: u++,
 				...e
 			})) : [d()]
 		});
-		s.withNewContact && p.contacts.push(d());
-		let m = y(null), h = t(() => m.value?.registration === "siret"), x = y(!1), S = y(""), w = y({});
+		s.withNewContact && m.contacts.push(d());
+		let h = y(null), x = t(() => h.value?.registration === "siret"), S = y(!1), w = y(""), T = y({});
 		g(async () => {
 			try {
-				m.value = (await s.host.client.get(`${B}/options`)).data;
+				h.value = (await s.host.client.get(`${V}/options`)).data;
 			} catch (e) {
-				S.value = W(e).general;
+				w.value = G(e).general;
 			}
 		});
-		function T() {
-			p.contacts.push(d());
+		function E() {
+			m.contacts.push(d());
 		}
-		async function E() {
-			let e = p.contacts.filter((e) => e.id || [
+		async function D() {
+			let e = m.contacts.filter((e) => e.id || [
 				e.name,
 				e.role,
 				e.email,
 				e.phone
 			].some((e) => e?.trim()));
-			x.value = !0, S.value = "", w.value = {};
+			S.value = !0, w.value = "", T.value = {};
 			let t = {
-				...p,
-				contacts: e.map(({ key: e, ...t }) => t)
+				...m,
+				contacts: e.map(({ key: e, access: t, ...n }) => n)
 			};
 			try {
-				let { data: e } = f ? await s.host.client.put(`${B}/contractors/${f.id}`, t) : await s.host.client.post(`${B}/contractors`, t);
+				let { data: e } = p ? await s.host.client.put(`${V}/contractors/${p.id}`, t) : await s.host.client.post(`${V}/contractors`, t);
 				s.host.notify("success", s.host.t("saved")), l("saved", e.contractor);
 			} catch (t) {
-				let { fields: n, general: r } = W(t);
-				w.value = Object.fromEntries(Object.entries(n).map(([t, n]) => [t.replace(/^contacts\.(\d+)/, (t, n) => `contacts.${p.contacts.indexOf(e[n])}`), n])), S.value = r;
+				let { fields: n, general: r } = G(t);
+				T.value = Object.fromEntries(Object.entries(n).map(([t, n]) => [t.replace(/^contacts\.(\d+)/, (t, n) => `contacts.${m.contacts.indexOf(e[n])}`), n])), w.value = r;
 			} finally {
-				x.value = !1;
+				S.value = !1;
 			}
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: r.host,
 			title: r.host.t(r.contractor ? "edit_contractor" : "new_contractor"),
 			"submit-label": r.host.t("save"),
-			busy: x.value,
-			ready: m.value !== null,
-			error: S.value,
+			busy: S.value,
+			ready: h.value !== null,
+			error: w.value,
 			onClose: o[9] ||= (e) => t.$emit("close"),
-			onSubmit: E
+			onSubmit: D
 		}, {
 			default: A(() => [
-				a("div", he, [
-					c(z, {
-						modelValue: p.name,
-						"onUpdate:modelValue": o[0] ||= (e) => p.name = e,
+				a("div", xe, [
+					c(B, {
+						modelValue: m.name,
+						"onUpdate:modelValue": o[0] ||= (e) => m.name = e,
 						host: r.host,
 						label: r.host.t("name"),
-						error: w.value.name,
+						error: T.value.name,
 						required: "",
 						wide: ""
 					}, null, 8, [
@@ -479,13 +525,13 @@ var de = {
 						"label",
 						"error"
 					]),
-					c(q, {
-						modelValue: p.type_id,
-						"onUpdate:modelValue": o[1] ||= (e) => p.type_id = e,
+					c(J, {
+						modelValue: m.type_id,
+						"onUpdate:modelValue": o[1] ||= (e) => m.type_id = e,
 						host: r.host,
 						label: r.host.t("type"),
-						options: m.value?.types ?? [],
-						error: w.value.type_id,
+						options: h.value?.types ?? [],
+						error: T.value.type_id,
 						required: ""
 					}, null, 8, [
 						"modelValue",
@@ -494,13 +540,13 @@ var de = {
 						"options",
 						"error"
 					]),
-					c(q, {
-						modelValue: p.trade_id,
-						"onUpdate:modelValue": o[2] ||= (e) => p.trade_id = e,
+					c(J, {
+						modelValue: m.trade_id,
+						"onUpdate:modelValue": o[2] ||= (e) => m.trade_id = e,
 						host: r.host,
 						label: r.host.t("trade"),
-						options: m.value?.trades ?? [],
-						error: w.value.trade_id,
+						options: h.value?.trades ?? [],
+						error: T.value.trade_id,
 						required: ""
 					}, null, 8, [
 						"modelValue",
@@ -509,13 +555,13 @@ var de = {
 						"options",
 						"error"
 					]),
-					c(z, {
-						modelValue: p.registration_number,
-						"onUpdate:modelValue": o[3] ||= (e) => p.registration_number = e,
+					c(B, {
+						modelValue: m.registration_number,
+						"onUpdate:modelValue": o[3] ||= (e) => m.registration_number = e,
 						host: r.host,
-						label: r.host.t(h.value ? "siret" : "registration"),
-						hint: h.value ? r.host.t("siret_hint") : "",
-						error: w.value.registration_number
+						label: r.host.t(x.value ? "siret" : "registration"),
+						hint: x.value ? r.host.t("siret_hint") : "",
+						error: T.value.registration_number
 					}, null, 8, [
 						"modelValue",
 						"host",
@@ -523,12 +569,12 @@ var de = {
 						"hint",
 						"error"
 					]),
-					c(z, {
-						modelValue: p.address,
-						"onUpdate:modelValue": o[4] ||= (e) => p.address = e,
+					c(B, {
+						modelValue: m.address,
+						"onUpdate:modelValue": o[4] ||= (e) => m.address = e,
 						host: r.host,
 						label: r.host.t("address"),
-						error: w.value.address
+						error: T.value.address
 					}, null, 8, [
 						"modelValue",
 						"host",
@@ -537,18 +583,18 @@ var de = {
 					])
 				]),
 				a("h3", null, C(r.host.t("contacts")), 1),
-				(_(!0), i(e, null, b(p.contacts, (e, t) => (_(), i("fieldset", {
+				(_(!0), i(e, null, b(m.contacts, (e, t) => (_(), i("fieldset", {
 					key: e.key,
 					class: "bpr-contact"
 				}, [
 					a("legend", null, C(t === 0 ? r.host.t("main_contact") : `${r.host.t("contact")} ${t + 1}`), 1),
-					a("div", ge, [
-						c(z, {
+					a("div", Se, [
+						c(B, {
 							modelValue: e.name,
 							"onUpdate:modelValue": (t) => e.name = t,
 							host: r.host,
 							label: r.host.t("name"),
-							error: w.value[`contacts.${t}.name`],
+							error: T.value[`contacts.${t}.name`],
 							required: ""
 						}, null, 8, [
 							"modelValue",
@@ -557,12 +603,12 @@ var de = {
 							"label",
 							"error"
 						]),
-						c(z, {
+						c(B, {
 							modelValue: e.role,
 							"onUpdate:modelValue": (t) => e.role = t,
 							host: r.host,
 							label: r.host.t("role"),
-							error: w.value[`contacts.${t}.role`]
+							error: T.value[`contacts.${t}.role`]
 						}, null, 8, [
 							"modelValue",
 							"onUpdate:modelValue",
@@ -570,27 +616,29 @@ var de = {
 							"label",
 							"error"
 						]),
-						c(z, {
+						c(B, {
 							modelValue: e.email,
 							"onUpdate:modelValue": (t) => e.email = t,
 							type: "email",
 							host: r.host,
 							label: r.host.t("email"),
-							error: w.value[`contacts.${t}.email`]
+							hint: f(e) ? r.host.t("access_lost") : "",
+							error: T.value[`contacts.${t}.email`]
 						}, null, 8, [
 							"modelValue",
 							"onUpdate:modelValue",
 							"host",
 							"label",
+							"hint",
 							"error"
 						]),
-						c(z, {
+						c(B, {
 							modelValue: e.phone,
 							"onUpdate:modelValue": (t) => e.phone = t,
 							type: "tel",
 							host: r.host,
 							label: r.host.t("phone"),
-							error: w.value[`contacts.${t}.phone`]
+							error: T.value[`contacts.${t}.phone`]
 						}, null, 8, [
 							"modelValue",
 							"onUpdate:modelValue",
@@ -602,61 +650,61 @@ var de = {
 					a("button", {
 						type: "button",
 						class: "bpr-link",
-						onClick: (e) => p.contacts.splice(t, 1)
-					}, C(r.host.t("remove_contact")), 9, _e)
+						onClick: (e) => m.contacts.splice(t, 1)
+					}, C(r.host.t("remove_contact")), 9, Ce)
 				]))), 128)),
 				a("button", {
 					type: "button",
 					class: "bpr-btn",
-					onClick: T
+					onClick: E
 				}, C(r.host.t("add_contact")), 1),
 				a("h3", null, C(r.host.t("insurance")), 1),
-				a("div", ve, [
-					c(z, {
-						modelValue: p.insurer,
-						"onUpdate:modelValue": o[5] ||= (e) => p.insurer = e,
+				a("div", we, [
+					c(B, {
+						modelValue: m.insurer,
+						"onUpdate:modelValue": o[5] ||= (e) => m.insurer = e,
 						host: r.host,
 						label: r.host.t("insurer"),
-						error: w.value.insurer
+						error: T.value.insurer
 					}, null, 8, [
 						"modelValue",
 						"host",
 						"label",
 						"error"
 					]),
-					c(z, {
-						modelValue: p.insurance_policy,
-						"onUpdate:modelValue": o[6] ||= (e) => p.insurance_policy = e,
+					c(B, {
+						modelValue: m.insurance_policy,
+						"onUpdate:modelValue": o[6] ||= (e) => m.insurance_policy = e,
 						host: r.host,
 						label: r.host.t("policy"),
-						error: w.value.insurance_policy
+						error: T.value.insurance_policy
 					}, null, 8, [
 						"modelValue",
 						"host",
 						"label",
 						"error"
 					]),
-					c(z, {
-						modelValue: p.insurance_until,
-						"onUpdate:modelValue": o[7] ||= (e) => p.insurance_until = e,
+					c(B, {
+						modelValue: m.insurance_until,
+						"onUpdate:modelValue": o[7] ||= (e) => m.insurance_until = e,
 						type: "date",
 						host: r.host,
 						label: r.host.t("until"),
-						error: w.value.insurance_until
+						error: T.value.insurance_until
 					}, null, 8, [
 						"modelValue",
 						"host",
 						"label",
 						"error"
 					]),
-					c(z, {
-						modelValue: p.note,
-						"onUpdate:modelValue": o[8] ||= (e) => p.note = e,
+					c(B, {
+						modelValue: m.note,
+						"onUpdate:modelValue": o[8] ||= (e) => m.note = e,
 						type: "textarea",
 						host: r.host,
 						label: r.host.t("note"),
 						hint: r.host.t("note_hint"),
-						error: w.value.note,
+						error: T.value.note,
 						wide: ""
 					}, null, 8, [
 						"modelValue",
@@ -677,7 +725,7 @@ var de = {
 			"error"
 		]));
 	}
-}, J = {
+}, Y = {
 	__name: "StatePill",
 	props: {
 		host: {
@@ -711,23 +759,26 @@ var de = {
 		};
 		return (n, r) => (_(), i("span", { class: p(["bpr-pill", `bpr-${t[e.kind][e.value]}`]) }, C(e.host.t(`${e.kind}.${e.value}`)), 3));
 	}
-}, be = {
+}, Ee = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, xe = {
+}, De = {
 	key: 1,
 	class: "bpr-quiet"
-}, Se = { class: "bpr-pills" }, Ce = { class: "bpr-quiet" }, we = {
+}, Oe = { class: "bpr-pills" }, ke = { class: "bpr-quiet" }, Ae = {
 	key: 0,
 	class: "bpr-pill bpr-grey"
-}, Te = { class: "bpr" }, Ee = { class: "bpr-two" }, De = { class: "bpr-card" }, Oe = { class: "bpr-card-head" }, ke = {
+}, je = { class: "bpr" }, Me = { class: "bpr-two" }, Ne = { class: "bpr-card" }, Pe = { class: "bpr-card-head" }, Fe = {
 	key: 0,
 	class: "bpr-empty"
-}, Ae = { key: 1 }, je = ["href"], Me = ["href"], Ne = { class: "bpr-card" }, Pe = { class: "bpr-card-head" }, Fe = {
+}, Ie = { key: 1 }, Le = ["href"], Re = ["href"], ze = ["data-label"], Be = {
+	key: 2,
+	class: "bpr-empty"
+}, Ve = { class: "bpr-card" }, He = { class: "bpr-card-head" }, Ue = {
 	key: 0,
 	class: "bpr-empty"
-}, Ie = { key: 1 }, Le = ["data-label"], Re = ["data-label"], ze = { class: "bpr-card bpr-pad" }, Be = { class: "bpr-card bpr-pad" }, Ve = { class: "bpr-note" }, He = {
+}, We = { key: 1 }, Ge = ["data-label"], Ke = ["data-label"], qe = { class: "bpr-card bpr-pad" }, Je = { class: "bpr-card bpr-pad" }, Ye = { class: "bpr-note" }, Xe = {
 	__name: "ContractorPage",
 	props: {
 		host: {
@@ -740,44 +791,51 @@ var de = {
 		}
 	},
 	setup(o) {
-		let l = o, u = y(null), d = y(!1), f = y(""), m = y(""), h = y(!1), v = `${B}/contractors/${l.id}`, x = t(() => H(u.value.insurance_until, l.host.t("locale"))), T = t(() => ({
+		let l = o, u = y(null), d = y(!1), f = y(""), m = y(""), h = y(!1), v = y(""), x = y(null), T = `${V}/contractors/${l.id}`, E = t(() => U(u.value.insurance_until, l.host.t("locale"))), D = t(() => ({
 			expired: "insurance_expired",
 			expiring: "insurance_expiring"
 		})[u.value.insurance_status]);
 		g(async () => {
 			try {
-				let [e, t] = await Promise.all([l.host.client.get(v), l.host.client.get(`${B}/options`)]);
+				let [e, t] = await Promise.all([l.host.client.get(T), l.host.client.get(`${V}/options`)]);
 				d.value = t.data.registration === "siret", u.value = e.data.contractor;
 			} catch (e) {
-				f.value = W(e).general;
+				f.value = G(e).general;
 			}
 		});
-		async function E() {
-			await l.host.client.post(`${v}/archive`), l.host.notify("success", l.host.t("done_archived")), l.host.go("contractors");
+		async function O() {
+			await l.host.client.post(`${T}/archive`), l.host.notify("success", l.host.t("done_archived")), l.host.go("contractors");
 		}
-		async function D() {
+		let k = () => `${T}/contacts/${x.value.id}/access`;
+		async function j() {
+			u.value = (await l.host.client.post(k())).data.contractor, l.host.notify("success", l.host.t("invitation_sent"));
+		}
+		async function M() {
+			u.value = (await l.host.client.delete(k())).data.contractor, l.host.notify("success", l.host.t("access_cut"));
+		}
+		async function N() {
 			try {
-				await l.host.client.post(`${v}/restore`), u.value.archived = !1, l.host.notify("success", l.host.t("done_restored"));
+				await l.host.client.post(`${T}/restore`), u.value.archived = !1, l.host.notify("success", l.host.t("done_restored"));
 			} catch (e) {
-				l.host.notify("error", l.host.error(W(e).general));
+				l.host.notify("error", l.host.error(G(e).general));
 			}
 		}
 		return (t, l) => {
-			let g = S("router-link"), v = S("BasePageHeader"), y = S("BasePage");
-			return _(), n(y, null, {
+			let g = S("router-link"), y = S("BasePageHeader"), T = S("BasePage");
+			return _(), n(T, null, {
 				default: A(() => [c(g, {
 					class: "bpr-back",
-					to: `${w(V)}/contractors`
+					to: `${w(H)}/contractors`
 				}, {
 					default: A(() => [s("← " + C(o.host.t("back_contractors")), 1)]),
 					_: 1
-				}, 8, ["to"]), f.value ? (_(), i("p", be, C(o.host.error(f.value)), 1)) : u.value ? (_(), i(e, { key: 2 }, [
-					c(v, { title: u.value.name }, {
+				}, 8, ["to"]), f.value ? (_(), i("p", Ee, C(o.host.error(f.value)), 1)) : u.value ? (_(), i(e, { key: 2 }, [
+					c(y, { title: u.value.name }, {
 						actions: A(() => [u.value.archived ? (_(), i("button", {
 							key: 0,
 							type: "button",
 							class: "bpr-btn",
-							onClick: D
+							onClick: N
 						}, C(o.host.t("restore")), 1)) : (_(), i(e, { key: 1 }, [a("button", {
 							type: "button",
 							class: "bpr-btn",
@@ -787,49 +845,71 @@ var de = {
 							class: "bpr-btn bpr-primary",
 							onClick: l[1] ||= (e) => m.value = "all"
 						}, C(o.host.t("edit")), 1)], 64))]),
-						default: A(() => [a("div", Se, [a("span", Ce, C(u.value.type.label) + " · " + C(u.value.trade.label), 1), u.value.archived ? (_(), i("span", we, C(o.host.t("archived")), 1)) : r("", !0)])]),
+						default: A(() => [a("div", Oe, [a("span", ke, C(u.value.type.label) + " · " + C(u.value.trade.label), 1), u.value.archived ? (_(), i("span", Ae, C(o.host.t("archived")), 1)) : r("", !0)])]),
 						_: 1
 					}, 8, ["title"]),
-					a("div", Te, [T.value ? (_(), i("p", {
+					a("div", je, [D.value ? (_(), i("p", {
 						key: 0,
 						class: p(["bpr-notice", u.value.insurance_status === "expired" ? "bpr-red" : "bpr-amber"])
-					}, C(o.host.t(T.value, { date: x.value })), 3)) : r("", !0), a("div", Ee, [a("div", null, [a("section", De, [a("div", Oe, [a("h2", null, C(o.host.t("contacts")), 1), u.value.archived ? r("", !0) : (_(), i("button", {
-						key: 0,
-						type: "button",
-						class: "bpr-btn",
-						onClick: l[2] ||= (e) => m.value = "contact"
-					}, C(o.host.t("add_contact")), 1))]), u.value.contacts.length === 0 ? (_(), i("p", ke, C(o.host.t("to_fill")), 1)) : (_(), i("table", Ae, [a("thead", null, [a("tr", null, [
-						a("th", null, C(o.host.t("name")), 1),
-						a("th", null, C(o.host.t("email")), 1),
-						a("th", null, C(o.host.t("phone")), 1)
-					])]), a("tbody", null, [(_(!0), i(e, null, b(u.value.contacts, (e, t) => (_(), i("tr", { key: e.id }, [
-						a("td", null, [a("strong", null, C(e.name), 1), a("small", null, C([e.role, t === 0 && o.host.t("main_contact")].filter(Boolean).join(" · ")), 1)]),
-						a("td", null, [e.email ? (_(), i("a", {
+					}, C(o.host.t(D.value, { date: E.value })), 3)) : r("", !0), a("div", Me, [a("div", null, [a("section", Ne, [
+						a("div", Pe, [a("h2", null, C(o.host.t("contacts")), 1), u.value.archived ? r("", !0) : (_(), i("button", {
 							key: 0,
-							href: `mailto:${e.email}`
-						}, C(e.email), 9, je)) : r("", !0)]),
-						a("td", null, [e.phone ? (_(), i("a", {
-							key: 0,
-							href: `tel:${e.phone.replace(/\s/g, "")}`
-						}, C(e.phone), 9, Me)) : r("", !0)])
-					]))), 128))])]))]), a("section", Ne, [a("div", Pe, [a("h2", null, C(o.host.t("projects")), 1)]), u.value.lots.length === 0 ? (_(), i("p", Fe, C(o.host.t("none_project")), 1)) : (_(), i("table", Ie, [a("thead", null, [a("tr", null, [
+							type: "button",
+							class: "bpr-btn",
+							onClick: l[2] ||= (e) => m.value = "contact"
+						}, C(o.host.t("add_contact")), 1))]),
+						u.value.contacts.length === 0 ? (_(), i("p", Fe, C(o.host.t("to_fill")), 1)) : (_(), i("table", Ie, [a("thead", null, [a("tr", null, [
+							a("th", null, C(o.host.t("name")), 1),
+							a("th", null, C(o.host.t("email")), 1),
+							a("th", null, C(o.host.t("phone")), 1),
+							a("th", null, C(o.host.t("access_title")), 1)
+						])]), a("tbody", null, [(_(!0), i(e, null, b(u.value.contacts, (e, t) => (_(), i("tr", { key: e.id }, [
+							a("td", null, [a("strong", null, C(e.name), 1), a("small", null, C([e.role, t === 0 && o.host.t("main_contact")].filter(Boolean).join(" · ")), 1)]),
+							a("td", null, [e.email ? (_(), i("a", {
+								key: 0,
+								href: `mailto:${e.email}`
+							}, C(e.email), 9, Le)) : r("", !0)]),
+							a("td", null, [e.phone ? (_(), i("a", {
+								key: 0,
+								href: `tel:${e.phone.replace(/\s/g, "")}`
+							}, C(e.phone), 9, Re)) : r("", !0)]),
+							a("td", { "data-label": o.host.t("access_title") }, [c(_e, {
+								host: o.host,
+								contact: e,
+								frozen: u.value.archived,
+								onGive: (t) => {
+									x.value = e, v.value = "give";
+								},
+								onCut: (t) => {
+									x.value = e, v.value = "cut";
+								}
+							}, null, 8, [
+								"host",
+								"contact",
+								"frozen",
+								"onGive",
+								"onCut"
+							])], 8, ze)
+						]))), 128))])])),
+						u.value.contacts.length ? (_(), i("p", Be, C(o.host.t("access_help")), 1)) : r("", !0)
+					]), a("section", Ve, [a("div", He, [a("h2", null, C(o.host.t("projects")), 1)]), u.value.lots.length === 0 ? (_(), i("p", Ue, C(o.host.t("none_project")), 1)) : (_(), i("table", We, [a("thead", null, [a("tr", null, [
 						a("th", null, C(o.host.t("project")), 1),
 						a("th", null, C(o.host.t("lot")), 1),
 						a("th", null, C(o.host.t("phase")), 1)
 					])]), a("tbody", null, [(_(!0), i(e, null, b(u.value.lots, (e) => (_(), i("tr", { key: e.id }, [
-						a("td", null, [c(g, { to: `${w(V)}/projects/${e.project.id}` }, {
+						a("td", null, [c(g, { to: `${w(H)}/projects/${e.project.id}` }, {
 							default: A(() => [s(C(e.project.name), 1)]),
 							_: 2
 						}, 1032, ["to"]), a("small", null, C(e.project.customer_name), 1)]),
-						a("td", { "data-label": o.host.t("lot") }, C(e.label), 9, Le),
-						a("td", { "data-label": o.host.t("phase") }, [c(J, {
+						a("td", { "data-label": o.host.t("lot") }, C(e.label), 9, Ge),
+						a("td", { "data-label": o.host.t("phase") }, [c(Y, {
 							host: o.host,
 							kind: "phases",
 							value: e.project.phase
-						}, null, 8, ["host", "value"])], 8, Re)
-					]))), 128))])]))])]), a("div", null, [a("section", ze, [
+						}, null, 8, ["host", "value"])], 8, Ke)
+					]))), 128))])]))])]), a("div", null, [a("section", qe, [
 						a("h2", null, C(o.host.t("insurance")), 1),
-						a("p", null, [c(J, {
+						a("p", null, [c(Y, {
 							host: o.host,
 							kind: "insurance_states",
 							value: u.value.insurance_status
@@ -840,9 +920,9 @@ var de = {
 							a("dt", null, C(o.host.t("policy")), 1),
 							a("dd", null, C(u.value.insurance_policy || o.host.t("to_fill")), 1),
 							a("dt", null, C(o.host.t("until")), 1),
-							a("dd", null, C(x.value || o.host.t("to_fill")), 1)
+							a("dd", null, C(E.value || o.host.t("to_fill")), 1)
 						])
-					]), a("section", Be, [
+					]), a("section", Je, [
 						a("h2", null, C(o.host.t("details")), 1),
 						a("dl", null, [
 							a("dt", null, C(o.host.t(d.value ? "siret" : "registration")), 1),
@@ -850,9 +930,9 @@ var de = {
 							a("dt", null, C(o.host.t("address")), 1),
 							a("dd", null, C(u.value.address || o.host.t("to_fill")), 1)
 						]),
-						u.value.note ? (_(), i(e, { key: 0 }, [a("h3", null, C(o.host.t("note")), 1), a("p", Ve, C(u.value.note), 1)], 64)) : r("", !0)
+						u.value.note ? (_(), i(e, { key: 0 }, [a("h3", null, C(o.host.t("note")), 1), a("p", Ye, C(u.value.note), 1)], 64)) : r("", !0)
 					])])])]),
-					m.value ? (_(), n(ye, {
+					m.value ? (_(), n(Te, {
 						key: 0,
 						host: o.host,
 						contractor: u.value,
@@ -866,40 +946,72 @@ var de = {
 						"contractor",
 						"with-new-contact"
 					])) : r("", !0),
-					h.value ? (_(), n(K, {
+					v.value === "give" ? (_(), n(q, {
 						key: 1,
+						host: o.host,
+						title: o.host.t("give_access"),
+						text: o.host.t("give_access_text", {
+							name: x.value.name,
+							email: x.value.email,
+							contractor: u.value.name
+						}),
+						"submit-label": o.host.t("send_invitation"),
+						action: j,
+						onClose: l[5] ||= (e) => v.value = ""
+					}, null, 8, [
+						"host",
+						"title",
+						"text",
+						"submit-label"
+					])) : r("", !0),
+					v.value === "cut" ? (_(), n(q, {
+						key: 2,
+						host: o.host,
+						title: o.host.t("cut_access"),
+						text: o.host.t("cut_access_text", { name: x.value.name }),
+						"submit-label": o.host.t("cut_access"),
+						action: M,
+						onClose: l[6] ||= (e) => v.value = ""
+					}, null, 8, [
+						"host",
+						"title",
+						"text",
+						"submit-label"
+					])) : r("", !0),
+					h.value ? (_(), n(q, {
+						key: 3,
 						host: o.host,
 						title: o.host.t("archive"),
 						text: o.host.t("confirm_archive_contractor", { name: u.value.name }),
 						"submit-label": o.host.t("archive"),
-						action: E,
-						onClose: l[5] ||= (e) => h.value = !1
+						action: O,
+						onClose: l[7] ||= (e) => h.value = !1
 					}, null, 8, [
 						"host",
 						"title",
 						"text",
 						"submit-label"
 					])) : r("", !0)
-				], 64)) : (_(), i("p", xe, C(o.host.t("loading")), 1))]),
+				], 64)) : (_(), i("p", De, C(o.host.t("loading")), 1))]),
 				_: 1
 			});
 		};
 	}
-}, Ue = { class: "bpr-quiet" }, We = { class: "bpr-entries" }, Ge = [
+}, Ze = { class: "bpr-quiet" }, Qe = { class: "bpr-entries" }, $e = [
 	"value",
 	"aria-label",
 	"disabled",
 	"onChange"
-], Ke = [
+], et = [
 	"aria-label",
 	"disabled",
 	"onClick"
-], qe = { class: "bpr-add" }, Je = [
+], tt = { class: "bpr-add" }, nt = [
 	"onUpdate:modelValue",
 	"placeholder",
 	"aria-label",
 	"onKeydown"
-], Ye = ["disabled", "onClick"], Xe = {
+], rt = ["disabled", "onClick"], it = {
 	__name: "ListsDialog",
 	props: { host: {
 		type: Object,
@@ -924,9 +1036,9 @@ var de = {
 			l.value = !0, u.value = "";
 			let t = !1;
 			try {
-				await e?.(), t = !0, s.value = (await o.host.client.get(`${B}/options`)).data;
+				await e?.(), t = !0, s.value = (await o.host.client.get(`${V}/options`)).data;
 			} catch (e) {
-				let { fields: t, general: n } = W(e);
+				let { fields: t, general: n } = G(e);
 				u.value = t.label ?? n;
 			} finally {
 				l.value = !1;
@@ -943,7 +1055,7 @@ var de = {
 		async function p(e, t) {
 			await d(() => o.host.client.put(`/api/v1/building-projects/options/${e.id}`, { label: t.value })) || (t.value = e.label);
 		}
-		return g(() => d()), (o, m) => (_(), n(I, {
+		return g(() => d()), (o, m) => (_(), n(R, {
 			host: t.host,
 			title: t.host.t("lists"),
 			busy: l.value,
@@ -951,34 +1063,34 @@ var de = {
 			onClose: m[1] ||= (e) => o.$emit("close"),
 			onSubmit: () => {}
 		}, {
-			default: A(() => [a("p", Ue, C(t.host.t("lists_hint")), 1), (_(), i(e, null, b(r, (n) => a("section", { key: n.kind }, [
+			default: A(() => [a("p", Ze, C(t.host.t("lists_hint")), 1), (_(), i(e, null, b(r, (n) => a("section", { key: n.kind }, [
 				a("h3", null, C(t.host.t(n.name)), 1),
-				a("ul", We, [(_(!0), i(e, null, b(s.value[n.name], (e) => (_(), i("li", { key: e.id }, [a("input", {
+				a("ul", Qe, [(_(!0), i(e, null, b(s.value[n.name], (e) => (_(), i("li", { key: e.id }, [a("input", {
 					value: e.label,
 					maxlength: "80",
 					"aria-label": t.host.t("rename", { label: e.label }),
 					disabled: l.value,
 					onChange: (t) => p(e, t.target),
 					onKeydown: m[0] ||= M(N((e) => e.target.blur(), ["prevent"]), ["enter"])
-				}, null, 40, Ge), a("button", {
+				}, null, 40, $e), a("button", {
 					type: "button",
 					class: "bpr-link",
 					"aria-label": t.host.t("delete", { label: e.label }),
 					disabled: l.value,
-					onClick: (n) => d(() => t.host.client.delete(`${w(B)}/options/${e.id}`))
-				}, C(t.host.t("remove")), 9, Ke)]))), 128))]),
-				a("div", qe, [j(a("input", {
+					onClick: (n) => d(() => t.host.client.delete(`${w(V)}/options/${e.id}`))
+				}, C(t.host.t("remove")), 9, et)]))), 128))]),
+				a("div", tt, [j(a("input", {
 					"onUpdate:modelValue": (e) => c[n.kind] = e,
 					maxlength: "80",
 					placeholder: t.host.t("new_entry"),
 					"aria-label": `${t.host.t(n.name)} : ${t.host.t("new_entry")}`,
 					onKeydown: M(N((e) => f(n.kind), ["prevent"]), ["enter"])
-				}, null, 40, Je), [[O, c[n.kind]]]), a("button", {
+				}, null, 40, nt), [[O, c[n.kind]]]), a("button", {
 					type: "button",
 					class: "bpr-btn",
 					disabled: l.value || !c[n.kind].trim(),
 					onClick: (e) => f(n.kind)
-				}, C(t.host.t("add")), 9, Ye)])
+				}, C(t.host.t("add")), 9, rt)])
 			])), 64))]),
 			_: 1
 		}, 8, [
@@ -988,27 +1100,27 @@ var de = {
 			"error"
 		]));
 	}
-}, Ze = { class: "bpr" }, Qe = { class: "bpr-tools" }, $e = ["placeholder", "aria-label"], et = ["aria-label"], tt = { value: "" }, nt = ["value"], rt = ["aria-label"], it = { value: "" }, at = ["value"], ot = { class: "bpr-check" }, st = {
+}, at = { class: "bpr" }, ot = { class: "bpr-tools" }, st = ["placeholder", "aria-label"], ct = ["aria-label"], lt = { value: "" }, ut = ["value"], dt = ["aria-label"], ft = { value: "" }, pt = ["value"], mt = { class: "bpr-check" }, ht = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, ct = {
+}, gt = {
 	key: 1,
 	class: "bpr-quiet"
-}, lt = {
+}, _t = {
 	key: 2,
 	class: "bpr-card"
-}, ut = {
+}, vt = {
 	key: 0,
 	class: "bpr-empty"
-}, dt = { key: 1 }, ft = ["data-label"], pt = ["data-label"], mt = ["data-label"], ht = { key: 0 }, gt = ["data-label"], _t = {
+}, yt = { key: 1 }, bt = ["data-label"], xt = ["data-label"], St = ["data-label"], Ct = { key: 0 }, wt = ["data-label"], Tt = {
 	__name: "ContractorsPage",
 	props: { host: {
 		type: Object,
 		required: !0
 	} },
 	setup(o) {
-		let l = o, u = y(null), d = y(""), f = y(""), p = y(""), m = y(""), h = y(!1), g = y(!1), v = y(!1), x = t(() => [...new Map((u.value ?? []).map((e) => [e.trade.id, e.trade.label]))].sort((e, t) => e[1].localeCompare(t[1]))), E = t(() => u.value.filter((e) => (!p.value || e.trade.id === p.value) && (!m.value || e.insurance_status === m.value) && ue(f.value, [
+		let l = o, u = y(null), d = y(""), f = y(""), p = y(""), m = y(""), h = y(!1), g = y(!1), v = y(!1), x = t(() => [...new Map((u.value ?? []).map((e) => [e.trade.id, e.trade.label]))].sort((e, t) => e[1].localeCompare(t[1]))), E = t(() => u.value.filter((e) => (!p.value || e.trade.id === p.value) && (!m.value || e.insurance_status === m.value) && le(f.value, [
 			e.name,
 			e.type.label,
 			e.trade.label,
@@ -1018,10 +1130,10 @@ var de = {
 			let e = h.value;
 			d.value = "";
 			try {
-				let { data: t } = await l.host.client.get(`${B}/contractors`, { params: e ? { archived: 1 } : {} });
+				let { data: t } = await l.host.client.get(`${V}/contractors`, { params: e ? { archived: 1 } : {} });
 				e === h.value && (u.value = t.contractors);
 			} catch (e) {
-				d.value = W(e).general;
+				d.value = G(e).general;
 			}
 		}
 		function N() {
@@ -1048,58 +1160,58 @@ var de = {
 						}, C(o.host.t("new_contractor")), 1)]),
 						_: 1
 					}, 8, ["title", "help"]),
-					a("div", Ze, [a("div", Qe, [
+					a("div", at, [a("div", ot, [
 						j(a("input", {
 							"onUpdate:modelValue": l[2] ||= (e) => f.value = e,
 							type: "search",
 							placeholder: o.host.t("search"),
 							"aria-label": o.host.t("search")
-						}, null, 8, $e), [[O, f.value]]),
+						}, null, 8, st), [[O, f.value]]),
 						j(a("select", {
 							"onUpdate:modelValue": l[3] ||= (e) => p.value = e,
 							"aria-label": o.host.t("trade")
-						}, [a("option", tt, C(o.host.t("all_trades")), 1), (_(!0), i(e, null, b(x.value, ([e, t]) => (_(), i("option", {
+						}, [a("option", lt, C(o.host.t("all_trades")), 1), (_(!0), i(e, null, b(x.value, ([e, t]) => (_(), i("option", {
 							key: e,
 							value: e
-						}, C(t), 9, nt))), 128))], 8, et), [[D, p.value]]),
+						}, C(t), 9, ut))), 128))], 8, ct), [[D, p.value]]),
 						j(a("select", {
 							"onUpdate:modelValue": l[4] ||= (e) => m.value = e,
 							"aria-label": o.host.t("insurance")
-						}, [a("option", it, C(o.host.t("all_insurances")), 1), (_(!0), i(e, null, b(w(ce), (e) => (_(), i("option", {
+						}, [a("option", ft, C(o.host.t("all_insurances")), 1), (_(!0), i(e, null, b(w(se), (e) => (_(), i("option", {
 							key: e,
 							value: e
-						}, C(o.host.t(`insurance_states.${e}`)), 9, at))), 128))], 8, rt), [[D, m.value]]),
-						a("label", ot, [j(a("input", {
+						}, C(o.host.t(`insurance_states.${e}`)), 9, pt))), 128))], 8, dt), [[D, m.value]]),
+						a("label", mt, [j(a("input", {
 							"onUpdate:modelValue": l[5] ||= (e) => h.value = e,
 							type: "checkbox"
 						}, null, 512), [[T, h.value]]), s(" " + C(o.host.t("show_archived")), 1)])
-					]), d.value ? (_(), i("p", st, C(o.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", ct, C(o.host.t("loading")), 1)) : (_(), i("div", lt, [E.value.length === 0 ? (_(), i("p", ut, C(o.host.t(u.value.length ? "none_match" : h.value ? "none_archived" : "none_contractor")), 1)) : (_(), i("table", dt, [a("thead", null, [a("tr", null, [
+					]), d.value ? (_(), i("p", ht, C(o.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", gt, C(o.host.t("loading")), 1)) : (_(), i("div", _t, [E.value.length === 0 ? (_(), i("p", vt, C(o.host.t(u.value.length ? "none_match" : h.value ? "none_archived" : "none_contractor")), 1)) : (_(), i("table", yt, [a("thead", null, [a("tr", null, [
 						a("th", null, C(o.host.t("contractor")), 1),
 						a("th", null, C(o.host.t("trade")), 1),
 						a("th", null, C(o.host.t("contact")), 1),
 						a("th", null, C(o.host.t("insurance")), 1),
 						a("th", null, C(o.host.t("projects")), 1)
 					])]), a("tbody", null, [(_(!0), i(e, null, b(E.value, (e) => (_(), i("tr", { key: e.id }, [
-						a("td", null, [c(k, { to: `${w(V)}/contractors/${e.id}` }, {
+						a("td", null, [c(k, { to: `${w(H)}/contractors/${e.id}` }, {
 							default: A(() => [s(C(e.name), 1)]),
 							_: 2
 						}, 1032, ["to"]), a("small", null, C(e.type.label), 1)]),
-						a("td", { "data-label": o.host.t("trade") }, C(e.trade.label), 9, ft),
-						a("td", { "data-label": o.host.t("contact") }, [s(C(e.contacts[0]?.name), 1), a("small", null, C(e.contacts[0]?.phone), 1)], 8, pt),
-						a("td", { "data-label": o.host.t("insurance") }, [c(J, {
+						a("td", { "data-label": o.host.t("trade") }, C(e.trade.label), 9, bt),
+						a("td", { "data-label": o.host.t("contact") }, [s(C(e.contacts[0]?.name), 1), a("small", null, C(e.contacts[0]?.phone), 1)], 8, xt),
+						a("td", { "data-label": o.host.t("insurance") }, [c(Y, {
 							host: o.host,
 							kind: "insurance_states",
 							value: e.insurance_status
-						}, null, 8, ["host", "value"]), e.insurance_until ? (_(), i("small", ht, C(o.host.t("until_short", { date: w(H)(e.insurance_until, o.host.t("locale")) })), 1)) : r("", !0)], 8, mt),
-						a("td", { "data-label": o.host.t("projects") }, C(e.projects_count), 9, gt)
+						}, null, 8, ["host", "value"]), e.insurance_until ? (_(), i("small", Ct, C(o.host.t("until_short", { date: w(U)(e.insurance_until, o.host.t("locale")) })), 1)) : r("", !0)], 8, St),
+						a("td", { "data-label": o.host.t("projects") }, C(e.projects_count), 9, wt)
 					]))), 128))])]))]))]),
-					g.value ? (_(), n(ye, {
+					g.value ? (_(), n(Te, {
 						key: 0,
 						host: o.host,
 						onClose: l[6] ||= (e) => g.value = !1,
 						onSaved: l[7] ||= (e) => o.host.go(`contractors/${e.id}`)
 					}, null, 8, ["host"])) : r("", !0),
-					v.value ? (_(), n(Xe, {
+					v.value ? (_(), n(it, {
 						key: 1,
 						host: o.host,
 						onClose: N
@@ -1109,10 +1221,10 @@ var de = {
 			});
 		};
 	}
-}, vt = {
+}, Et = {
 	key: 0,
 	class: "bpr-notice bpr-amber"
-}, yt = { class: "bpr-fields" }, bt = {
+}, Dt = { class: "bpr-fields" }, Ot = {
 	__name: "ProjectForm",
 	props: {
 		host: {
@@ -1136,7 +1248,7 @@ var de = {
 			phase: s.project?.phase ?? "design",
 			address: s.project?.address ?? "",
 			starts_on: s.project?.starts_on ?? ""
-		}), d = y(null), f = y(!1), p = y(""), m = y({}), h = se.map((e) => ({
+		}), d = y(null), f = y(!1), p = y(""), m = y({}), h = oe.map((e) => ({
 			id: e,
 			label: s.host.t(`phases.${e}`)
 		})), b = t(() => {
@@ -1151,23 +1263,23 @@ var de = {
 		});
 		g(async () => {
 			try {
-				d.value = (await s.host.client.get(`${B}/customers`)).data.customers;
+				d.value = (await s.host.client.get(`${V}/customers`)).data.customers;
 			} catch (e) {
-				p.value = W(e).general;
+				p.value = G(e).general;
 			}
 		});
 		async function x() {
 			f.value = !0, p.value = "", m.value = {};
 			try {
-				let { data: e } = s.project ? await s.host.client.put(`${B}/projects/${s.project.id}`, u) : await s.host.client.post(`${B}/projects`, u);
+				let { data: e } = s.project ? await s.host.client.put(`${V}/projects/${s.project.id}`, u) : await s.host.client.post(`${V}/projects`, u);
 				s.host.notify("success", s.host.t("saved")), l("saved", e.project);
 			} catch (e) {
-				({fields: m.value, general: p.value} = W(e));
+				({fields: m.value, general: p.value} = G(e));
 			} finally {
 				f.value = !1;
 			}
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t(e.project ? "edit_project" : "new_project"),
 			"submit-label": e.host.t("save"),
@@ -1177,8 +1289,8 @@ var de = {
 			onClose: o[5] ||= (e) => t.$emit("close"),
 			onSubmit: x
 		}, {
-			default: A(() => [d.value !== null && b.value.length === 0 ? (_(), i("p", vt, C(e.host.t("no_customer")), 1)) : r("", !0), a("div", yt, [
-				c(z, {
+			default: A(() => [d.value !== null && b.value.length === 0 ? (_(), i("p", Et, C(e.host.t("no_customer")), 1)) : r("", !0), a("div", Dt, [
+				c(B, {
 					modelValue: u.name,
 					"onUpdate:modelValue": o[0] ||= (e) => u.name = e,
 					host: e.host,
@@ -1192,7 +1304,7 @@ var de = {
 					"label",
 					"error"
 				]),
-				c(q, {
+				c(J, {
 					modelValue: u.customer_id,
 					"onUpdate:modelValue": o[1] ||= (e) => u.customer_id = e,
 					host: e.host,
@@ -1207,7 +1319,7 @@ var de = {
 					"options",
 					"error"
 				]),
-				c(q, {
+				c(J, {
 					modelValue: u.phase,
 					"onUpdate:modelValue": o[2] ||= (e) => u.phase = e,
 					host: e.host,
@@ -1222,7 +1334,7 @@ var de = {
 					"options",
 					"error"
 				]),
-				c(z, {
+				c(B, {
 					modelValue: u.address,
 					"onUpdate:modelValue": o[3] ||= (e) => u.address = e,
 					host: e.host,
@@ -1235,7 +1347,7 @@ var de = {
 					"label",
 					"error"
 				]),
-				c(z, {
+				c(B, {
 					modelValue: u.starts_on,
 					"onUpdate:modelValue": o[4] ||= (e) => u.starts_on = e,
 					type: "date",
@@ -1259,17 +1371,17 @@ var de = {
 			"error"
 		]));
 	}
-}, xt = { class: "bpr bpr-card" }, St = { class: "bpr-card-head" }, Ct = {
+}, kt = { class: "bpr bpr-card" }, At = { class: "bpr-card-head" }, jt = {
 	key: 0,
 	class: "bpr-empty bpr-error",
 	role: "alert"
-}, wt = {
+}, Mt = {
 	key: 1,
 	class: "bpr-empty"
-}, Tt = {
+}, Nt = {
 	key: 2,
 	class: "bpr-empty"
-}, Et = { key: 3 }, Dt = ["data-label"], Ot = ["data-label"], kt = {
+}, Pt = { key: 3 }, Ft = ["data-label"], It = ["data-label"], Lt = {
 	__name: "CustomerProjects",
 	props: {
 		host: {
@@ -1285,35 +1397,35 @@ var de = {
 		let o = t, l = y(null), u = y(""), d = y(!1);
 		return g(async () => {
 			try {
-				l.value = (await o.host.client.get(`${B}/projects`, { params: { customer_id: o.customerId } })).data.projects;
+				l.value = (await o.host.client.get(`${V}/projects`, { params: { customer_id: o.customerId } })).data.projects;
 			} catch (e) {
-				u.value = W(e).general;
+				u.value = G(e).general;
 			}
 		}), (o, f) => {
 			let p = S("router-link");
-			return _(), i("section", xt, [
-				a("div", St, [a("h2", null, C(t.host.t("projects")), 1), a("button", {
+			return _(), i("section", kt, [
+				a("div", At, [a("h2", null, C(t.host.t("projects")), 1), a("button", {
 					type: "button",
 					class: "bpr-btn",
 					onClick: f[0] ||= (e) => d.value = !0
 				}, C(t.host.t("new_project")), 1)]),
-				u.value ? (_(), i("p", Ct, C(t.host.error(u.value)), 1)) : l.value === null ? (_(), i("p", wt, C(t.host.t("loading")), 1)) : l.value.length === 0 ? (_(), i("p", Tt, C(t.host.t("none_project")), 1)) : (_(), i("table", Et, [a("thead", null, [a("tr", null, [
+				u.value ? (_(), i("p", jt, C(t.host.error(u.value)), 1)) : l.value === null ? (_(), i("p", Mt, C(t.host.t("loading")), 1)) : l.value.length === 0 ? (_(), i("p", Nt, C(t.host.t("none_project")), 1)) : (_(), i("table", Pt, [a("thead", null, [a("tr", null, [
 					a("th", null, C(t.host.t("project")), 1),
 					a("th", null, C(t.host.t("phase")), 1),
 					a("th", null, C(t.host.t("contractors")), 1)
 				])]), a("tbody", null, [(_(!0), i(e, null, b(l.value, (e) => (_(), i("tr", { key: e.id }, [
-					a("td", null, [c(p, { to: `${w(V)}/projects/${e.id}` }, {
+					a("td", null, [c(p, { to: `${w(H)}/projects/${e.id}` }, {
 						default: A(() => [s(C(e.name), 1)]),
 						_: 2
 					}, 1032, ["to"])]),
-					a("td", { "data-label": t.host.t("phase") }, [c(J, {
+					a("td", { "data-label": t.host.t("phase") }, [c(Y, {
 						host: t.host,
 						kind: "phases",
 						value: e.phase
-					}, null, 8, ["host", "value"])], 8, Dt),
-					a("td", { "data-label": t.host.t("contractors") }, C(e.contractors.join(", ") || "0"), 9, Ot)
+					}, null, 8, ["host", "value"])], 8, Ft),
+					a("td", { "data-label": t.host.t("contractors") }, C(e.contractors.join(", ") || "0"), 9, It)
 				]))), 128))])])),
-				d.value ? (_(), n(bt, {
+				d.value ? (_(), n(Ot, {
 					key: 4,
 					host: t.host,
 					"customer-id": t.customerId,
@@ -1323,29 +1435,30 @@ var de = {
 			]);
 		};
 	}
-}, At = [
+}, Rt = [
 	"office",
 	"customer",
 	"contractor"
-], jt = [
+], zt = [
 	"deposit",
 	"decision",
-	"task"
-], Mt = [
+	"task",
+	"handover"
+], Bt = [
 	"email",
 	"letter",
 	"phone",
 	"in_person"
-], Nt = {
+], Vt = {
 	refused: "red",
 	done: "green",
 	dropped: "grey",
 	filed: "grey"
 };
-function Y(e, t, n) {
+function X(e, t, n) {
 	return e.actor === "type" ? e.actor_label ?? "" : e.actor === "customer" && n ? n.project.customer : e.actor === "contractor" && n?.contractor ? n.contractor.name : t(`actors.${e.actor}`);
 }
-function X(e) {
+function Z(e) {
 	let t = e.state === "refused" ? "refused" : e.action === "task" ? "done" : "accepted";
 	return {
 		key: t,
@@ -1353,22 +1466,22 @@ function X(e) {
 		text: `portal.${t}`
 	};
 }
-function Pt(e, t) {
+function Ht(e, t) {
 	return e.state !== "running" || !e.step ? {
-		tone: Nt[e.state] ?? "grey",
+		tone: Vt[e.state] ?? "grey",
 		text: t(`document_states.${e.state}`)
 	} : e.step.untold ? {
 		tone: "amber",
-		text: t("customer_untold", { name: Y(e.step, t, e) })
+		text: t("customer_untold", { name: X(e.step, t, e) })
 	} : e.step.actor === "office" ? {
 		tone: "amber",
 		text: t("your_turn", { step: e.step.label })
 	} : {
 		tone: "blue",
-		text: t("waiting_for", { name: Y(e.step, t, e) })
+		text: t("waiting_for", { name: X(e.step, t, e) })
 	};
 }
-function Ft(e, t, n) {
+function Ut(e, t, n) {
 	let r = e.data, i = [t(`events.${e.kind}`, {
 		step: r.step,
 		version: r.version,
@@ -1377,11 +1490,11 @@ function Ft(e, t, n) {
 		email: r.email
 	})];
 	return r.channel === "portal" ? i.push(t("answered_in_portal")) : r.channel && i.push(t("answer_received", {
-		name: Y(r, t, n),
+		name: X(r, t, n),
 		channel: t(`channels.${r.channel}`).toLowerCase()
 	})), r.comment && i.push(t("comment_was", { text: r.comment })), r.reason && i.push(t("reason_was", { text: r.reason })), i.join(" ");
 }
-function It(e) {
+function Wt(e) {
 	let t = [];
 	return e.forEach((e, n) => {
 		t.at(-1)?.round !== e.round && t.push({
@@ -1393,27 +1506,28 @@ function It(e) {
 		});
 	}), t;
 }
-function Lt(e) {
+function Gt(e) {
 	return String(e ?? "").replace(/[\s\u00A0\u202F]/g, "").replace(",", ".");
 }
-function Z(e, t, n) {
+function Q(e, t, n) {
 	return e == null ? "" : new Intl.NumberFormat(n, t ? {
 		style: "currency",
 		currency: t
 	} : { minimumFractionDigits: 2 }).format(e / 100);
 }
-function Q(e) {
+function Kt(e) {
 	let t = new FormData();
 	for (let [n, r] of Object.entries(e)) r != null && r !== "" && t.append(n, r);
 	return t;
 }
 // Modules/BuildingProjects/resources/js/FileField.vue
-var Rt = [
+var qt = [
 	"id",
+	"accept",
 	"required",
 	"aria-describedby",
 	"aria-invalid"
-], zt = ".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.odt,.ods,.dwg,.dxf", Bt = {
+], Jt = {
 	__name: "FileField",
 	props: {
 		host: {
@@ -1432,32 +1546,40 @@ var Rt = [
 			type: String,
 			default: ""
 		},
+		hint: {
+			type: String,
+			default: ""
+		},
+		accept: {
+			type: String,
+			default: ".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.odt,.ods,.dwg,.dxf"
+		},
 		required: Boolean
 	},
 	emits: ["update:modelValue"],
 	setup(e) {
-		return (t, r) => (_(), n(L, f({
+		return (t, r) => (_(), n(z, f({
 			host: e.host,
 			label: e.label,
 			error: e.error,
 			required: e.required
 		}, {
-			hint: e.host.t("file_hint"),
+			hint: e.hint || e.host.t("file_hint"),
 			wide: ""
 		}), {
 			default: A((n) => [a("input", {
 				id: n.id,
 				type: "file",
-				accept: zt,
+				accept: e.accept,
 				required: e.required,
 				"aria-describedby": n.describedby,
 				"aria-invalid": n.invalid,
 				onChange: r[0] ||= (e) => t.$emit("update:modelValue", e.target.files[0] ?? null)
-			}, null, 40, Rt)]),
+			}, null, 40, qt)]),
 			_: 1
 		}, 16, ["hint"]));
 	}
-}, Vt = { key: 0 }, Ht = { key: 1 }, Ut = { class: "bpr-fields" }, Wt = {
+}, Yt = { key: 0 }, Xt = { key: 1 }, Zt = { class: "bpr-fields" }, Qt = {
 	__name: "AnswerDialog",
 	props: {
 		host: {
@@ -1480,14 +1602,14 @@ var Rt = [
 			channel: null,
 			comment: "",
 			file: null
-		}), { busy: f, error: p, errors: m, submit: h } = G(), g = t(() => u ? `${s.host.t(s.refusing ? "refuse" : "accept")} : ${s.step.label}` : s.host.t(s.refusing ? "refusal_of" : "approval_of", { name: Y(s.step, s.host.t, s.document) }));
+		}), { busy: f, error: p, errors: m, submit: h } = K(), g = t(() => u ? `${s.host.t(s.refusing ? "refuse" : "accept")} : ${s.step.label}` : s.host.t(s.refusing ? "refusal_of" : "approval_of", { name: X(s.step, s.host.t, s.document) }));
 		async function y() {
 			let e;
 			await h(async () => {
-				e = (await s.host.client.post(`/api/v1/building-projects/documents/${s.document.id}/steps/${s.step.id}/${s.refusing ? "refuse" : "accept"}`, Q(d))).data.document;
+				e = (await s.host.client.post(`/api/v1/building-projects/documents/${s.document.id}/steps/${s.step.id}/${s.refusing ? "refuse" : "accept"}`, Kt(d))).data.document;
 			}) && l("saved", e);
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: g.value,
 			"submit-label": e.host.t(e.refusing ? "save_refusal" : u ? "accept" : "save_approval"),
@@ -1496,17 +1618,17 @@ var Rt = [
 			onClose: o[3] ||= (e) => t.$emit("close"),
 			onSubmit: y
 		}, {
-			default: A(() => [u && !e.refusing ? (_(), i("p", Vt, C(e.host.t("accepting", {
+			default: A(() => [u && !e.refusing ? (_(), i("p", Yt, C(e.host.t("accepting", {
 				version: e.document.version,
 				name: e.document.name
-			})), 1)) : u ? r("", !0) : (_(), i("p", Ht, C(e.host.t("answer_for_other")), 1)), a("div", Ut, [
-				u ? r("", !0) : (_(), n(q, {
+			})), 1)) : u ? r("", !0) : (_(), i("p", Xt, C(e.host.t("answer_for_other")), 1)), a("div", Zt, [
+				u ? r("", !0) : (_(), n(J, {
 					key: 0,
 					modelValue: d.channel,
 					"onUpdate:modelValue": o[0] ||= (e) => d.channel = e,
 					host: e.host,
 					label: e.host.t("received_by"),
-					options: w(Mt).map((t) => ({
+					options: w(Bt).map((t) => ({
 						id: t,
 						label: e.host.t(`channels.${t}`)
 					})),
@@ -1520,7 +1642,7 @@ var Rt = [
 					"options",
 					"error"
 				])),
-				c(z, {
+				c(B, {
 					modelValue: d.comment,
 					"onUpdate:modelValue": o[1] ||= (e) => d.comment = e,
 					host: e.host,
@@ -1538,7 +1660,7 @@ var Rt = [
 					"error",
 					"required"
 				]),
-				!u && !e.refusing ? (_(), n(Bt, {
+				!u && !e.refusing ? (_(), n(Jt, {
 					key: 1,
 					modelValue: d.file,
 					"onUpdate:modelValue": o[2] ||= (e) => d.file = e,
@@ -1561,10 +1683,51 @@ var Rt = [
 			"error"
 		]));
 	}
-}, Gt = { class: "bpr-turn" }, Kt = { key: 0 }, qt = {
+}, $t = { class: "bpr-turn" }, en = { key: 0 }, tn = {
 	key: 1,
 	class: "bpr-error"
-}, Jt = ["disabled"], Yt = ["disabled"], Xt = {
+}, nn = ["disabled"], rn = {
+	__name: "ContractorTurn",
+	props: {
+		host: {
+			type: Object,
+			required: !0
+		},
+		turn: {
+			type: Object,
+			required: !0
+		},
+		contractorId: {
+			type: Number,
+			required: !0
+		},
+		handedOver: Boolean,
+		busy: Boolean
+	},
+	emits: ["notify"],
+	setup(o) {
+		let c = o, l = t(() => c.turn.access === "open" || c.handedOver && c.turn.access === "off_project");
+		return (t, c) => {
+			let u = S("router-link");
+			return _(), i("div", $t, [l.value ? (_(), i(e, { key: 0 }, [o.turn.notified_at ? (_(), i("p", en, C(o.host.t("contractor_told_on", { date: w(W)(o.turn.notified_at, o.host.t("locale")) })), 1)) : (_(), i("p", tn, [a("strong", null, C(o.host.t(o.turn.failed ? "contractor_notice_failed" : "contractor_not_told")), 1)])), a("button", {
+				type: "button",
+				class: p(["bpr-btn", { "bpr-primary": !o.turn.notified_at }]),
+				disabled: o.busy,
+				onClick: c[0] ||= (e) => t.$emit("notify")
+			}, C(o.host.t(o.turn.notified_at || o.turn.failed ? "send_again" : "send_email")), 11, nn)], 64)) : (_(), i(e, { key: 1 }, [a("p", null, [a("strong", null, C(o.host.t(`contractor_access.${o.turn.access}${o.handedOver ? "_handover" : ""}`)), 1)]), o.turn.access === "none" ? (_(), n(u, {
+				key: 0,
+				class: "bpr-btn",
+				to: `${w(H)}/contractors/${o.contractorId}`
+			}, {
+				default: A(() => [s(C(o.host.t("give_access")), 1)]),
+				_: 1
+			}, 8, ["to"])) : r("", !0)], 64))]);
+		};
+	}
+}, an = { class: "bpr-turn" }, on = { key: 0 }, sn = {
+	key: 1,
+	class: "bpr-error"
+}, cn = ["disabled"], ln = ["disabled"], un = {
 	__name: "CustomerTurn",
 	props: {
 		host: {
@@ -1585,21 +1748,21 @@ var Rt = [
 	setup(t) {
 		return (o, c) => {
 			let l = S("router-link");
-			return _(), i("div", Gt, [t.turn.access === "open" ? (_(), i(e, { key: 0 }, [t.turn.notified_at ? (_(), i("p", Kt, C(t.host.t("told_on", {
-				date: w(U)(t.turn.notified_at, t.host.t("locale")),
+			return _(), i("div", an, [t.turn.access === "open" ? (_(), i(e, { key: 0 }, [t.turn.notified_at ? (_(), i("p", on, C(t.host.t("told_on", {
+				date: w(W)(t.turn.notified_at, t.host.t("locale")),
 				email: t.turn.email
-			})), 1)) : (_(), i("p", qt, [a("strong", null, C(t.host.t(t.turn.failed ? "notice_failed" : "not_told", { email: t.turn.email })), 1)])), a("button", {
+			})), 1)) : (_(), i("p", sn, [a("strong", null, C(t.host.t(t.turn.failed ? "notice_failed" : "not_told", { email: t.turn.email })), 1)])), a("button", {
 				type: "button",
 				class: p(["bpr-btn", { "bpr-primary": !t.turn.notified_at }]),
 				disabled: t.busy,
 				onClick: c[0] ||= (e) => o.$emit("notify")
-			}, C(t.host.t(t.turn.notified_at || t.turn.failed ? "send_again" : "send_email")), 11, Jt)], 64)) : (_(), i(e, { key: 1 }, [a("p", null, [a("strong", null, C(t.host.t(`access.${t.turn.access}`)), 1)]), t.turn.access === "closed" ? (_(), i("button", {
+			}, C(t.host.t(t.turn.notified_at || t.turn.failed ? "send_again" : "send_email")), 11, cn)], 64)) : (_(), i(e, { key: 1 }, [a("p", null, [a("strong", null, C(t.host.t(`access.${t.turn.access}`)), 1)]), t.turn.access === "closed" ? (_(), i("button", {
 				key: 0,
 				type: "button",
 				class: "bpr-btn bpr-primary",
 				disabled: t.busy,
 				onClick: c[1] ||= (e) => o.$emit("open-portal")
-			}, C(t.host.t("open_portal")), 9, Yt)) : t.turn.access === "no_email" ? (_(), n(l, {
+			}, C(t.host.t("open_portal")), 9, ln)) : t.turn.access === "no_email" ? (_(), n(l, {
 				key: 1,
 				class: "bpr-btn",
 				to: `/admin/customers/${t.customerId}/edit`
@@ -1609,10 +1772,10 @@ var Rt = [
 			}, 8, ["to"])) : r("", !0)], 64))]);
 		};
 	}
-}, Zt = { class: "bpr-states" }, Qt = {
+}, dn = { class: "bpr-states" }, fn = {
 	key: 0,
 	class: "bpr-pill bpr-red"
-}, $t = {
+}, pn = {
 	__name: "DocumentState",
 	props: {
 		host: {
@@ -1625,20 +1788,20 @@ var Rt = [
 		}
 	},
 	setup(e) {
-		let n = e, o = t(() => Pt(n.document, n.host.t));
-		return (t, n) => (_(), i("span", Zt, [a("span", { class: p(["bpr-pill bpr-wrap", `bpr-${o.value.tone}`]) }, C(o.value.text), 3), e.document.step?.late ? (_(), i("span", Qt, C(e.host.t("late", { date: w(H)(e.document.step.due_on, e.host.t("locale")) })), 1)) : r("", !0)]));
+		let n = e, o = t(() => Ht(n.document, n.host.t));
+		return (t, n) => (_(), i("span", dn, [a("span", { class: p(["bpr-pill bpr-wrap", `bpr-${o.value.tone}`]) }, C(o.value.text), 3), e.document.step?.late ? (_(), i("span", fn, C(e.host.t("late", { date: w(U)(e.document.step.due_on, e.host.t("locale")) })), 1)) : r("", !0)]));
 	}
-}, en = { class: "bpr-preview" }, tn = {
+}, mn = { class: "bpr-preview" }, hn = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, nn = {
+}, gn = {
 	key: 1,
 	class: "bpr-quiet"
-}, rn = ["src", "title"], an = ["src", "alt"], on = {
+}, _n = ["src", "title"], vn = ["src", "alt"], yn = {
 	key: 3,
 	class: "bpr-quiet"
-}, sn = { class: "bpr-pills" }, cn = ["href"], ln = ["disabled"], un = {
+}, bn = { class: "bpr-pills" }, xn = ["href"], Sn = ["disabled"], Cn = {
 	__name: "FilePreview",
 	props: {
 		host: {
@@ -1663,7 +1826,7 @@ var Rt = [
 				let { data: t } = await n.host.client.get(`${n.base}/versions/${e}/file`, { responseType: "blob" });
 				e === n.version.number && (o.value = URL.createObjectURL(t));
 			} catch (e) {
-				s.value = W(e).general;
+				s.value = G(e).general;
 			} finally {
 				c.value = !1;
 			}
@@ -1679,28 +1842,128 @@ var Rt = [
 		}
 		return k(() => n.version.number, () => {
 			d(), n.version.shown && l();
-		}, { immediate: !0 }), h(d), (n, l) => (_(), i("div", en, [s.value ? (_(), i("p", tn, C(t.host.error(s.value)), 1)) : t.version.shown && !o.value ? (_(), i("p", nn, C(t.host.t("loading")), 1)) : t.version.shown ? (_(), i(e, { key: 2 }, [t.version.shown === "pdf" ? (_(), i("iframe", {
+		}, { immediate: !0 }), h(d), (n, l) => (_(), i("div", mn, [s.value ? (_(), i("p", hn, C(t.host.error(s.value)), 1)) : t.version.shown && !o.value ? (_(), i("p", gn, C(t.host.t("loading")), 1)) : t.version.shown ? (_(), i(e, { key: 2 }, [t.version.shown === "pdf" ? (_(), i("iframe", {
 			key: 0,
 			src: `${o.value}#toolbar=0&view=FitH`,
 			title: t.version.file_name
-		}, null, 8, rn)) : (_(), i("img", {
+		}, null, 8, _n)) : (_(), i("img", {
 			key: 1,
 			src: o.value,
 			alt: t.version.file_name
-		}, null, 8, an))], 64)) : (_(), i("p", on, C(t.host.t("no_preview")), 1)), a("div", sn, [o.value && t.version.shown ? (_(), i("a", {
+		}, null, 8, vn))], 64)) : (_(), i("p", yn, C(t.host.t("no_preview")), 1)), a("div", bn, [o.value && t.version.shown ? (_(), i("a", {
 			key: 0,
 			class: "bpr-btn",
 			href: o.value,
 			target: "_blank",
 			rel: "noopener"
-		}, C(t.host.t("open")), 9, cn)) : r("", !0), a("button", {
+		}, C(t.host.t("open")), 9, xn)) : r("", !0), a("button", {
 			type: "button",
 			class: "bpr-btn",
 			disabled: c.value,
 			onClick: u
-		}, C(t.host.t("download")), 9, ln)])]));
+		}, C(t.host.t("download")), 9, Sn)])]));
 	}
-}, dn = { class: "bpr-fields" }, fn = "last", pn = {
+}, wn = { key: 0 }, Tn = { class: "bpr-fields" }, En = {
+	key: 0,
+	class: "bpr-check bpr-wide"
+}, Dn = {
+	__name: "MessageDialog",
+	props: {
+		host: {
+			type: Object,
+			required: !0
+		},
+		title: {
+			type: String,
+			required: !0
+		},
+		text: {
+			type: String,
+			default: ""
+		},
+		submitLabel: {
+			type: String,
+			required: !0
+		},
+		label: {
+			type: String,
+			required: !0
+		},
+		hint: {
+			type: String,
+			default: ""
+		},
+		start: {
+			type: String,
+			default: ""
+		},
+		field: {
+			type: String,
+			default: "message"
+		},
+		required: Boolean,
+		choice: {
+			type: String,
+			default: ""
+		},
+		action: {
+			type: Function,
+			required: !0
+		}
+	},
+	emits: ["close"],
+	setup(e, { emit: t }) {
+		let o = e, c = t, l = y(!o.choice), u = y(o.start), { busy: d, error: f, errors: p, submit: m } = K();
+		async function h() {
+			await m(() => o.action({
+				[o.field]: l.value ? u.value : null,
+				...o.choice ? { tell: l.value } : {}
+			})) && c("close");
+		}
+		return (t, o) => (_(), n(R, {
+			host: e.host,
+			title: e.title,
+			"submit-label": e.submitLabel,
+			busy: w(d),
+			error: w(f),
+			onClose: o[2] ||= (e) => t.$emit("close"),
+			onSubmit: h
+		}, {
+			default: A(() => [e.text ? (_(), i("p", wn, C(e.text), 1)) : r("", !0), a("div", Tn, [e.choice ? (_(), i("label", En, [j(a("input", {
+				"onUpdate:modelValue": o[0] ||= (e) => l.value = e,
+				type: "checkbox"
+			}, null, 512), [[T, l.value]]), s(C(e.choice), 1)])) : r("", !0), l.value ? (_(), n(B, {
+				key: 1,
+				modelValue: u.value,
+				"onUpdate:modelValue": o[1] ||= (e) => u.value = e,
+				host: e.host,
+				type: "textarea",
+				label: e.label,
+				hint: e.hint,
+				error: w(p)[e.field],
+				required: e.required,
+				wide: ""
+			}, null, 8, [
+				"modelValue",
+				"host",
+				"label",
+				"hint",
+				"error",
+				"required"
+			])) : r("", !0)])]),
+			_: 1
+		}, 8, [
+			"host",
+			"title",
+			"submit-label",
+			"busy",
+			"error"
+		]));
+	}
+}, On = { class: "bpr-fields" }, kn = {
+	key: 0,
+	class: "bpr-quiet bpr-wide"
+}, An = "last", jn = {
 	__name: "StepDialog",
 	props: {
 		host: {
@@ -1727,29 +1990,29 @@ var Rt = [
 			actor: d ? d.actor === "type" ? `type:${d.actor_type_id}` : d.actor : "office",
 			action: d?.action ?? "decision",
 			days: d?.days ? String(d.days) : "",
-			before: fn,
+			before: An,
 			reason: ""
-		}), p = y(null), { busy: m, error: h, errors: b, submit: x } = G(), S = t(() => Object.fromEntries(Object.entries(b.value).map(([e, t]) => [e.replace(/^steps\.\d+\./, ""), t]))), C = t(() => [...At.map((e) => ({
+		}), p = y(null), { busy: m, error: h, errors: b, submit: x } = K(), S = t(() => Object.fromEntries(Object.entries(b.value).map(([e, t]) => [e.replace(/^steps\.\d+\./, ""), t]))), T = t(() => [...Rt.map((e) => ({
 			id: e,
 			label: l.host.t(`actor_choices.${e}`)
 		})), ...(p.value ?? []).map((e) => ({
 			id: `type:${e.id}`,
 			label: e.label
-		}))]), T = t(() => [...l.openSteps.map((e) => ({
+		}))]), E = t(() => [...l.openSteps.map((e) => ({
 			id: e.id,
 			label: l.host.t("before", { step: e.label })
 		})), {
-			id: fn,
+			id: An,
 			label: l.host.t("at_the_end")
 		}]);
 		g(async () => {
 			try {
-				p.value = (await l.host.client.get(`${B}/options`)).data.types;
+				p.value = (await l.host.client.get(`${V}/options`)).data.types;
 			} catch (e) {
-				h.value = W(e).general;
+				h.value = G(e).general;
 			}
 		});
-		async function E() {
+		async function D() {
 			let [e, t] = f.actor.split(":"), n = {
 				label: f.label,
 				actor: e,
@@ -1758,11 +2021,11 @@ var Rt = [
 				days: f.days.trim() || null
 			};
 			await x(() => l.send(n, {
-				before: f.before === fn ? null : f.before,
+				before: f.before === An ? null : f.before,
 				reason: f.reason
 			})) && u("close");
 		}
-		return (t, s) => (_(), n(I, {
+		return (t, s) => (_(), n(R, {
 			host: o.host,
 			title: o.host.t(o.step ? "edit_step" : "add_step"),
 			"submit-label": o.host.t(o.step ? "save" : "add"),
@@ -1770,10 +2033,10 @@ var Rt = [
 			ready: p.value !== null,
 			error: w(h),
 			onClose: s[6] ||= (e) => t.$emit("close"),
-			onSubmit: E
+			onSubmit: D
 		}, {
-			default: A(() => [a("div", dn, [
-				c(z, {
+			default: A(() => [a("div", On, [
+				c(B, {
 					modelValue: f.label,
 					"onUpdate:modelValue": s[0] ||= (e) => f.label = e,
 					host: o.host,
@@ -1787,12 +2050,12 @@ var Rt = [
 					"label",
 					"error"
 				]),
-				c(q, {
+				c(J, {
 					modelValue: f.actor,
 					"onUpdate:modelValue": s[1] ||= (e) => f.actor = e,
 					host: o.host,
 					label: o.host.t("who_acts"),
-					options: C.value,
+					options: T.value,
 					error: S.value.actor ?? S.value.actor_type_id,
 					required: ""
 				}, null, 8, [
@@ -1802,12 +2065,12 @@ var Rt = [
 					"options",
 					"error"
 				]),
-				c(q, {
+				c(J, {
 					modelValue: f.action,
 					"onUpdate:modelValue": s[2] ||= (e) => f.action = e,
 					host: o.host,
 					label: o.host.t("what_to_do"),
-					options: w(jt).map((e) => ({
+					options: w(zt).map((e) => ({
 						id: e,
 						label: o.host.t(`actions.${e}`)
 					})),
@@ -1820,7 +2083,8 @@ var Rt = [
 					"options",
 					"error"
 				]),
-				c(z, {
+				f.action === "handover" ? (_(), i("p", kn, C(o.host.t("handover_hint")), 1)) : r("", !0),
+				c(B, {
 					modelValue: f.days,
 					"onUpdate:modelValue": s[3] ||= (e) => f.days = e,
 					host: o.host,
@@ -1835,20 +2099,20 @@ var Rt = [
 					"hint",
 					"error"
 				]),
-				o.openSteps ? (_(), i(e, { key: 0 }, [o.step ? r("", !0) : (_(), n(q, {
+				o.openSteps ? (_(), i(e, { key: 1 }, [o.step ? r("", !0) : (_(), n(J, {
 					key: 0,
 					modelValue: f.before,
 					"onUpdate:modelValue": s[4] ||= (e) => f.before = e,
 					host: o.host,
 					label: o.host.t("place"),
-					options: T.value,
+					options: E.value,
 					required: ""
 				}, null, 8, [
 					"modelValue",
 					"host",
 					"label",
 					"options"
-				])), c(z, {
+				])), c(B, {
 					modelValue: f.reason,
 					"onUpdate:modelValue": s[5] ||= (e) => f.reason = e,
 					host: o.host,
@@ -1876,7 +2140,7 @@ var Rt = [
 			"error"
 		]));
 	}
-}, mn = { key: 0 }, hn = { class: "bpr-fields" }, gn = {
+}, Mn = { key: 0 }, Nn = { class: "bpr-fields" }, Pn = {
 	__name: "VersionDialog",
 	props: {
 		host: {
@@ -1893,21 +2157,21 @@ var Rt = [
 		let s = e, l = o, u = s.document.amount, d = v({
 			file: null,
 			amount: u === null ? "" : (u / 100).toFixed(2).replace(".", s.host.t("decimal_mark"))
-		}), { busy: f, error: p, errors: m, submit: h } = G(), g = t(() => {
+		}), { busy: f, error: p, errors: m, submit: h } = K(), g = t(() => {
 			let e = s.document.steps.find((e) => e.state === "current")?.action === "deposit";
 			return s.document.state === "running" && !e ? s.host.t("version_resets", { version: s.document.version }) : "";
 		});
 		async function y() {
 			let e;
 			await h(async () => {
-				e = (await s.host.client.post(`/api/v1/building-projects/documents/${s.document.id}/versions`, Q({
+				e = (await s.host.client.post(`/api/v1/building-projects/documents/${s.document.id}/versions`, Kt({
 					after: s.document.version,
 					file: d.file,
-					amount: Lt(d.amount)
+					amount: Gt(d.amount)
 				}))).data.document;
 			}) && l("saved", e);
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t("new_version"),
 			"submit-label": e.host.t("add_document"),
@@ -1916,7 +2180,7 @@ var Rt = [
 			onClose: o[2] ||= (e) => t.$emit("close"),
 			onSubmit: y
 		}, {
-			default: A(() => [g.value ? (_(), i("p", mn, C(g.value), 1)) : r("", !0), a("div", hn, [c(Bt, {
+			default: A(() => [g.value ? (_(), i("p", Mn, C(g.value), 1)) : r("", !0), a("div", Nn, [c(Jt, {
 				modelValue: d.file,
 				"onUpdate:modelValue": o[0] ||= (e) => d.file = e,
 				host: e.host,
@@ -1928,7 +2192,7 @@ var Rt = [
 				"host",
 				"label",
 				"error"
-			]), c(z, {
+			]), c(B, {
 				modelValue: d.amount,
 				"onUpdate:modelValue": o[1] ||= (e) => d.amount = e,
 				host: e.host,
@@ -1952,41 +2216,47 @@ var Rt = [
 			"error"
 		]));
 	}
-}, _n = {
+}, Fn = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, vn = {
+}, In = {
 	key: 1,
 	class: "bpr-quiet"
-}, yn = { class: "bpr-pills" }, bn = { class: "bpr" }, xn = {
+}, Ln = { class: "bpr-pills" }, Rn = { class: "bpr" }, zn = {
 	key: 0,
 	class: "bpr-notice bpr-grey"
-}, Sn = {
+}, Bn = {
 	key: 1,
 	class: "bpr-notice bpr-red"
-}, Cn = { class: "bpr-pills" }, wn = ["disabled"], Tn = ["disabled"], En = { class: "bpr-two" }, Dn = {
+}, Vn = { class: "bpr-pills" }, Hn = ["disabled"], Un = ["disabled"], Wn = { class: "bpr-two" }, Gn = {
 	key: 0,
 	class: "bpr-card"
-}, On = { class: "bpr-card-head" }, kn = {
+}, Kn = { class: "bpr-card-head" }, qn = {
 	key: 0,
 	class: "bpr-round"
-}, An = { class: "bpr-steps" }, jn = ["aria-current"], Mn = {
+}, Jn = { class: "bpr-steps" }, Yn = ["aria-current"], Xn = {
 	class: "bpr-dot",
 	"aria-hidden": "true"
-}, Nn = {
+}, Zn = {
 	key: 0,
 	class: "bpr-comment"
-}, Pn = ["onClick"], Fn = {
-	key: 3,
+}, Qn = {
+	key: 1,
+	class: "bpr-comment"
+}, $n = ["onClick"], er = {
+	key: 5,
 	class: "bpr-pills"
-}, In = ["disabled", "onClick"], Ln = {
+}, tr = {
+	key: 2,
+	class: "bpr-quiet"
+}, nr = ["disabled", "onClick"], rr = {
 	key: 0,
 	class: "bpr-tools-inline"
-}, Rn = ["aria-label", "onClick"], zn = ["aria-label", "onClick"], Bn = {
+}, ir = ["aria-label", "onClick"], ar = ["aria-label", "onClick"], or = {
 	key: 1,
 	class: "bpr-card bpr-pad bpr-quiet"
-}, Vn = { class: "bpr-card" }, Hn = { class: "bpr-history" }, Un = { class: "bpr-card bpr-pad" }, Wn = { class: "bpr-card" }, Gn = { class: "bpr-card-head" }, Kn = { class: "bpr-history" }, qn = ["aria-pressed", "onClick"], Jn = { key: 0 }, Yn = {
+}, sr = { class: "bpr-card" }, cr = { class: "bpr-history" }, lr = { class: "bpr-card bpr-pad" }, ur = { class: "bpr-card" }, dr = { class: "bpr-card-head" }, fr = { class: "bpr-history" }, pr = ["aria-pressed", "onClick"], mr = { key: 0 }, hr = {
 	__name: "DocumentPage",
 	props: {
 		host: {
@@ -2004,9 +2274,12 @@ var Rt = [
 			refused: "×",
 			replaced: "–",
 			skipped: "–"
-		}, d = l, f = `${B}/documents/${d.id}`, m = y(null), h = y(""), v = y(!1), x = y(""), T = y(null), E = y(null), D = t(() => m.value.versions.find((e) => e.number === E.value) ?? m.value.versions[0]), O = t(() => m.value.steps.find((e) => e.state === "current")), k = t(() => It(m.value.steps)), j = t(() => m.value.project.archived || ["done", "dropped"].includes(m.value.state)), M = t(() => !j.value && m.value.state === "running"), N = (e) => ["waiting", "current"].includes(e.state);
+		}, d = l, f = `${V}/documents/${d.id}`, m = y(null), h = y(""), v = y(!1), x = y(""), T = y(null), E = y(null), D = t(() => m.value.versions.find((e) => e.number === E.value) ?? m.value.versions[0]), O = t(() => m.value.steps.find((e) => e.state === "current")), k = t(() => Wt(m.value.steps)), j = t(() => m.value.project.archived || ["done", "dropped"].includes(m.value.state)), M = t(() => !j.value && m.value.state === "running"), N = t(() => {
+			let e = Math.max(...m.value.steps.map((e) => e.round)), t = m.value.steps.find((t) => t.round === e);
+			return t?.actor === "contractor" && t.action === "deposit";
+		}), P = t(() => m.value.state === "refused" ? m.value.steps.findLast((e) => e.state === "refused")?.comment ?? "" : ""), F = (e) => e.actor === "contractor" && m.value.contractor_access === "open", I = (e) => ["waiting", "current"].includes(e.state);
 		function ee(e) {
-			let { t } = d.host, n = [e.channel === "portal" ? e.decided_by : Y(e, t, m.value)], r = U(e.at, t("locale"));
+			let { t } = d.host, n = [e.channel === "portal" ? e.decided_by : X(e, t, m.value)], r = W(e.at, t("locale"));
 			return e.state === "done" && n.push(t("done_on", {
 				date: r,
 				version: e.version
@@ -2016,17 +2289,17 @@ var Rt = [
 			})), e.channel === "portal" ? n.push(t("in_portal")) : e.channel ? n.push(t("recorded_by", {
 				name: e.decided_by,
 				channel: t(`channels.${e.channel}`).toLowerCase()
-			})) : e.decided_by && n.push(e.decided_by), e.state === "replaced" && n.push(t("replaced")), e.state === "skipped" && n.push(t("skipped")), e.due_on ? n.push(t("due_on", { date: H(e.due_on, t("locale")) })) : e.days && e.state === "waiting" && n.push(t("within", { days: e.days })), n.join(" · ");
+			})) : e.decided_by && n.push(e.decided_by), e.state === "replaced" && n.push(t("replaced")), e.state === "skipped" && n.push(t("skipped")), e.due_on ? n.push(t("due_on", { date: U(e.due_on, t("locale")) })) : e.days && e.state === "waiting" && n.push(t("within", { days: e.days })), n.join(" · ");
 		}
-		function P(e, t = "saved") {
-			m.value = e, E.value = null, x.value = "", e.customer_turn?.failed ? d.host.notify("error", d.host.t("notice_failed", { email: e.customer_turn.email })) : d.host.notify("success", d.host.t(t));
+		function L(e, t = "saved") {
+			m.value = e, E.value = null, x.value = "", e.customer_turn?.failed ? d.host.notify("error", d.host.t("notice_failed", { email: e.customer_turn.email })) : e.contractor_turn?.failed ? d.host.notify("error", d.host.t("contractor_notice_failed")) : d.host.notify("success", d.host.t(t));
 		}
-		async function F(e, t) {
+		async function R(e, t) {
 			v.value = !0;
 			try {
-				P((await d.host.client.post(`${f}/${e}`)).data.document, t);
+				L((await d.host.client.post(`${f}/${e}`)).data.document, t);
 			} catch (e) {
-				d.host.notify("error", d.host.error(W(e).general)), e?.response?.status === 409 && await R();
+				d.host.notify("error", d.host.error(G(e).general)), e?.response?.status === 409 && await se();
 			} finally {
 				v.value = !1;
 			}
@@ -2043,10 +2316,10 @@ var Rt = [
 				before: t,
 				reason: n
 			});
-			P(r.document);
+			L(r.document);
 		}
-		let I = async (e) => P((await d.host.client.delete(`${f}/steps/${T.value.id}`, { data: { reason: e } })).data.document), re = async () => P((await d.host.client.post(`${f}/portal`)).data.document, "portal_opened"), ie = async () => P((await d.host.client.post(`${f}/drop`)).data.document);
-		async function L(e) {
+		let z = async (e) => L((await d.host.client.delete(`${f}/steps/${T.value.id}`, { data: { reason: e } })).data.document), re = async () => L((await d.host.client.post(`${f}/portal`)).data.document, "portal_opened"), ie = async (e) => L((await d.host.client.post(`${f}/drop`, typeof e == "object" ? e : {})).data.document), B = async (e) => L((await d.host.client.post(`${f}/restart`, e)).data.document), ae = async (e) => L((await d.host.client.post(`${f}/steps/${O.value.id}/accept`, e)).data.document);
+		async function oe(e) {
 			try {
 				let { data: t } = await d.host.client.get(`${f}/steps/${e.id}/proof`, { responseType: "blob" }), n = URL.createObjectURL(t);
 				Object.assign(document.createElement("a"), {
@@ -2054,28 +2327,28 @@ var Rt = [
 					download: e.proof_name
 				}).click(), setTimeout(() => URL.revokeObjectURL(n), 1e4);
 			} catch (e) {
-				d.host.notify("error", d.host.error(W(e).general));
+				d.host.notify("error", d.host.error(G(e).general));
 			}
 		}
-		async function R() {
+		async function se() {
 			try {
 				m.value = (await d.host.client.get(f)).data.document;
 			} catch (e) {
-				h.value = W(e).general;
+				h.value = G(e).general;
 			}
 		}
-		return g(R), (t, d) => {
-			let g = S("router-link"), y = S("BasePageHeader"), R = S("BasePage");
-			return _(), n(R, null, {
+		return g(se), (t, d) => {
+			let g = S("router-link"), y = S("BasePageHeader"), V = S("BasePage");
+			return _(), n(V, null, {
 				default: A(() => [c(g, {
 					class: "bpr-back",
-					to: m.value ? `${w(V)}/projects/${m.value.project.id}` : `${w(V)}/documents`
+					to: m.value ? `${w(H)}/projects/${m.value.project.id}` : `${w(H)}/documents`
 				}, {
 					default: A(() => [s("← " + C(m.value ? m.value.project.name : l.host.t("documents")), 1)]),
 					_: 1
-				}, 8, ["to"]), h.value ? (_(), i("p", _n, C(l.host.error(h.value)), 1)) : m.value ? (_(), i(e, { key: 2 }, [
+				}, 8, ["to"]), h.value ? (_(), i("p", Fn, C(l.host.error(h.value)), 1)) : m.value ? (_(), i(e, { key: 2 }, [
 					c(y, { title: m.value.name }, o({
-						default: A(() => [a("div", yn, [c($t, {
+						default: A(() => [a("div", Ln, [c(pn, {
 							host: l.host,
 							document: m.value
 						}, null, 8, ["host", "document"])])]),
@@ -2094,87 +2367,115 @@ var Rt = [
 						}, C(l.host.t("new_version")), 1))]),
 						key: "0"
 					} : void 0]), 1032, ["title"]),
-					a("div", bn, [m.value.project.archived ? (_(), i("p", xn, C(l.host.t("errors.project_archived")), 1)) : m.value.state === "refused" ? (_(), i("div", Sn, [a("p", null, [a("strong", null, C(l.host.t("refused_question")), 1)]), a("div", Cn, [a("button", {
+					a("div", Rn, [m.value.project.archived ? (_(), i("p", zn, C(l.host.t("errors.project_archived")), 1)) : m.value.state === "refused" ? (_(), i("div", Bn, [a("p", null, [a("strong", null, C(l.host.t("refused_question")), 1)]), a("div", Vn, [a("button", {
 						type: "button",
 						class: "bpr-btn bpr-primary",
 						disabled: v.value,
-						onClick: d[2] ||= (e) => F("restart")
-					}, C(l.host.t("ask_new_version")), 9, wn), a("button", {
+						onClick: d[2] ||= (e) => N.value ? x.value = "ask" : R("restart")
+					}, C(l.host.t("ask_new_version")), 9, Hn), a("button", {
 						type: "button",
 						class: "bpr-btn",
 						disabled: v.value,
 						onClick: d[3] ||= (e) => x.value = "drop"
-					}, C(l.host.t("drop")), 9, Tn)])])) : r("", !0), a("div", En, [a("div", null, [m.value.steps.length ? (_(), i("section", Dn, [a("div", On, [a("h2", null, C(l.host.t("circuit")), 1), M.value ? (_(), i("button", {
+					}, C(l.host.t("drop")), 9, Un)])])) : r("", !0), a("div", Wn, [a("div", null, [m.value.steps.length ? (_(), i("section", Gn, [a("div", Kn, [a("h2", null, C(l.host.t("circuit")), 1), M.value ? (_(), i("button", {
 						key: 0,
 						type: "button",
 						class: "bpr-btn",
 						onClick: d[4] ||= (e) => te(null)
-					}, C(l.host.t("add_step")), 1)) : r("", !0)]), (_(!0), i(e, null, b(k.value, (t) => (_(), i(e, { key: t.round }, [t.round > 1 ? (_(), i("h3", kn, C(l.host.t("round", { number: t.round })), 1)) : r("", !0), a("ol", An, [(_(!0), i(e, null, b(t.steps, (t) => (_(), i("li", {
+					}, C(l.host.t("add_step")), 1)) : r("", !0)]), (_(!0), i(e, null, b(k.value, (t) => (_(), i(e, { key: t.round }, [t.round > 1 ? (_(), i("h3", qn, C(l.host.t("round", { number: t.round })), 1)) : r("", !0), a("ol", Jn, [(_(!0), i(e, null, b(t.steps, (t) => (_(), i("li", {
 						key: t.id,
 						class: p(`bpr-is-${t.state}`),
 						"aria-current": t.state === "current" ? "step" : void 0
 					}, [
-						a("span", Mn, C(u[t.state] ?? t.number), 1),
+						a("span", Xn, C(u[t.state] ?? t.number), 1),
 						a("div", null, [
 							a("strong", null, C(t.label), 1),
 							a("small", null, C(ee(t)), 1),
-							t.comment ? (_(), i("p", Nn, C(t.comment), 1)) : r("", !0),
+							t.request ? (_(), i("p", Zn, C(t.request), 1)) : r("", !0),
+							t.comment ? (_(), i("p", Qn, C(t.comment), 1)) : r("", !0),
 							t.proof_name ? (_(), i("button", {
-								key: 1,
+								key: 2,
 								type: "button",
 								class: "bpr-link",
-								onClick: (e) => L(t)
-							}, C(l.host.t("see_proof")), 9, Pn)) : r("", !0),
-							t.state === "current" && !j.value && m.value.customer_turn ? (_(), n(Xt, {
-								key: 2,
+								onClick: (e) => oe(t)
+							}, C(l.host.t("see_proof")), 9, $n)) : r("", !0),
+							t.state === "current" && !j.value && m.value.customer_turn ? (_(), n(un, {
+								key: 3,
 								host: l.host,
 								turn: m.value.customer_turn,
 								"customer-id": m.value.project.customer_id,
 								busy: v.value,
-								onNotify: d[5] ||= (e) => F("notify", "email_sent"),
+								onNotify: d[5] ||= (e) => R("notify", "email_sent"),
 								onOpenPortal: d[6] ||= (e) => x.value = "portal"
 							}, null, 8, [
 								"host",
 								"turn",
 								"customer-id",
 								"busy"
-							])) : t.state === "current" && !j.value ? (_(), i("div", Fn, [t.action === "deposit" ? (_(), i("button", {
+							])) : r("", !0),
+							m.value.contractor_turn?.step === t.id ? (_(), n(rn, {
+								key: 4,
+								host: l.host,
+								turn: m.value.contractor_turn,
+								"contractor-id": m.value.contractor.id,
+								"handed-over": t.action === "handover",
+								busy: v.value,
+								onNotify: d[7] ||= (e) => R("notify", "email_sent")
+							}, null, 8, [
+								"host",
+								"turn",
+								"contractor-id",
+								"handed-over",
+								"busy"
+							])) : r("", !0),
+							t.state === "current" && !j.value && !m.value.customer_turn ? (_(), i("div", er, [t.action === "deposit" ? (_(), i("button", {
 								key: 0,
 								type: "button",
-								class: "bpr-btn bpr-primary",
-								onClick: d[7] ||= (e) => x.value = "version"
-							}, C(l.host.t("add_new_version")), 1)) : t.action === "task" ? (_(), i("button", {
+								class: p(["bpr-btn", { "bpr-primary": !F(t) }]),
+								onClick: d[8] ||= (e) => x.value = "version"
+							}, C(l.host.t(F(t) ? "add_for_them" : "add_new_version")), 3)) : t.action === "handover" ? (_(), i("button", {
 								key: 1,
 								type: "button",
 								class: "bpr-btn bpr-primary",
-								disabled: v.value,
-								onClick: (e) => F(`steps/${t.id}/accept`)
-							}, C(l.host.t("done")), 9, In)) : (_(), i(e, { key: 2 }, [a("button", {
+								onClick: d[9] ||= (e) => x.value = "handover"
+							}, C(l.host.t("hand_over")), 1)) : F(t) ? (_(), i("p", tr, C(l.host.t("answers_in_portal")), 1)) : t.action === "task" ? (_(), i("button", {
+								key: 3,
 								type: "button",
 								class: "bpr-btn bpr-primary",
-								onClick: d[8] ||= (e) => x.value = "accept"
-							}, C(l.host.t(t.actor === "office" ? "accept" : "record_approval")), 1), a("button", {
+								disabled: v.value,
+								onClick: (e) => R(`steps/${t.id}/accept`)
+							}, C(l.host.t("done")), 9, nr)) : (_(), i(e, { key: 4 }, [a("button", {
+								type: "button",
+								class: "bpr-btn bpr-primary",
+								onClick: d[10] ||= (e) => x.value = "accept"
+							}, C(l.host.t(t.actor === "office" ? "accept" : "record_approval")), 1), t.actor === "office" && N.value ? (_(), i("button", {
+								key: 0,
 								type: "button",
 								class: "bpr-btn",
-								onClick: d[9] ||= (e) => x.value = "refuse"
-							}, C(l.host.t(t.actor === "office" ? "refuse" : "record_refusal")), 1)], 64))])) : r("", !0)
+								onClick: d[11] ||= (e) => x.value = "ask"
+							}, C(l.host.t("ask_new_version")), 1)) : (_(), i("button", {
+								key: 1,
+								type: "button",
+								class: "bpr-btn",
+								onClick: d[12] ||= (e) => x.value = "refuse"
+							}, C(l.host.t(t.actor === "office" ? "refuse" : "record_refusal")), 1))], 64))])) : r("", !0)
 						]),
-						M.value && N(t) ? (_(), i("div", Ln, [a("button", {
+						M.value && I(t) ? (_(), i("div", rr, [a("button", {
 							type: "button",
 							class: "bpr-link",
 							"aria-label": `${l.host.t("edit")} : ${t.label}`,
 							onClick: (e) => te(t)
-						}, C(l.host.t("edit")), 9, Rn), a("button", {
+						}, C(l.host.t("edit")), 9, ir), a("button", {
 							type: "button",
 							class: "bpr-link",
 							"aria-label": l.host.t("remove_named", { name: t.label }),
 							onClick: (e) => {
 								T.value = t, x.value = "remove";
 							}
-						}, C(l.host.t("remove")), 9, zn)])) : r("", !0)
-					], 10, jn))), 128))])], 64))), 128))])) : (_(), i("p", Bn, C(l.host.t("filed_help")), 1)), a("details", Vn, [a("summary", null, C(l.host.t("history", { count: m.value.events.length })), 1), a("ul", Hn, [(_(!0), i(e, null, b(m.value.events, (e) => (_(), i("li", { key: e.id }, [a("small", null, C(w(U)(e.at, l.host.t("locale"))) + ", " + C(e.user_name), 1), s(C(w(Ft)(e, l.host.t, m.value)), 1)]))), 128))])])]), a("div", null, [a("section", Un, [
+						}, C(l.host.t("remove")), 9, ar)])) : r("", !0)
+					], 10, Yn))), 128))])], 64))), 128))])) : (_(), i("p", or, C(l.host.t("filed_help")), 1)), a("details", sr, [a("summary", null, C(l.host.t("history", { count: m.value.events.length })), 1), a("ul", cr, [(_(!0), i(e, null, b(m.value.events, (e) => (_(), i("li", { key: e.id }, [a("small", null, C(w(W)(e.at, l.host.t("locale"))) + ", " + C(e.user_name), 1), s(C(w(Ut)(e, l.host.t, m.value)), 1)]))), 128))])])]), a("div", null, [a("section", lr, [
 						a("h2", null, C(D.value.file_name), 1),
-						c(un, {
+						c(Cn, {
 							host: l.host,
 							base: f,
 							version: D.value
@@ -2182,73 +2483,73 @@ var Rt = [
 						a("dl", null, [
 							a("dt", null, C(l.host.t("type")), 1),
 							a("dd", null, C(m.value.type), 1),
-							m.value.contractor ? (_(), i(e, { key: 0 }, [a("dt", null, C(l.host.t("contractor")), 1), a("dd", null, [c(g, { to: `${w(V)}/contractors/${m.value.contractor.id}` }, {
+							m.value.contractor ? (_(), i(e, { key: 0 }, [a("dt", null, C(l.host.t("contractor")), 1), a("dd", null, [c(g, { to: `${w(H)}/contractors/${m.value.contractor.id}` }, {
 								default: A(() => [s(C(m.value.contractor.name), 1)]),
 								_: 1
 							}, 8, ["to"])])], 64)) : r("", !0),
-							D.value.amount === null ? r("", !0) : (_(), i(e, { key: 1 }, [a("dt", null, C(l.host.t("amount")), 1), a("dd", null, C(w(Z)(D.value.amount, m.value.currency, l.host.t("locale"))), 1)], 64)),
+							D.value.amount === null ? r("", !0) : (_(), i(e, { key: 1 }, [a("dt", null, C(l.host.t("amount")), 1), a("dd", null, C(w(Q)(D.value.amount, m.value.currency, l.host.t("locale"))), 1)], 64)),
 							a("dt", null, C(l.host.t("customer")), 1),
 							a("dd", null, C(m.value.project.customer), 1)
 						])
-					]), a("section", Wn, [a("div", Gn, [a("h2", null, C(l.host.t("versions")), 1)]), a("ul", Kn, [(_(!0), i(e, null, b(m.value.versions, (e) => (_(), i("li", { key: e.number }, [
+					]), a("section", ur, [a("div", dr, [a("h2", null, C(l.host.t("versions")), 1)]), a("ul", fr, [(_(!0), i(e, null, b(m.value.versions, (e) => (_(), i("li", { key: e.number }, [
 						a("button", {
 							type: "button",
 							class: "bpr-link",
 							"aria-pressed": e.number === D.value.number,
 							onClick: (t) => E.value = e.number
-						}, C(l.host.t("version_number", { number: e.number })), 9, qn),
-						e.number === D.value.number ? (_(), i("strong", Jn, " · " + C(l.host.t("shown")), 1)) : r("", !0),
-						a("small", null, C(e.file_name) + ", " + C(w(U)(e.at, l.host.t("locale"))) + ", " + C(e.user_name), 1)
+						}, C(l.host.t("version_number", { number: e.number })), 9, pr),
+						e.number === D.value.number ? (_(), i("strong", mr, " · " + C(l.host.t("shown")), 1)) : r("", !0),
+						a("small", null, C(e.file_name) + ", " + C(w(W)(e.at, l.host.t("locale"))) + ", " + C(e.user_name), 1)
 					]))), 128))])])])])]),
-					x.value === "version" ? (_(), n(gn, {
+					x.value === "version" ? (_(), n(Pn, {
 						key: 0,
 						host: l.host,
 						document: m.value,
-						onClose: d[10] ||= (e) => x.value = "",
-						onSaved: d[11] ||= (e) => P(e)
+						onClose: d[13] ||= (e) => x.value = "",
+						onSaved: d[14] ||= (e) => L(e)
 					}, null, 8, ["host", "document"])) : r("", !0),
-					x.value === "accept" || x.value === "refuse" ? (_(), n(Wt, {
+					x.value === "accept" || x.value === "refuse" ? (_(), n(Qt, {
 						key: 1,
 						host: l.host,
 						document: m.value,
 						step: O.value,
 						refusing: x.value === "refuse",
-						onClose: d[12] ||= (e) => x.value = "",
-						onSaved: d[13] ||= (e) => P(e)
+						onClose: d[15] ||= (e) => x.value = "",
+						onSaved: d[16] ||= (e) => L(e)
 					}, null, 8, [
 						"host",
 						"document",
 						"step",
 						"refusing"
 					])) : r("", !0),
-					x.value === "step" ? (_(), n(pn, {
+					x.value === "step" ? (_(), n(jn, {
 						key: 2,
 						host: l.host,
 						step: T.value,
-						"open-steps": m.value.steps.filter(N),
+						"open-steps": m.value.steps.filter(I),
 						send: ne,
-						onClose: d[14] ||= (e) => x.value = ""
+						onClose: d[17] ||= (e) => x.value = ""
 					}, null, 8, [
 						"host",
 						"step",
 						"open-steps"
 					])) : r("", !0),
-					x.value === "remove" ? (_(), n(K, {
+					x.value === "remove" ? (_(), n(q, {
 						key: 3,
 						host: l.host,
 						title: l.host.t("remove_step"),
 						text: l.host.t("confirm_remove_step", { step: T.value.label }),
 						"submit-label": l.host.t("remove"),
 						"with-reason": "",
-						action: I,
-						onClose: d[15] ||= (e) => x.value = ""
+						action: z,
+						onClose: d[18] ||= (e) => x.value = ""
 					}, null, 8, [
 						"host",
 						"title",
 						"text",
 						"submit-label"
 					])) : r("", !0),
-					x.value === "portal" ? (_(), n(K, {
+					x.value === "portal" ? (_(), n(q, {
 						key: 4,
 						host: l.host,
 						title: l.host.t("open_portal_title"),
@@ -2258,42 +2559,105 @@ var Rt = [
 						}),
 						"submit-label": l.host.t("open_portal"),
 						action: re,
-						onClose: d[16] ||= (e) => x.value = ""
+						onClose: d[19] ||= (e) => x.value = ""
 					}, null, 8, [
 						"host",
 						"title",
 						"text",
 						"submit-label"
 					])) : r("", !0),
-					x.value === "drop" ? (_(), n(K, {
+					x.value === "ask" ? (_(), n(Dn, {
 						key: 5,
+						host: l.host,
+						title: l.host.t("ask_new_version"),
+						text: m.value.contractor_access === "open" ? "" : l.host.t("contractor_access.none"),
+						"submit-label": l.host.t(m.value.contractor_access === "open" ? "ask_and_tell" : "ask_new_version"),
+						label: l.host.t("message_for", { name: m.value.contractor.name }),
+						hint: l.host.t(P.value ? "message_from_refusal" : "message_read"),
+						start: P.value,
+						required: "",
+						action: B,
+						onClose: d[20] ||= (e) => x.value = ""
+					}, null, 8, [
+						"host",
+						"title",
+						"text",
+						"submit-label",
+						"label",
+						"hint",
+						"start"
+					])) : r("", !0),
+					x.value === "handover" ? (_(), n(Dn, {
+						key: 6,
+						host: l.host,
+						title: O.value.label,
+						text: l.host.t(m.value.contractor_access === "none" ? "hand_over_alone" : "hand_over_text", {
+							name: m.value.name,
+							version: m.value.version,
+							contractor: m.value.contractor.name
+						}),
+						"submit-label": l.host.t("hand_over"),
+						label: l.host.t("hand_over_terms"),
+						hint: l.host.t("hand_over_terms_hint"),
+						field: "comment",
+						action: ae,
+						onClose: d[21] ||= (e) => x.value = ""
+					}, null, 8, [
+						"host",
+						"title",
+						"text",
+						"submit-label",
+						"label",
+						"hint"
+					])) : r("", !0),
+					x.value === "drop" && m.value.contractor_sees && m.value.contractor_access !== "none" ? (_(), n(Dn, {
+						key: 7,
+						host: l.host,
+						title: l.host.t("drop"),
+						text: l.host.t("confirm_drop", { name: m.value.name }),
+						"submit-label": l.host.t("drop"),
+						choice: l.host.t("tell_contractor", { name: m.value.contractor.name }),
+						label: l.host.t("message_for", { name: m.value.contractor.name }),
+						hint: l.host.t("optional"),
+						action: ie,
+						onClose: d[22] ||= (e) => x.value = ""
+					}, null, 8, [
+						"host",
+						"title",
+						"text",
+						"submit-label",
+						"choice",
+						"label",
+						"hint"
+					])) : x.value === "drop" ? (_(), n(q, {
+						key: 8,
 						host: l.host,
 						title: l.host.t("drop"),
 						text: l.host.t("confirm_drop", { name: m.value.name }),
 						"submit-label": l.host.t("drop"),
 						action: ie,
-						onClose: d[17] ||= (e) => x.value = ""
+						onClose: d[23] ||= (e) => x.value = ""
 					}, null, 8, [
 						"host",
 						"title",
 						"text",
 						"submit-label"
 					])) : r("", !0)
-				], 64)) : (_(), i("p", vn, C(l.host.t("loading")), 1))]),
+				], 64)) : (_(), i("p", In, C(l.host.t("loading")), 1))]),
 				_: 1
 			});
 		};
 	}
-}, Xn = {
+}, gr = {
 	key: 0,
 	class: "bpr-notice bpr-amber"
-}, Zn = { class: "bpr-fields" }, Qn = {
+}, _r = { class: "bpr-fields" }, vr = {
 	key: 0,
 	class: "bpr-notice bpr-amber bpr-wide"
-}, $n = {
+}, yr = {
 	key: 2,
 	class: "bpr-quiet bpr-wide"
-}, er = {
+}, br = {
 	__name: "DocumentForm",
 	props: {
 		host: {
@@ -2314,24 +2678,24 @@ var Rt = [
 			name: "",
 			amount: "",
 			file: null
-		}), d = y(s.project ? [s.project] : null), f = y(null), p = y(null), { busy: m, error: h, errors: b, submit: x } = G(), S = t(() => f.value?.find((e) => e.id === u.type_id)), T = t(() => !!(S.value?.needs_contractor && p.value?.length === 0));
+		}), d = y(s.project ? [s.project] : null), f = y(null), p = y(null), { busy: m, error: h, errors: b, submit: x } = K(), S = t(() => f.value?.find((e) => e.id === u.type_id)), T = t(() => !!(S.value?.needs_contractor && p.value?.length === 0));
 		g(async () => {
 			try {
-				let [e, t] = await Promise.all([s.host.client.get(`${B}/document-types`), s.project ? null : s.host.client.get(`${B}/projects`)]);
+				let [e, t] = await Promise.all([s.host.client.get(`${V}/document-types`), s.project ? null : s.host.client.get(`${V}/projects`)]);
 				f.value = e.data.types, t && (d.value = t.data.projects);
 			} catch (e) {
-				h.value = W(e).general;
+				h.value = G(e).general;
 			}
 		}), k(() => u.project_id, async (e) => {
 			if (u.contractor_id = null, p.value = null, e) try {
-				let { lots: t } = (await s.host.client.get(`${B}/projects/${e}`)).data.project;
+				let { lots: t } = (await s.host.client.get(`${V}/projects/${e}`)).data.project;
 				if (e !== u.project_id) return;
 				p.value = [...new Map(t.map((e) => [e.contractor.id, {
 					id: e.contractor.id,
 					label: e.contractor.name
 				}])).values()], p.value.length === 1 && (u.contractor_id = p.value[0].id);
 			} catch (e) {
-				h.value = W(e).general;
+				h.value = G(e).general;
 			}
 		}, { immediate: !0 });
 		async function E() {
@@ -2339,13 +2703,13 @@ var Rt = [
 			await x(async () => {
 				let t = {
 					...u,
-					amount: Lt(u.amount),
+					amount: Gt(u.amount),
 					contractor_id: S.value?.needs_contractor ? u.contractor_id : null
 				};
-				e = (await s.host.client.post("/api/v1/building-projects/documents", Q(t))).data.document;
+				e = (await s.host.client.post("/api/v1/building-projects/documents", Kt(t))).data.document;
 			}) && (s.host.notify("success", s.host.t("document_added")), l("saved", e));
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t("add_document"),
 			"submit-label": e.host.t("add_document"),
@@ -2355,8 +2719,8 @@ var Rt = [
 			onClose: o[6] ||= (e) => t.$emit("close"),
 			onSubmit: E
 		}, {
-			default: A(() => [d.value?.length === 0 ? (_(), i("p", Xn, C(e.host.t("no_project")), 1)) : r("", !0), a("div", Zn, [
-				c(q, {
+			default: A(() => [d.value?.length === 0 ? (_(), i("p", gr, C(e.host.t("no_project")), 1)) : r("", !0), a("div", _r, [
+				c(J, {
 					modelValue: u.project_id,
 					"onUpdate:modelValue": o[0] ||= (e) => u.project_id = e,
 					host: e.host,
@@ -2374,7 +2738,7 @@ var Rt = [
 					"options",
 					"error"
 				]),
-				c(q, {
+				c(J, {
 					modelValue: u.type_id,
 					"onUpdate:modelValue": o[1] ||= (e) => u.type_id = e,
 					host: e.host,
@@ -2389,7 +2753,7 @@ var Rt = [
 					"options",
 					"error"
 				]),
-				T.value ? (_(), i("p", Qn, C(e.host.t("no_contractor_on_project")), 1)) : S.value?.needs_contractor && u.project_id ? (_(), n(q, {
+				T.value ? (_(), i("p", vr, C(e.host.t("no_contractor_on_project")), 1)) : S.value?.needs_contractor && u.project_id ? (_(), n(J, {
 					key: 1,
 					modelValue: u.contractor_id,
 					"onUpdate:modelValue": o[2] ||= (e) => u.contractor_id = e,
@@ -2406,7 +2770,7 @@ var Rt = [
 					"options",
 					"error"
 				])) : r("", !0),
-				c(z, {
+				c(B, {
 					modelValue: u.name,
 					"onUpdate:modelValue": o[3] ||= (e) => u.name = e,
 					host: e.host,
@@ -2422,7 +2786,7 @@ var Rt = [
 					"hint",
 					"error"
 				]),
-				c(z, {
+				c(B, {
 					modelValue: u.amount,
 					"onUpdate:modelValue": o[4] ||= (e) => u.amount = e,
 					host: e.host,
@@ -2437,7 +2801,7 @@ var Rt = [
 					"hint",
 					"error"
 				]),
-				c(Bt, {
+				c(Jt, {
 					modelValue: u.file,
 					"onUpdate:modelValue": o[5] ||= (e) => u.file = e,
 					host: e.host,
@@ -2450,7 +2814,7 @@ var Rt = [
 					"label",
 					"error"
 				]),
-				S.value ? (_(), i("p", $n, C(S.value.steps.length ? e.host.t("will_follow", { steps: S.value.steps.map((e) => e.label).join(" → ") }) : e.host.t("will_be_filed")), 1)) : r("", !0)
+				S.value ? (_(), i("p", yr, C(S.value.steps.length ? e.host.t("will_follow", { steps: S.value.steps.map((e) => e.label).join(" → ") }) : e.host.t("will_be_filed")), 1)) : r("", !0)
 			])]),
 			_: 1
 		}, 8, [
@@ -2462,7 +2826,7 @@ var Rt = [
 			"error"
 		]));
 	}
-}, tr = { key: 0 }, nr = ["data-label"], rr = ["data-label"], ir = { key: 2 }, ar = ["data-label"], or = {
+}, xr = { key: 0 }, Sr = ["data-label"], Cr = ["data-label"], wr = { key: 2 }, Tr = ["data-label"], Er = {
 	__name: "DocumentTable",
 	props: {
 		host: {
@@ -2480,48 +2844,48 @@ var Rt = [
 			let l = S("router-link");
 			return _(), i("table", null, [a("thead", null, [a("tr", null, [
 				a("th", null, C(t.host.t("document")), 1),
-				t.withProject ? (_(), i("th", tr, C(t.host.t("project")), 1)) : r("", !0),
+				t.withProject ? (_(), i("th", xr, C(t.host.t("project")), 1)) : r("", !0),
 				a("th", null, C(t.host.t("amount")), 1),
 				a("th", null, C(t.host.t("progress")), 1),
 				a("th", null, C(t.host.t("version")), 1)
 			])]), a("tbody", null, [(_(!0), i(e, null, b(t.documents, (e) => (_(), i("tr", { key: e.id }, [
-				a("td", null, [c(l, { to: `${w(V)}/documents/${e.id}` }, {
+				a("td", null, [c(l, { to: `${w(H)}/documents/${e.id}` }, {
 					default: A(() => [s(C(e.name), 1)]),
 					_: 2
 				}, 1032, ["to"]), a("small", null, C([e.type, e.contractor?.name].filter(Boolean).join(" · ")), 1)]),
 				t.withProject ? (_(), i("td", {
 					key: 0,
 					"data-label": t.host.t("project")
-				}, [c(l, { to: `${w(V)}/projects/${e.project.id}` }, {
+				}, [c(l, { to: `${w(H)}/projects/${e.project.id}` }, {
 					default: A(() => [s(C(e.project.name), 1)]),
 					_: 2
-				}, 1032, ["to"])], 8, nr)) : r("", !0),
-				e.amount === null ? (_(), i("td", ir)) : (_(), i("td", {
+				}, 1032, ["to"])], 8, Sr)) : r("", !0),
+				e.amount === null ? (_(), i("td", wr)) : (_(), i("td", {
 					key: 1,
 					"data-label": t.host.t("amount")
-				}, C(w(Z)(e.amount, e.currency, t.host.t("locale"))), 9, rr)),
-				a("td", null, [c($t, {
+				}, C(w(Q)(e.amount, e.currency, t.host.t("locale"))), 9, Cr)),
+				a("td", null, [c(pn, {
 					host: t.host,
 					document: e
 				}, null, 8, ["host", "document"])]),
-				a("td", { "data-label": t.host.t("version") }, C(e.version), 9, ar)
+				a("td", { "data-label": t.host.t("version") }, C(e.version), 9, Tr)
 			]))), 128))])]);
 		};
 	}
-}, sr = { class: "bpr" }, cr = { class: "bpr-tabs" }, lr = ["aria-pressed", "onClick"], ur = {
+}, Dr = { class: "bpr" }, Or = { class: "bpr-tabs" }, kr = ["aria-pressed", "onClick"], Ar = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, dr = {
+}, jr = {
 	key: 1,
 	class: "bpr-quiet"
-}, fr = {
+}, Mr = {
 	key: 2,
 	class: "bpr-card"
-}, pr = {
+}, Nr = {
 	key: 0,
 	class: "bpr-empty"
-}, mr = ["disabled"], hr = {
+}, Pr = ["disabled"], Fr = {
 	__name: "DocumentsPage",
 	props: { host: {
 		type: Object,
@@ -2537,14 +2901,14 @@ var Rt = [
 			let t = u.value;
 			h.value = !0, g.value = "";
 			try {
-				let { data: n } = await l.host.client.get(`${B}/documents`, { params: {
+				let { data: n } = await l.host.client.get(`${V}/documents`, { params: {
 					view: t,
 					page: e
 				} });
 				if (t !== u.value) return;
 				d.value = e === 1 ? n.documents : [...d.value, ...n.documents], f.value = n.counts, m.value = n.more, p.value = e;
 			} catch (e) {
-				g.value = W(e).general;
+				g.value = G(e).general;
 			} finally {
 				h.value = !1;
 			}
@@ -2570,14 +2934,14 @@ var Rt = [
 						}, C(t.host.t("add_document")), 1)]),
 						_: 1
 					}, 8, ["title", "help"]),
-					a("div", sr, [
-						a("div", cr, [(_(), i(e, null, b(o, (e) => a("button", {
+					a("div", Dr, [
+						a("div", Or, [(_(), i(e, null, b(o, (e) => a("button", {
 							key: e,
 							type: "button",
 							"aria-pressed": e === u.value,
 							onClick: (t) => u.value = e
-						}, [a("strong", null, C(f.value?.[e] ?? "…"), 1), s(C(t.host.t(`views.${e}`)), 1)], 8, lr)), 64))]),
-						g.value ? (_(), i("p", ur, C(t.host.error(g.value)), 1)) : d.value === null ? (_(), i("p", dr, C(t.host.t("loading")), 1)) : (_(), i("div", fr, [d.value.length === 0 ? (_(), i("p", pr, C(t.host.t(`no_document.${u.value}`)), 1)) : (_(), n(or, {
+						}, [a("strong", null, C(f.value?.[e] ?? "…"), 1), s(C(t.host.t(`views.${e}`)), 1)], 8, kr)), 64))]),
+						g.value ? (_(), i("p", Ar, C(t.host.error(g.value)), 1)) : d.value === null ? (_(), i("p", jr, C(t.host.t("loading")), 1)) : (_(), i("div", Mr, [d.value.length === 0 ? (_(), i("p", Nr, C(t.host.t(`no_document.${u.value}`)), 1)) : (_(), n(Er, {
 							key: 1,
 							host: t.host,
 							documents: d.value,
@@ -2589,9 +2953,9 @@ var Rt = [
 							class: "bpr-btn bpr-start",
 							disabled: h.value,
 							onClick: y[2] ||= (e) => x(p.value + 1)
-						}, C(t.host.t("older")), 9, mr)) : r("", !0)
+						}, C(t.host.t("older")), 9, Pr)) : r("", !0)
 					]),
-					v.value ? (_(), n(er, {
+					v.value ? (_(), n(br, {
 						key: 0,
 						host: t.host,
 						onClose: y[3] ||= (e) => v.value = !1,
@@ -2602,7 +2966,7 @@ var Rt = [
 			});
 		};
 	}
-}, gr = { class: "bpr-fields" }, _r = {
+}, Ir = { class: "bpr-fields" }, Lr = {
 	__name: "DocumentTypeForm",
 	props: {
 		host: {
@@ -2623,14 +2987,14 @@ var Rt = [
 		let r = e, i = t, o = v({
 			label: r.type?.label ?? "",
 			from: r.type?.from_contractor ? "contractor" : "office"
-		}), { busy: s, error: l, errors: u, submit: d } = G();
+		}), { busy: s, error: l, errors: u, submit: d } = K();
 		async function f() {
 			await d(() => r.send({
 				label: o.label,
 				from_contractor: o.from === "contractor"
 			})) && i("close");
 		}
-		return (t, r) => (_(), n(I, {
+		return (t, r) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t(e.type ? "edit_type" : "new_type"),
 			"submit-label": e.host.t("save"),
@@ -2639,7 +3003,7 @@ var Rt = [
 			onClose: r[2] ||= (e) => t.$emit("close"),
 			onSubmit: f
 		}, {
-			default: A(() => [a("div", gr, [c(z, {
+			default: A(() => [a("div", Ir, [c(B, {
 				modelValue: o.label,
 				"onUpdate:modelValue": r[0] ||= (e) => o.label = e,
 				host: e.host,
@@ -2654,7 +3018,7 @@ var Rt = [
 				"label",
 				"hint",
 				"error"
-			]), c(q, {
+			]), c(J, {
 				modelValue: o.from,
 				"onUpdate:modelValue": r[1] ||= (e) => o.from = e,
 				host: e.host,
@@ -2683,38 +3047,38 @@ var Rt = [
 			"error"
 		]));
 	}
-}, vr = { class: "bpr" }, yr = { class: "bpr-quiet" }, br = {
+}, Rr = { class: "bpr" }, zr = { class: "bpr-quiet" }, Br = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, xr = {
+}, Vr = {
 	key: 1,
 	class: "bpr-quiet"
-}, Sr = { class: "bpr-card-head" }, Cr = { class: "bpr-tools-inline" }, wr = ["aria-label", "onClick"], Tr = ["aria-label", "onClick"], Er = ["onClick"], Dr = {
+}, Hr = { class: "bpr-card-head" }, Ur = { class: "bpr-tools-inline" }, Wr = ["aria-label", "onClick"], Gr = ["aria-label", "onClick"], Kr = ["onClick"], qr = {
 	key: 0,
 	class: "bpr-empty"
-}, Or = {
+}, Jr = {
 	key: 1,
 	class: "bpr-steps"
-}, kr = {
+}, Yr = {
 	class: "bpr-dot",
 	"aria-hidden": "true"
-}, Ar = { class: "bpr-tools-inline" }, jr = [
+}, Xr = { class: "bpr-tools-inline" }, Zr = [
 	"aria-label",
 	"disabled",
 	"onClick"
-], Mr = ["aria-label", "onClick"], Nr = [
+], Qr = ["aria-label", "onClick"], $r = [
 	"aria-label",
 	"disabled",
 	"onClick"
-], Pr = {
+], ei = {
 	__name: "DocumentTypesPage",
 	props: { host: {
 		type: Object,
 		required: !0
 	} },
 	setup(t) {
-		let o = t, l = `${B}/document-types`, u = y(null), d = y(""), f = y(!1), p = y(""), m = y(null), h = y(-1);
+		let o = t, l = `${V}/document-types`, u = y(null), d = y(""), f = y(!1), p = y(""), m = y(null), h = y(-1);
 		function v(e, t, n = -1) {
 			m.value = t, h.value = n, p.value = e;
 		}
@@ -2740,7 +3104,7 @@ var Rt = [
 			try {
 				await x(e, { steps: t });
 			} catch (e) {
-				o.host.notify("error", o.host.error(W(e).general));
+				o.host.notify("error", o.host.error(G(e).general));
 			} finally {
 				f.value = !1;
 			}
@@ -2752,7 +3116,7 @@ var Rt = [
 			try {
 				u.value = (await o.host.client.get(l)).data.types;
 			} catch (e) {
-				d.value = W(e).general;
+				d.value = G(e).general;
 			}
 		}), (o, l) => {
 			let g = S("router-link"), y = S("BasePageHeader"), k = S("BasePage");
@@ -2760,7 +3124,7 @@ var Rt = [
 				default: A(() => [
 					c(g, {
 						class: "bpr-back",
-						to: `${w(V)}/documents`
+						to: `${w(H)}/documents`
 					}, {
 						default: A(() => [s("← " + C(t.host.t("documents")), 1)]),
 						_: 1
@@ -2776,38 +3140,38 @@ var Rt = [
 						}, C(t.host.t("new_type")), 1)]),
 						_: 1
 					}, 8, ["title", "help"]),
-					a("div", vr, [
-						a("p", yr, C(t.host.t("document_types_help")), 1),
-						d.value ? (_(), i("p", br, C(t.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", xr, C(t.host.t("loading")), 1)) : r("", !0),
+					a("div", Rr, [
+						a("p", zr, C(t.host.t("document_types_help")), 1),
+						d.value ? (_(), i("p", Br, C(t.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", Vr, C(t.host.t("loading")), 1)) : r("", !0),
 						(_(!0), i(e, null, b(u.value ?? [], (n) => (_(), i("section", {
 							key: n.id,
 							class: "bpr-card"
-						}, [a("div", Sr, [a("h2", null, [s(C(n.label), 1), a("small", null, C(t.host.t("comes_from")) + " : " + C(t.host.t(n.from_contractor ? "from_contractor" : "from_office")), 1)]), a("div", Cr, [
+						}, [a("div", Hr, [a("h2", null, [s(C(n.label), 1), a("small", null, C(t.host.t("comes_from")) + " : " + C(t.host.t(n.from_contractor ? "from_contractor" : "from_office")), 1)]), a("div", Ur, [
 							a("button", {
 								type: "button",
 								class: "bpr-link",
 								"aria-label": `${t.host.t("edit")} : ${n.label}`,
 								onClick: (e) => v("type", n)
-							}, C(t.host.t("edit")), 9, wr),
+							}, C(t.host.t("edit")), 9, Wr),
 							a("button", {
 								type: "button",
 								class: "bpr-link",
 								"aria-label": t.host.t("delete", { label: n.label }),
 								onClick: (e) => v("delete", n)
-							}, C(t.host.t("delete_short")), 9, Tr),
+							}, C(t.host.t("delete_short")), 9, Gr),
 							a("button", {
 								type: "button",
 								class: "bpr-btn",
 								onClick: (e) => v("step", n)
-							}, C(t.host.t("add_step")), 9, Er)
-						])]), n.steps.length === 0 ? (_(), i("p", Dr, C(t.host.t("no_step")), 1)) : (_(), i("ol", Or, [(_(!0), i(e, null, b(n.steps, (e, o) => (_(), i("li", { key: o }, [
-							a("span", kr, C(o + 1), 1),
+							}, C(t.host.t("add_step")), 9, Kr)
+						])]), n.steps.length === 0 ? (_(), i("p", qr, C(t.host.t("no_step")), 1)) : (_(), i("ol", Jr, [(_(!0), i(e, null, b(n.steps, (e, o) => (_(), i("li", { key: o }, [
+							a("span", Yr, C(o + 1), 1),
 							a("div", null, [a("strong", null, C(e.label), 1), a("small", null, C([
-								w(Y)(e, t.host.t),
+								w(X)(e, t.host.t),
 								t.host.t(`actions.${e.action}`),
 								e.days && t.host.t("within", { days: e.days })
 							].filter(Boolean).join(" · ")), 1)]),
-							a("div", Ar, [
+							a("div", Xr, [
 								o ? (_(), i("button", {
 									key: 0,
 									type: "button",
@@ -2815,24 +3179,24 @@ var Rt = [
 									"aria-label": `${t.host.t("move_up")} : ${e.label}`,
 									disabled: f.value,
 									onClick: (e) => D(n, E(n.steps, o))
-								}, C(t.host.t("move_up")), 9, jr)) : r("", !0),
+								}, C(t.host.t("move_up")), 9, Zr)) : r("", !0),
 								a("button", {
 									type: "button",
 									class: "bpr-link",
 									"aria-label": `${t.host.t("edit")} : ${e.label}`,
 									onClick: (e) => v("step", n, o)
-								}, C(t.host.t("edit")), 9, Mr),
+								}, C(t.host.t("edit")), 9, Qr),
 								a("button", {
 									type: "button",
 									class: "bpr-link",
 									"aria-label": t.host.t("remove_named", { name: e.label }),
 									disabled: f.value,
 									onClick: (e) => D(n, n.steps.filter((e, t) => t !== o))
-								}, C(t.host.t("remove")), 9, Nr)
+								}, C(t.host.t("remove")), 9, $r)
 							])
 						]))), 128))]))]))), 128))
 					]),
-					p.value === "type" ? (_(), n(_r, {
+					p.value === "type" ? (_(), n(Lr, {
 						key: 0,
 						host: t.host,
 						type: m.value,
@@ -2843,14 +3207,14 @@ var Rt = [
 						"type",
 						"send"
 					])) : r("", !0),
-					p.value === "step" ? (_(), n(pn, {
+					p.value === "step" ? (_(), n(jn, {
 						key: 1,
 						host: t.host,
 						step: m.value.steps[h.value],
 						send: T,
 						onClose: l[2] ||= (e) => p.value = ""
 					}, null, 8, ["host", "step"])) : r("", !0),
-					p.value === "delete" ? (_(), n(K, {
+					p.value === "delete" ? (_(), n(q, {
 						key: 2,
 						host: t.host,
 						title: t.host.t("delete_type"),
@@ -2869,7 +3233,7 @@ var Rt = [
 			});
 		};
 	}
-}, Fr = {
+}, ti = {
 	fr: { building_projects: {
 		locale: "fr-FR",
 		projects: "Projets",
@@ -2907,7 +3271,7 @@ var Rt = [
 		siret_hint: "14 chiffres, facultatif",
 		contacts: "Contacts",
 		contact: "Contact",
-		main_contact: "Contact principal, reçoit les e-mails",
+		main_contact: "Contact principal",
 		add_contact: "Ajouter un contact",
 		remove_contact: "Retirer ce contact",
 		role: "Rôle",
@@ -3035,7 +3399,8 @@ var Rt = [
 		actions: {
 			deposit: "Dépose le document",
 			decision: "Accepte ou refuse",
-			task: "Agit, puis confirme"
+			task: "Agit, puis confirme",
+			handover: "Transmet l’accord à l’entreprise"
 		},
 		channels: {
 			email: "E-mail",
@@ -3092,6 +3457,9 @@ var Rt = [
 		comment_was: "Commentaire : {text}",
 		reason_was: "Raison : {text}",
 		events: {
+			handed_over: "« {step} » : transmis à l’entreprise.",
+			contractor_told: "E-mail envoyé à l’entreprise, à {email}.",
+			contractor_not_told: "E-mail à l’entreprise non parti, à {email}.",
 			notified: "E-mail envoyé au client, à {email} : « {step} ».",
 			notice_failed: "E-mail au client non parti, à {email} : « {step} ».",
 			version: "Version {version} déposée : {file}.",
@@ -3131,6 +3499,101 @@ var Rt = [
 			closed: "Ce client n’a pas accès au portail : il n’a pas été prévenu et ne peut pas répondre.",
 			no_email: "Ce client n’a pas d’adresse e-mail valable : il ne peut ni être prévenu, ni se connecter.",
 			deleted: "Ce client a été supprimé : choisissez un autre client dans le projet, ou changez cette étape."
+		},
+		handover_hint: "L’entreprise lira le nom de cette étape dans son portail. Par exemple : Bon pour accord.",
+		hand_over: "Transmettre à l’entreprise",
+		hand_over_text: "{contractor} sera prévenue par e-mail et lira votre accord dans son portail, pour la version {version} de « {name} ».",
+		hand_over_alone: "{contractor} n’a pas d’accès au portail : transmettez-lui aussi vous-même votre accord pour la version {version} de « {name} ».",
+		hand_over_terms: "Modalités",
+		hand_over_terms_hint: "Facultatif : date de démarrage, acompte… L’entreprise lira ce texte.",
+		ask_and_tell: "Demander et prévenir",
+		message_for: "Message pour {name}",
+		message_read: "L’entreprise lira ce texte dans son portail.",
+		message_from_refusal: "Ce texte reprend le motif du refus. Adaptez-le : l’entreprise le lira.",
+		tell_contractor: "Prévenir {name}",
+		add_for_them: "Déposer à sa place",
+		answers_in_portal: "L’entreprise répond dans son portail.",
+		contractor_told_on: "Entreprise prévenue par e-mail le {date}.",
+		contractor_not_told: "Entreprise pas encore prévenue.",
+		contractor_notice_failed: "L’e-mail à l’entreprise n’est pas parti.",
+		contractor_access: {
+			none: "Cette entreprise n’a pas d’accès au portail : prévenez-la vous-même.",
+			none_handover: "Cette entreprise n’a pas d’accès au portail : transmettez-lui votre accord vous-même.",
+			off_project: "Cette entreprise a été retirée du projet : elle ne peut plus agir sur ce document.",
+			off_project_handover: ""
+		},
+		access_title: "Accès au portail",
+		access_help: "Avec un accès, un contact dépose les devis et factures de l’entreprise et suit leur état. Il voit les projets où elle est rattachée (nom, adresse, lot) et ses propres documents. Jamais les autres entreprises, le nom du client, ni vos commentaires.",
+		access_states: {
+			active: "Actif",
+			invited: "Invité",
+			expired: "Invitation périmée",
+			cut: "Coupé"
+		},
+		last_seen: "dernière connexion le {date}",
+		invited_until: "lien valable jusqu’au {date}",
+		access_needs_email: "Ajoutez une adresse e-mail pour donner l’accès.",
+		access_lost: "Changer cette adresse coupe l’accès au portail : il faudra inviter la nouvelle.",
+		give_access: "Donner l’accès",
+		invite_again: "Renvoyer l’invitation",
+		send_invitation: "Envoyer l’invitation",
+		give_access_text: "{name} recevra une invitation à {email} et choisira son mot de passe. Cette personne verra les projets et les documents de {contractor}, et pourra en déposer.",
+		invitation_sent: "Invitation envoyée.",
+		cut_access: "Couper l’accès",
+		cut_access_text: "{name} sera déconnecté tout de suite et ne pourra plus entrer. Les documents déposés restent.",
+		access_cut: "Accès coupé.",
+		contractors_portal: {
+			menu: "Menu du portail",
+			sign_out: "Se déconnecter",
+			title: "Espace entreprises",
+			password: "Mot de passe",
+			sign_in: "Se connecter",
+			forgot: "Mot de passe oublié ?",
+			no_access: "Pas encore d’accès ? Demandez une invitation à {company}.",
+			forgot_title: "Mot de passe oublié",
+			forgot_help: "Indiquez votre adresse : vous recevrez un lien pour choisir un nouveau mot de passe.",
+			send_link: "Recevoir le lien",
+			link_sent: "Si {email} a un accès, un e-mail vient de partir. Pensez à regarder dans les indésirables.",
+			back_to_sign_in: "Retour à la connexion",
+			go_to_sign_in: "Aller à la connexion",
+			your_access: "Votre accès",
+			choose: "{name}, choisissez le mot de passe de {email}.",
+			password_hint: "12 caractères au moins.",
+			once_more: "Le même, encore une fois",
+			save_and_enter: "Enregistrer et me connecter",
+			help: "Déposez vos devis et vos factures, et suivez leur état.",
+			todo: "À faire par vous ({count})",
+			nothing_todo: "Rien à faire pour le moment",
+			nothing_help: "Un e-mail vous préviendra si {company} attend quelque chose de vous.",
+			see_request: "Voir la demande",
+			your_documents: "Vos documents",
+			your_projects: "Vos projets",
+			your_lot: "Votre lot",
+			state: "État",
+			no_project: "Aucun projet pour le moment. {company} vous y ajoutera.",
+			states: {
+				to_correct: "Nouvelle version demandée",
+				to_answer: "Votre réponse est attendue",
+				to_deposit: "Votre document est attendu",
+				with_office: "Chez {company}",
+				with_customer: "Chez le client",
+				you_accepted: "Vous avez accepté",
+				you_did: "Fait",
+				finished: "Terminé",
+				you_refused: "Vous avez refusé",
+				dropped: "Sans suite"
+			},
+			correct_title: "Une nouvelle version est demandée",
+			deposit_title: "Votre document est attendu",
+			handed_over: "{label}, version {version}, transmis le {date}.",
+			dropped: "Ce document est sans suite.",
+			nothing_here: "Rien à faire de votre côté : un e-mail vous préviendra de la suite. Pour corriger ce fichier, contactez {company}.",
+			added_on: "Déposé le",
+			send: "Déposer",
+			file_hint: "PDF, JPEG ou PNG, {max} Mo au plus.",
+			final: "Une fois déposé, le document ne se modifie plus. {company} est prévenu.",
+			sending: "Envoi en cours…",
+			sent: "Document déposé. {company} est prévenu."
 		},
 		open_portal: "Donner l’accès et prévenir",
 		open_portal_title: "Donner l’accès au portail",
@@ -3172,6 +3635,22 @@ var Rt = [
 			thanks: "Merci, votre réponse est enregistrée. {company} est prévenu."
 		},
 		errors: {
+			bad_sign_in: "Adresse ou mot de passe incorrect.",
+			too_many: "Trop d’essais. Attendez quelques minutes.",
+			too_many_files: "Trop de fichiers déposés aujourd’hui. Réessayez demain.",
+			dead_link: "Ce lien n’est plus valable. Demandez-en un nouveau avec « Mot de passe oublié ? ».",
+			password_short: "12 caractères au moins.",
+			password_long: "Trop long : 72 caractères au plus.",
+			password_simple: "Trop simple : variez les caractères.",
+			password_different: "Les deux mots de passe sont différents.",
+			contractor_archived: "Entreprise archivée : désarchivez-la d’abord.",
+			contact_no_email: "Ce contact n’a pas d’adresse e-mail valable.",
+			already_active: "Ce contact a déjà un accès. Rechargez la page.",
+			email_used: "Cette adresse a déjà un accès, pour un autre contact.",
+			invitation_not_sent: "L’invitation n’est pas partie. Réessayez dans un moment.",
+			contractor_answers: "L’entreprise répond elle-même, dans son portail.",
+			contractor_not_reachable: "Cette entreprise ne peut pas être prévenue par le portail.",
+			office_only: "Seule votre équipe transmet un accord à l’entreprise.",
 			signed_out: "Votre session a expiré : reconnectez-vous.",
 			customer_answers: "Le client répond lui-même, dans son portail.",
 			customer_closed: "Ce client n’a pas accès au portail.",
@@ -3245,7 +3724,7 @@ var Rt = [
 		siret_hint: "14 digits, optional",
 		contacts: "Contacts",
 		contact: "Contact",
-		main_contact: "Main contact, receives e-mails",
+		main_contact: "Main contact",
 		add_contact: "Add a contact",
 		remove_contact: "Remove this contact",
 		role: "Role",
@@ -3373,7 +3852,8 @@ var Rt = [
 		actions: {
 			deposit: "Provides the document",
 			decision: "Accepts or refuses",
-			task: "Acts, then confirms"
+			task: "Acts, then confirms",
+			handover: "Hands the approval to the contractor"
 		},
 		channels: {
 			email: "Email",
@@ -3430,6 +3910,9 @@ var Rt = [
 		comment_was: "Comment: {text}",
 		reason_was: "Reason: {text}",
 		events: {
+			handed_over: "“{step}”: handed over to the contractor.",
+			contractor_told: "Email sent to the contractor, at {email}.",
+			contractor_not_told: "Email to the contractor did not leave, at {email}.",
 			notified: "Email sent to the customer, at {email}: “{step}”.",
 			notice_failed: "Email to the customer did not leave, at {email}: “{step}”.",
 			version: "Version {version} added: {file}.",
@@ -3469,6 +3952,101 @@ var Rt = [
 			closed: "This customer has no access to the portal: they were not told and cannot answer.",
 			no_email: "This customer has no valid email address: they can neither be told nor sign in.",
 			deleted: "This customer was deleted: choose another one in the project, or change this step."
+		},
+		handover_hint: "The contractor reads the name of this step in their portal. For example: Approved to proceed.",
+		hand_over: "Hand over to the contractor",
+		hand_over_text: "{contractor} will be told by email and will read your approval in their portal, for version {version} of “{name}”.",
+		hand_over_alone: "{contractor} has no access to the portal: also send them your approval yourself, for version {version} of “{name}”.",
+		hand_over_terms: "Terms",
+		hand_over_terms_hint: "Optional: start date, deposit… The contractor will read this text.",
+		ask_and_tell: "Ask and tell them",
+		message_for: "Message for {name}",
+		message_read: "The contractor will read this text in their portal.",
+		message_from_refusal: "This text repeats the reason for the refusal. Adapt it: the contractor will read it.",
+		tell_contractor: "Tell {name}",
+		add_for_them: "Add it for them",
+		answers_in_portal: "The contractor answers in their portal.",
+		contractor_told_on: "Contractor told by email on {date}.",
+		contractor_not_told: "The contractor has not been told yet.",
+		contractor_notice_failed: "The email to the contractor did not leave.",
+		contractor_access: {
+			none: "This contractor has no access to the portal: tell them yourself.",
+			none_handover: "This contractor has no access to the portal: send them your approval yourself.",
+			off_project: "This contractor was removed from the project: they can no longer act on this document.",
+			off_project_handover: ""
+		},
+		access_title: "Portal access",
+		access_help: "With an access, a contact sends the contractor’s quotes and invoices and follows them. They see the projects the contractor works on (name, address, work package) and their own documents. Never the other contractors, the customer’s name, nor your comments.",
+		access_states: {
+			active: "Active",
+			invited: "Invited",
+			expired: "Invitation expired",
+			cut: "Cut"
+		},
+		last_seen: "last sign-in on {date}",
+		invited_until: "link valid until {date}",
+		access_needs_email: "Add an email address to give access.",
+		access_lost: "Changing this address cuts the portal access: the new one will need an invitation.",
+		give_access: "Give access",
+		invite_again: "Send the invitation again",
+		send_invitation: "Send the invitation",
+		give_access_text: "{name} will receive an invitation at {email} and will choose a password. They will see the projects and documents of {contractor}, and will be able to add some.",
+		invitation_sent: "Invitation sent.",
+		cut_access: "Cut the access",
+		cut_access_text: "{name} will be signed out at once and will no longer be able to enter. The documents they added stay.",
+		access_cut: "Access cut.",
+		contractors_portal: {
+			menu: "Portal menu",
+			sign_out: "Sign out",
+			title: "Contractors’ portal",
+			password: "Password",
+			sign_in: "Sign in",
+			forgot: "Forgot your password?",
+			no_access: "No access yet? Ask {company} for an invitation.",
+			forgot_title: "Forgotten password",
+			forgot_help: "Enter your address: you will receive a link to choose a new password.",
+			send_link: "Send me the link",
+			link_sent: "If {email} has an access, an email has just left. Remember to check your spam folder.",
+			back_to_sign_in: "Back to sign in",
+			go_to_sign_in: "Go to sign in",
+			your_access: "Your access",
+			choose: "{name}, choose the password for {email}.",
+			password_hint: "At least 12 characters.",
+			once_more: "The same, once more",
+			save_and_enter: "Save and sign in",
+			help: "Send your quotes and invoices, and follow them.",
+			todo: "For you to do ({count})",
+			nothing_todo: "Nothing to do for now",
+			nothing_help: "An email will tell you if {company} needs something from you.",
+			see_request: "See the request",
+			your_documents: "Your documents",
+			your_projects: "Your projects",
+			your_lot: "Your work package",
+			state: "Status",
+			no_project: "No project yet. {company} will add you to one.",
+			states: {
+				to_correct: "New version requested",
+				to_answer: "Your answer is awaited",
+				to_deposit: "Your document is awaited",
+				with_office: "With {company}",
+				with_customer: "With the customer",
+				you_accepted: "You accepted",
+				you_did: "Done",
+				finished: "Finished",
+				you_refused: "You refused",
+				dropped: "Closed"
+			},
+			correct_title: "A new version is requested",
+			deposit_title: "Your document is awaited",
+			handed_over: "{label}, version {version}, sent on {date}.",
+			dropped: "This document goes no further.",
+			nothing_here: "Nothing for you to do: an email will tell you what comes next. To correct this file, contact {company}.",
+			added_on: "Added on",
+			send: "Send",
+			file_hint: "PDF, JPEG or PNG, up to {max} MB.",
+			final: "Once sent, the document can no longer change. {company} will be told.",
+			sending: "Sending…",
+			sent: "Document sent. {company} has been told."
 		},
 		open_portal: "Give access and tell them",
 		open_portal_title: "Give access to the portal",
@@ -3510,6 +4088,22 @@ var Rt = [
 			thanks: "Thank you, your answer is recorded. {company} has been told."
 		},
 		errors: {
+			bad_sign_in: "Wrong address or password.",
+			too_many: "Too many attempts. Wait a few minutes.",
+			too_many_files: "Too many files sent today. Try again tomorrow.",
+			dead_link: "This link is no longer valid. Ask for another with “Forgot your password?”.",
+			password_short: "At least 12 characters.",
+			password_long: "Too long: 72 characters at most.",
+			password_simple: "Too simple: use more different characters.",
+			password_different: "The two passwords are different.",
+			contractor_archived: "Archived contractor: restore them first.",
+			contact_no_email: "This contact has no valid email address.",
+			already_active: "This contact already has an access. Reload the page.",
+			email_used: "This address already has an access, for another contact.",
+			invitation_not_sent: "The invitation did not leave. Try again in a moment.",
+			contractor_answers: "The contractor answers in their portal.",
+			contractor_not_reachable: "This contractor cannot be told through the portal.",
+			office_only: "Only your team hands an approval to the contractor.",
 			signed_out: "Your session has expired: sign in again.",
 			customer_answers: "The customer answers in their portal.",
 			customer_closed: "This customer has no access to the portal.",
@@ -3546,8 +4140,8 @@ var Rt = [
 			network: "The action failed. Please try again."
 		}
 	} }
-}, Ir = /^\/[^/]+\/customer\/documents(\/\d+)?\/?$/;
-function Lr(e, t, n, r = window.location.pathname) {
+}, ni = /^\/[^/]+\/customer\/documents(\/\d+)?\/?$/;
+function ri(e, t, n, r = window.location.pathname) {
 	let i = e.getRoutes().find((e) => e.name === "customer-portal.dashboard");
 	if (!i) return !1;
 	let a = e.resolve({
@@ -3565,7 +4159,7 @@ function Lr(e, t, n, r = window.location.pathname) {
 			props: !0
 		}))
 	});
-	let o = Ir.test(r) ? r : null;
+	let o = ni.test(r) ? r : null;
 	return e.afterEach((n, r) => {
 		if (String(n.name).startsWith(`${t}.portal.`) && (o = null), o && n.name === "customer-portal.dashboard" && r.name === "customer-portal.login") {
 			let t = o;
@@ -3574,15 +4168,15 @@ function Lr(e, t, n, r = window.location.pathname) {
 	}), !0;
 }
 // Modules/BuildingProjects/resources/js/PortalAnswerDialog.vue
-var Rr = { class: "bpr-fields" }, zr = {
+var ii = { class: "bpr-fields" }, ai = {
 	key: 0,
 	class: "bpr-wide"
-}, Br = { class: "bpr-check" }, Vr = ["aria-invalid", "aria-describedby"], Hr = {
+}, oi = { class: "bpr-check" }, si = ["aria-invalid", "aria-describedby"], ci = {
 	key: 0,
 	id: "bpr-unread",
 	class: "bpr-error",
 	role: "alert"
-}, Ur = { class: "bpr-quiet" }, Wr = {
+}, li = { class: "bpr-quiet" }, ui = {
 	__name: "PortalAnswerDialog",
 	props: {
 		host: {
@@ -3605,7 +4199,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 	},
 	emits: ["close", "saved"],
 	setup(e, { emit: t }) {
-		let o = e, l = t, u = o.document.pending.action === "task", d = y(!1), f = y(!1), p = y(""), { busy: m, error: h, errors: g, submit: v } = G();
+		let o = e, l = t, u = o.document.pending.action === "task", d = y(!1), f = y(!1), p = y(""), { busy: m, error: h, errors: g, submit: v } = K();
 		async function b() {
 			if (f.value = !o.refusing && !u && !d.value, f.value) return;
 			let { step: e, version: t } = o.document.pending, n;
@@ -3617,7 +4211,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 				}));
 			}) && l("saved", n);
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t(e.refusing ? "portal.refuse_title" : u ? "portal.confirm_title" : "portal.accept_title"),
 			"submit-label": e.host.t(e.refusing ? "refuse" : u ? "done" : "accept"),
@@ -3627,13 +4221,13 @@ var Rr = { class: "bpr-fields" }, zr = {
 			onSubmit: b
 		}, {
 			default: A(() => [
-				a("p", null, [a("strong", null, C(e.document.name), 1), s(", " + C([e.host.t("version_number", { number: e.document.pending.version }).toLowerCase(), w(Z)(e.document.amount, e.document.currency, e.host.t("locale"))].filter(Boolean).join(", ")), 1)]),
-				a("div", Rr, [!e.refusing && !u ? (_(), i("div", zr, [a("label", Br, [j(a("input", {
+				a("p", null, [a("strong", null, C(e.document.name), 1), s(", " + C([e.host.t("version_number", { number: e.document.pending.version }).toLowerCase(), w(Q)(e.document.amount, e.document.currency, e.host.t("locale"))].filter(Boolean).join(", ")), 1)]),
+				a("div", ii, [!e.refusing && !u ? (_(), i("div", ai, [a("label", oi, [j(a("input", {
 					"onUpdate:modelValue": o[0] ||= (e) => d.value = e,
 					type: "checkbox",
 					"aria-invalid": f.value ? "true" : void 0,
 					"aria-describedby": f.value ? "bpr-unread" : void 0
-				}, null, 8, Vr), [[T, d.value]]), s(C(e.host.t("portal.i_accept")), 1)]), f.value ? (_(), i("p", Hr, C(e.host.t("portal.tick_first")), 1)) : r("", !0)])) : r("", !0), c(z, {
+				}, null, 8, si), [[T, d.value]]), s(C(e.host.t("portal.i_accept")), 1)]), f.value ? (_(), i("p", ci, C(e.host.t("portal.tick_first")), 1)) : r("", !0)])) : r("", !0), c(B, {
 					modelValue: p.value,
 					"onUpdate:modelValue": o[1] ||= (e) => p.value = e,
 					host: e.host,
@@ -3651,7 +4245,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 					"error",
 					"required"
 				])]),
-				a("p", Ur, C(e.host.t("portal.what_is_kept", { company: e.office })), 1)
+				a("p", li, C(e.host.t("portal.what_is_kept", { company: e.office })), 1)
 			]),
 			_: 1
 		}, 8, [
@@ -3662,20 +4256,20 @@ var Rr = { class: "bpr-fields" }, zr = {
 			"error"
 		]));
 	}
-}, Gr = {
+}, di = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, Kr = {
+}, fi = {
 	key: 1,
 	class: "bpr-quiet"
-}, qr = { class: "bpr" }, Jr = {
+}, pi = { class: "bpr" }, mi = {
 	key: 0,
 	class: "bpr-notice bpr-blue"
-}, Yr = { class: "bpr-pills" }, Xr = { key: 0 }, Zr = {
+}, hi = { class: "bpr-pills" }, gi = { key: 0 }, _i = {
 	key: 1,
 	class: "bpr-comment"
-}, Qr = { key: 2 }, $r = { class: "bpr-two" }, ei = { class: "bpr-card bpr-pad" }, ti = { class: "bpr-card bpr-pad" }, ni = { class: "bpr-pills" }, ri = ["aria-pressed", "onClick"], ii = {
+}, vi = { key: 2 }, yi = { class: "bpr-two" }, bi = { class: "bpr-card bpr-pad" }, xi = { class: "bpr-card bpr-pad" }, Si = { class: "bpr-pills" }, Ci = ["aria-pressed", "onClick"], wi = {
 	__name: "PortalDocumentPage",
 	props: {
 		host: {
@@ -3692,7 +4286,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 		}
 	},
 	setup(o) {
-		let l = o, u = `${oe(l.company)}/${l.id}`, d = l.host.t("locale"), f = y(null), m = y(""), h = y(""), v = y(""), x = y(null), T = t(() => f.value.pending?.action === "task"), E = t(() => f.value.versions.find((e) => e.number === x.value) ?? f.value.versions[0]), D = t(() => (f.value.pending ? f.value.answers.filter((e) => e.state === "refused") : f.value.answers).slice(0, 1));
+		let l = o, u = `${ae(l.company)}/${l.id}`, d = l.host.t("locale"), f = y(null), m = y(""), h = y(""), v = y(""), x = y(null), T = t(() => f.value.pending?.action === "task"), E = t(() => f.value.versions.find((e) => e.number === x.value) ?? f.value.versions[0]), D = t(() => (f.value.pending ? f.value.answers.filter((e) => e.state === "refused") : f.value.answers).slice(0, 1));
 		function O(e) {
 			f.value = e.document, m.value = e.company, x.value = null;
 		}
@@ -3700,7 +4294,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 			try {
 				O((await l.host.client.get(u)).data);
 			} catch (e) {
-				h.value = W(e).general;
+				h.value = G(e).general;
 			}
 		}
 		function j(e) {
@@ -3718,13 +4312,13 @@ var Rr = { class: "bpr-fields" }, zr = {
 				}, {
 					default: A(() => [s("← " + C(o.host.t("documents")), 1)]),
 					_: 1
-				}, 8, ["to"]), h.value ? (_(), i("p", Gr, C(o.host.error(h.value)), 1)) : f.value ? (_(), i(e, { key: 2 }, [
+				}, 8, ["to"]), h.value ? (_(), i("p", di, C(o.host.error(h.value)), 1)) : f.value ? (_(), i(e, { key: 2 }, [
 					c(y, { title: f.value.name }, null, 8, ["title"]),
-					a("div", qr, [
-						f.value.pending ? (_(), i("section", Jr, [
+					a("div", pi, [
+						f.value.pending ? (_(), i("section", mi, [
 							a("h2", null, C(o.host.t("portal.your_answer_awaited")), 1),
 							a("p", null, C(o.host.t(T.value ? "portal.how_to_confirm" : "portal.how_to_answer", { company: m.value })), 1),
-							a("div", Yr, [a("button", {
+							a("div", hi, [a("button", {
 								type: "button",
 								class: "bpr-btn bpr-primary",
 								onClick: l[0] ||= (e) => v.value = "accept"
@@ -3737,21 +4331,21 @@ var Rr = { class: "bpr-fields" }, zr = {
 						])) : r("", !0),
 						(_(!0), i(e, null, b(D.value, (e) => (_(), i("div", {
 							key: e.id,
-							class: p(["bpr-notice", `bpr-${w(X)(e).tone}`])
+							class: p(["bpr-notice", `bpr-${w(Z)(e).tone}`])
 						}, [
-							a("p", null, [a("strong", null, C(o.host.t(`portal.you_${w(X)(e).key}`, {
+							a("p", null, [a("strong", null, C(o.host.t(`portal.you_${w(Z)(e).key}`, {
 								version: e.version,
-								date: w(U)(e.at, w(d))
+								date: w(W)(e.at, w(d))
 							})), 1)]),
-							e.own ? r("", !0) : (_(), i("p", Xr, C(o.host.t("portal.recorded_by_office", { company: m.value })), 1)),
-							e.comment ? (_(), i("p", Zr, C(e.comment), 1)) : r("", !0),
-							e.state === "refused" && !f.value.pending ? (_(), i("p", Qr, C(o.host.t("portal.after_refusal", { company: m.value })), 1)) : r("", !0)
+							e.own ? r("", !0) : (_(), i("p", gi, C(o.host.t("portal.recorded_by_office", { company: m.value })), 1)),
+							e.comment ? (_(), i("p", _i, C(e.comment), 1)) : r("", !0),
+							e.state === "refused" && !f.value.pending ? (_(), i("p", vi, C(o.host.t("portal.after_refusal", { company: m.value })), 1)) : r("", !0)
 						], 2))), 128)),
-						a("div", $r, [a("section", ei, [a("h2", null, C(o.host.t("version_number", { number: E.value.number })), 1), c(un, {
+						a("div", yi, [a("section", bi, [a("h2", null, C(o.host.t("version_number", { number: E.value.number })), 1), c(Cn, {
 							host: o.host,
 							base: u,
 							version: E.value
-						}, null, 8, ["host", "version"])]), a("section", ti, [
+						}, null, 8, ["host", "version"])]), a("section", xi, [
 							a("h2", null, C(o.host.t("portal.about")), 1),
 							a("dl", null, [
 								a("dt", null, C(o.host.t("project")), 1),
@@ -3759,20 +4353,20 @@ var Rr = { class: "bpr-fields" }, zr = {
 								a("dt", null, C(o.host.t("type")), 1),
 								a("dd", null, C(f.value.type), 1),
 								f.value.contractor ? (_(), i(e, { key: 0 }, [a("dt", null, C(o.host.t("contractor")), 1), a("dd", null, C(f.value.contractor), 1)], 64)) : r("", !0),
-								E.value.amount === null ? r("", !0) : (_(), i(e, { key: 1 }, [a("dt", null, C(o.host.t("amount")), 1), a("dd", null, C(w(Z)(E.value.amount, f.value.currency, w(d))), 1)], 64)),
-								f.value.pending ? (_(), i(e, { key: 2 }, [a("dt", null, C(o.host.t("portal.handed_over_on")), 1), a("dd", null, C(w(H)(f.value.pending.since, w(d))), 1)], 64)) : r("", !0),
-								f.value.pending?.due_on ? (_(), i(e, { key: 3 }, [a("dt", null, C(o.host.t("portal.answer_before")), 1), a("dd", null, C(w(H)(f.value.pending.due_on, w(d))), 1)], 64)) : r("", !0)
+								E.value.amount === null ? r("", !0) : (_(), i(e, { key: 1 }, [a("dt", null, C(o.host.t("amount")), 1), a("dd", null, C(w(Q)(E.value.amount, f.value.currency, w(d))), 1)], 64)),
+								f.value.pending ? (_(), i(e, { key: 2 }, [a("dt", null, C(o.host.t("portal.handed_over_on")), 1), a("dd", null, C(w(U)(f.value.pending.since, w(d))), 1)], 64)) : r("", !0),
+								f.value.pending?.due_on ? (_(), i(e, { key: 3 }, [a("dt", null, C(o.host.t("portal.answer_before")), 1), a("dd", null, C(w(U)(f.value.pending.due_on, w(d))), 1)], 64)) : r("", !0)
 							]),
-							f.value.versions.length > 1 ? (_(), i(e, { key: 0 }, [a("h3", null, C(o.host.t("versions")), 1), a("div", ni, [(_(!0), i(e, null, b(f.value.versions, (e) => (_(), i("button", {
+							f.value.versions.length > 1 ? (_(), i(e, { key: 0 }, [a("h3", null, C(o.host.t("versions")), 1), a("div", Si, [(_(!0), i(e, null, b(f.value.versions, (e) => (_(), i("button", {
 								key: e.number,
 								type: "button",
 								class: "bpr-link",
 								"aria-pressed": e.number === E.value.number,
 								onClick: (t) => x.value = e.number
-							}, C(o.host.t("version_number", { number: e.number })), 9, ri))), 128))])], 64)) : r("", !0)
+							}, C(o.host.t("version_number", { number: e.number })), 9, Ci))), 128))])], 64)) : r("", !0)
 						])])
 					]),
-					v.value ? (_(), n(Wr, {
+					v.value ? (_(), n(ui, {
 						key: 0,
 						host: o.host,
 						document: f.value,
@@ -3787,25 +4381,25 @@ var Rr = { class: "bpr-fields" }, zr = {
 						"office",
 						"refusing"
 					])) : r("", !0)
-				], 64)) : (_(), i("p", Kr, C(o.host.t("loading")), 1))]),
+				], 64)) : (_(), i("p", fi, C(o.host.t("loading")), 1))]),
 				_: 1
 			});
 		};
 	}
-}, ai = {
+}, Ti = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, oi = {
+}, Ei = {
 	key: 1,
 	class: "bpr-quiet"
-}, si = {
+}, Di = {
 	key: 2,
 	class: "bpr"
-}, ci = {
+}, Oi = {
 	key: 0,
 	class: "bpr-card bpr-pad bpr-quiet"
-}, li = { class: "bpr-card" }, ui = ["data-label"], di = ["data-label"], fi = { key: 1 }, pi = {
+}, ki = { class: "bpr-card" }, Ai = ["data-label"], ji = ["data-label"], Mi = { key: 1 }, Ni = {
 	__name: "PortalDocumentsPage",
 	props: {
 		host: {
@@ -3821,16 +4415,16 @@ var Rr = { class: "bpr-fields" }, zr = {
 		let l = o, u = `/${l.company}/customer/documents`, d = l.host.t("locale"), f = y(null), m = y(""), h = t(() => f.value.filter((e) => e.pending)), v = t(() => f.value.filter((e) => !e.pending && e.answer));
 		return g(async () => {
 			try {
-				f.value = (await l.host.client.get(oe(l.company))).data.documents;
+				f.value = (await l.host.client.get(ae(l.company))).data.documents;
 			} catch (e) {
-				m.value = W(e).general;
+				m.value = G(e).general;
 			}
 		}), (t, l) => {
 			let g = S("BasePageHeader"), y = S("router-link"), x = S("BasePage");
 			return _(), n(x, null, {
-				default: A(() => [c(g, { title: o.host.t("documents") }, null, 8, ["title"]), m.value ? (_(), i("p", ai, C(o.host.error(m.value)), 1)) : f.value ? (_(), i("div", si, [
+				default: A(() => [c(g, { title: o.host.t("documents") }, null, 8, ["title"]), m.value ? (_(), i("p", Ti, C(o.host.error(m.value)), 1)) : f.value ? (_(), i("div", Di, [
 					a("h2", null, C(h.value.length ? o.host.t("portal.awaited_count", { count: h.value.length }) : o.host.t("portal.nothing_awaited")), 1),
-					h.value.length ? r("", !0) : (_(), i("p", ci, C(o.host.t("portal.nothing_help")), 1)),
+					h.value.length ? r("", !0) : (_(), i("p", Oi, C(o.host.t("portal.nothing_help")), 1)),
 					(_(!0), i(e, null, b(h.value, (t) => (_(), i("article", {
 						key: t.id,
 						class: "bpr-card bpr-pad bpr-awaited"
@@ -3839,9 +4433,9 @@ var Rr = { class: "bpr-fields" }, zr = {
 						a("p", null, C([
 							t.type,
 							t.contractor,
-							w(Z)(t.amount, t.currency, w(d))
+							w(Q)(t.amount, t.currency, w(d))
 						].filter(Boolean).join(" · ")), 1),
-						a("p", null, [s(C(t.project) + " · " + C(o.host.t("portal.handed_over", { date: w(H)(t.pending.since, w(d)) })), 1), t.pending.due_on ? (_(), i(e, { key: 0 }, [s(" · " + C(o.host.t("portal.answer_by", { date: w(H)(t.pending.due_on, w(d)) })), 1)], 64)) : r("", !0)])
+						a("p", null, [s(C(t.project) + " · " + C(o.host.t("portal.handed_over", { date: w(U)(t.pending.since, w(d)) })), 1), t.pending.due_on ? (_(), i(e, { key: 0 }, [s(" · " + C(o.host.t("portal.answer_by", { date: w(U)(t.pending.due_on, w(d)) })), 1)], 64)) : r("", !0)])
 					]), c(y, {
 						class: "bpr-btn bpr-primary",
 						to: `${u}/${t.id}`,
@@ -3850,7 +4444,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 						default: A(() => [s(C(o.host.t("portal.read_and_answer")), 1)]),
 						_: 1
 					}, 8, ["to", "aria-label"])]))), 128)),
-					v.value.length ? (_(), i(e, { key: 1 }, [a("h2", null, C(o.host.t("portal.your_answers")), 1), a("section", li, [a("table", null, [a("thead", null, [a("tr", null, [
+					v.value.length ? (_(), i(e, { key: 1 }, [a("h2", null, C(o.host.t("portal.your_answers")), 1), a("section", ki, [a("table", null, [a("thead", null, [a("tr", null, [
 						a("th", null, C(o.host.t("document")), 1),
 						a("th", null, C(o.host.t("project")), 1),
 						a("th", null, C(o.host.t("amount")), 1),
@@ -3860,22 +4454,22 @@ var Rr = { class: "bpr-fields" }, zr = {
 							default: A(() => [s(C(e.name), 1)]),
 							_: 2
 						}, 1032, ["to"]), a("small", null, C([e.type, e.contractor].filter(Boolean).join(" · ")), 1)]),
-						a("td", { "data-label": o.host.t("project") }, C(e.project), 9, ui),
-						e.amount === null ? (_(), i("td", fi)) : (_(), i("td", {
+						a("td", { "data-label": o.host.t("project") }, C(e.project), 9, Ai),
+						e.amount === null ? (_(), i("td", Mi)) : (_(), i("td", {
 							key: 0,
 							"data-label": o.host.t("amount")
-						}, C(w(Z)(e.amount, e.currency, w(d))), 9, di)),
-						a("td", null, [a("span", { class: p(["bpr-pill", `bpr-${w(X)(e.answer).tone}`]) }, C(o.host.t(w(X)(e.answer).text)), 3), a("small", null, C(w(U)(e.answer.at, w(d))), 1)])
+						}, C(w(Q)(e.amount, e.currency, w(d))), 9, ji)),
+						a("td", null, [a("span", { class: p(["bpr-pill", `bpr-${w(Z)(e.answer).tone}`]) }, C(o.host.t(w(Z)(e.answer).text)), 3), a("small", null, C(w(W)(e.answer.at, w(d))), 1)])
 					]))), 128))])])])], 64)) : r("", !0)
-				])) : (_(), i("p", oi, C(o.host.t("loading")), 1))]),
+				])) : (_(), i("p", Ei, C(o.host.t("loading")), 1))]),
 				_: 1
 			});
 		};
 	}
-}, mi = {
+}, Pi = {
 	key: 0,
 	class: "bpr-notice bpr-amber"
-}, hi = { class: "bpr-fields" }, gi = {
+}, Fi = { class: "bpr-fields" }, Ii = {
 	__name: "LotForm",
 	props: {
 		host: {
@@ -3898,23 +4492,23 @@ var Rr = { class: "bpr-fields" }, zr = {
 		})));
 		g(async () => {
 			try {
-				d.value = (await s.host.client.get(`${B}/contractors`)).data.contractors;
+				d.value = (await s.host.client.get(`${V}/contractors`)).data.contractors;
 			} catch (e) {
-				p.value = W(e).general;
+				p.value = G(e).general;
 			}
 		});
 		async function b() {
 			f.value = !0, p.value = "", m.value = {};
 			try {
-				let { data: e } = await s.host.client.post(`${B}/projects/${s.projectId}/lots`, u);
+				let { data: e } = await s.host.client.post(`${V}/projects/${s.projectId}/lots`, u);
 				s.host.notify("success", s.host.t("saved")), l("saved", e.project);
 			} catch (e) {
-				({fields: m.value, general: p.value} = W(e));
+				({fields: m.value, general: p.value} = G(e));
 			} finally {
 				f.value = !1;
 			}
 		}
-		return (t, o) => (_(), n(I, {
+		return (t, o) => (_(), n(R, {
 			host: e.host,
 			title: e.host.t("add_contractor"),
 			"submit-label": e.host.t("add"),
@@ -3924,7 +4518,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 			onClose: o[2] ||= (e) => t.$emit("close"),
 			onSubmit: b
 		}, {
-			default: A(() => [d.value?.length === 0 ? (_(), i("p", mi, C(e.host.t("no_contractor")), 1)) : r("", !0), a("div", hi, [c(q, {
+			default: A(() => [d.value?.length === 0 ? (_(), i("p", Pi, C(e.host.t("no_contractor")), 1)) : r("", !0), a("div", Fi, [c(J, {
 				modelValue: u.contractor_id,
 				"onUpdate:modelValue": o[0] ||= (e) => u.contractor_id = e,
 				host: e.host,
@@ -3939,7 +4533,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 				"label",
 				"options",
 				"error"
-			]), c(z, {
+			]), c(B, {
 				modelValue: u.label,
 				"onUpdate:modelValue": o[1] ||= (e) => u.label = e,
 				host: e.host,
@@ -3965,17 +4559,17 @@ var Rr = { class: "bpr-fields" }, zr = {
 			"error"
 		]));
 	}
-}, _i = { class: "bpr-card" }, vi = { class: "bpr-card-head" }, yi = {
+}, Li = { class: "bpr-card" }, Ri = { class: "bpr-card-head" }, zi = {
 	key: 0,
 	class: "bpr-empty",
 	role: "alert"
-}, bi = {
+}, Bi = {
 	key: 1,
 	class: "bpr-empty"
-}, xi = {
+}, Vi = {
 	key: 2,
 	class: "bpr-empty"
-}, Si = {
+}, Hi = {
 	__name: "ProjectDocuments",
 	props: {
 		host: {
@@ -3991,23 +4585,23 @@ var Rr = { class: "bpr-fields" }, zr = {
 		let t = e, o = y(null), s = y(""), c = y(!1);
 		return g(async () => {
 			try {
-				o.value = (await t.host.client.get(`${B}/documents`, { params: { project_id: t.project.id } })).data.documents;
+				o.value = (await t.host.client.get(`${V}/documents`, { params: { project_id: t.project.id } })).data.documents;
 			} catch (e) {
-				s.value = W(e).general;
+				s.value = G(e).general;
 			}
-		}), (t, l) => (_(), i("section", _i, [
-			a("div", vi, [a("h2", null, C(e.host.t("documents")), 1), e.project.archived ? r("", !0) : (_(), i("button", {
+		}), (t, l) => (_(), i("section", Li, [
+			a("div", Ri, [a("h2", null, C(e.host.t("documents")), 1), e.project.archived ? r("", !0) : (_(), i("button", {
 				key: 0,
 				type: "button",
 				class: "bpr-btn",
 				onClick: l[0] ||= (e) => c.value = !0
 			}, C(e.host.t("add_document")), 1))]),
-			s.value ? (_(), i("p", yi, C(e.host.error(s.value)), 1)) : o.value === null ? (_(), i("p", bi, C(e.host.t("loading")), 1)) : o.value.length === 0 ? (_(), i("p", xi, C(e.host.t("no_document.project")), 1)) : (_(), n(or, {
+			s.value ? (_(), i("p", zi, C(e.host.error(s.value)), 1)) : o.value === null ? (_(), i("p", Bi, C(e.host.t("loading")), 1)) : o.value.length === 0 ? (_(), i("p", Vi, C(e.host.t("no_document.project")), 1)) : (_(), n(Er, {
 				key: 3,
 				host: e.host,
 				documents: o.value
 			}, null, 8, ["host", "documents"])),
-			c.value ? (_(), n(er, {
+			c.value ? (_(), n(br, {
 				key: 4,
 				host: e.host,
 				project: e.project,
@@ -4016,23 +4610,23 @@ var Rr = { class: "bpr-fields" }, zr = {
 			}, null, 8, ["host", "project"])) : r("", !0)
 		]));
 	}
-}, Ci = {
+}, Ui = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, wi = {
+}, Wi = {
 	key: 1,
 	class: "bpr-quiet"
-}, Ti = { class: "bpr-pills" }, Ei = {
+}, Gi = { class: "bpr-pills" }, Ki = {
 	key: 0,
 	class: "bpr-pill bpr-grey"
-}, Di = { class: "bpr" }, Oi = {
+}, qi = { class: "bpr" }, Ji = {
 	key: 0,
 	class: "bpr-notice bpr-red"
-}, ki = { class: "bpr-two" }, Ai = { class: "bpr-card" }, ji = { class: "bpr-card-head" }, Mi = {
+}, Yi = { class: "bpr-two" }, Xi = { class: "bpr-card" }, Zi = { class: "bpr-card-head" }, Qi = {
 	key: 0,
 	class: "bpr-empty"
-}, Ni = { key: 1 }, Pi = { key: 0 }, Fi = { class: "bpr-hidden" }, Ii = ["data-label"], Li = { key: 0 }, Ri = ["aria-label", "onClick"], zi = { class: "bpr-card bpr-pad" }, Bi = {
+}, $i = { key: 1 }, ea = { key: 0 }, ta = { class: "bpr-hidden" }, na = ["data-label"], ra = { key: 0 }, ia = ["aria-label", "onClick"], aa = { class: "bpr-card bpr-pad" }, oa = {
 	__name: "ProjectPage",
 	props: {
 		host: {
@@ -4045,12 +4639,12 @@ var Rr = { class: "bpr-fields" }, zr = {
 		}
 	},
 	setup(o) {
-		let l = o, u = y(null), d = y(""), f = y(!1), p = y(!1), m = y(null), h = y(!1), v = `${B}/projects/${l.id}`, x = t(() => [...new Set(u.value.lots.filter((e) => e.contractor.insurance_status === "expired").map((e) => e.contractor.name))].join(", "));
+		let l = o, u = y(null), d = y(""), f = y(!1), p = y(!1), m = y(null), h = y(!1), v = `${V}/projects/${l.id}`, x = t(() => [...new Set(u.value.lots.filter((e) => e.contractor.insurance_status === "expired").map((e) => e.contractor.name))].join(", "));
 		g(async () => {
 			try {
 				u.value = (await l.host.client.get(v)).data.project;
 			} catch (e) {
-				d.value = W(e).general;
+				d.value = G(e).general;
 			}
 		});
 		async function T() {
@@ -4063,7 +4657,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 			try {
 				await l.host.client.post(`${v}/restore`), u.value.archived = !1, l.host.notify("success", l.host.t("done_restored"));
 			} catch (e) {
-				l.host.notify("error", l.host.error(W(e).general));
+				l.host.notify("error", l.host.error(G(e).general));
 			}
 		}
 		return (t, l) => {
@@ -4071,11 +4665,11 @@ var Rr = { class: "bpr-fields" }, zr = {
 			return _(), n(y, null, {
 				default: A(() => [c(g, {
 					class: "bpr-back",
-					to: `${w(V)}/projects`
+					to: `${w(H)}/projects`
 				}, {
 					default: A(() => [s("← " + C(o.host.t("back_projects")), 1)]),
 					_: 1
-				}, 8, ["to"]), d.value ? (_(), i("p", Ci, C(o.host.error(d.value)), 1)) : u.value ? (_(), i(e, { key: 2 }, [
+				}, 8, ["to"]), d.value ? (_(), i("p", Ui, C(o.host.error(d.value)), 1)) : u.value ? (_(), i(e, { key: 2 }, [
 					c(v, { title: u.value.name }, {
 						actions: A(() => [u.value.archived ? (_(), i("button", {
 							key: 0,
@@ -4091,43 +4685,43 @@ var Rr = { class: "bpr-fields" }, zr = {
 							class: "bpr-btn bpr-primary",
 							onClick: l[1] ||= (e) => f.value = !0
 						}, C(o.host.t("edit")), 1)], 64))]),
-						default: A(() => [a("div", Ti, [c(J, {
+						default: A(() => [a("div", Gi, [c(Y, {
 							host: o.host,
 							kind: "phases",
 							value: u.value.phase
-						}, null, 8, ["host", "value"]), u.value.archived ? (_(), i("span", Ei, C(o.host.t("archived")), 1)) : r("", !0)])]),
+						}, null, 8, ["host", "value"]), u.value.archived ? (_(), i("span", Ki, C(o.host.t("archived")), 1)) : r("", !0)])]),
 						_: 1
 					}, 8, ["title"]),
-					a("div", Di, [
-						x.value ? (_(), i("p", Oi, C(o.host.t("project_expired", { names: x.value })), 1)) : r("", !0),
-						a("div", ki, [a("section", Ai, [a("div", ji, [a("h2", null, C(o.host.t("project_contractors")), 1), u.value.archived ? r("", !0) : (_(), i("button", {
+					a("div", qi, [
+						x.value ? (_(), i("p", Ji, C(o.host.t("project_expired", { names: x.value })), 1)) : r("", !0),
+						a("div", Yi, [a("section", Xi, [a("div", Zi, [a("h2", null, C(o.host.t("project_contractors")), 1), u.value.archived ? r("", !0) : (_(), i("button", {
 							key: 0,
 							type: "button",
 							class: "bpr-btn",
 							onClick: l[2] ||= (e) => p.value = !0
-						}, C(o.host.t("add_contractor")), 1))]), u.value.lots.length === 0 ? (_(), i("p", Mi, C(o.host.t("no_lot")), 1)) : (_(), i("table", Ni, [a("thead", null, [a("tr", null, [
+						}, C(o.host.t("add_contractor")), 1))]), u.value.lots.length === 0 ? (_(), i("p", Qi, C(o.host.t("no_lot")), 1)) : (_(), i("table", $i, [a("thead", null, [a("tr", null, [
 							a("th", null, C(o.host.t("lot")), 1),
 							a("th", null, C(o.host.t("contractor")), 1),
 							a("th", null, C(o.host.t("insurance")), 1),
-							u.value.archived ? r("", !0) : (_(), i("th", Pi, [a("span", Fi, C(o.host.t("remove")), 1)]))
+							u.value.archived ? r("", !0) : (_(), i("th", ea, [a("span", ta, C(o.host.t("remove")), 1)]))
 						])]), a("tbody", null, [(_(!0), i(e, null, b(u.value.lots, (e) => (_(), i("tr", { key: e.id }, [
 							a("td", null, [a("strong", null, C(e.label), 1)]),
-							a("td", null, [c(g, { to: `${w(V)}/contractors/${e.contractor.id}` }, {
+							a("td", null, [c(g, { to: `${w(H)}/contractors/${e.contractor.id}` }, {
 								default: A(() => [s(C(e.contractor.name), 1)]),
 								_: 2
 							}, 1032, ["to"]), a("small", null, C(e.contractor.contact?.phone), 1)]),
-							a("td", { "data-label": o.host.t("insurance") }, [c(J, {
+							a("td", { "data-label": o.host.t("insurance") }, [c(Y, {
 								host: o.host,
 								kind: "insurance_states",
 								value: e.contractor.insurance_status
-							}, null, 8, ["host", "value"])], 8, Ii),
-							u.value.archived ? r("", !0) : (_(), i("td", Li, [a("button", {
+							}, null, 8, ["host", "value"])], 8, na),
+							u.value.archived ? r("", !0) : (_(), i("td", ra, [a("button", {
 								type: "button",
 								class: "bpr-link",
 								"aria-label": o.host.t("remove_named", { name: `${e.contractor.name}, ${e.label}` }),
 								onClick: (t) => m.value = e
-							}, C(o.host.t("remove")), 9, Ri)]))
-						]))), 128))])]))]), a("section", zi, [a("h2", null, C(o.host.t("project")), 1), a("dl", null, [
+							}, C(o.host.t("remove")), 9, ia)]))
+						]))), 128))])]))]), a("section", aa, [a("h2", null, C(o.host.t("project")), 1), a("dl", null, [
 							a("dt", null, C(o.host.t("customer")), 1),
 							a("dd", null, [u.value.customer.exists ? (_(), n(g, {
 								key: 0,
@@ -4139,14 +4733,14 @@ var Rr = { class: "bpr-fields" }, zr = {
 							a("dt", null, C(o.host.t("address")), 1),
 							a("dd", null, C(u.value.address || o.host.t("to_fill")), 1),
 							a("dt", null, C(o.host.t("starts_on")), 1),
-							a("dd", null, C(w(H)(u.value.starts_on, o.host.t("locale")) || o.host.t("not_set")), 1)
+							a("dd", null, C(w(U)(u.value.starts_on, o.host.t("locale")) || o.host.t("not_set")), 1)
 						])])]),
-						c(Si, {
+						c(Hi, {
 							host: o.host,
 							project: u.value
 						}, null, 8, ["host", "project"])
 					]),
-					f.value ? (_(), n(bt, {
+					f.value ? (_(), n(Ot, {
 						key: 0,
 						host: o.host,
 						project: u.value,
@@ -4155,7 +4749,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 							u.value = e, f.value = !1;
 						}
 					}, null, 8, ["host", "project"])) : r("", !0),
-					p.value ? (_(), n(gi, {
+					p.value ? (_(), n(Ii, {
 						key: 1,
 						host: o.host,
 						"project-id": u.value.id,
@@ -4164,7 +4758,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 							u.value = e, p.value = !1;
 						}
 					}, null, 8, ["host", "project-id"])) : r("", !0),
-					m.value ? (_(), n(K, {
+					m.value ? (_(), n(q, {
 						key: 2,
 						host: o.host,
 						title: o.host.t("confirm_remove_title"),
@@ -4181,7 +4775,7 @@ var Rr = { class: "bpr-fields" }, zr = {
 						"text",
 						"submit-label"
 					])) : r("", !0),
-					h.value ? (_(), n(K, {
+					h.value ? (_(), n(q, {
 						key: 3,
 						host: o.host,
 						title: o.host.t("archive"),
@@ -4195,35 +4789,35 @@ var Rr = { class: "bpr-fields" }, zr = {
 						"text",
 						"submit-label"
 					])) : r("", !0)
-				], 64)) : (_(), i("p", wi, C(o.host.t("loading")), 1))]),
+				], 64)) : (_(), i("p", Wi, C(o.host.t("loading")), 1))]),
 				_: 1
 			});
 		};
 	}
-}, Vi = { class: "bpr" }, Hi = { class: "bpr-tools" }, Ui = ["placeholder", "aria-label"], Wi = ["aria-label"], Gi = { value: "" }, Ki = ["value"], qi = { class: "bpr-check" }, Ji = {
+}, sa = { class: "bpr" }, ca = { class: "bpr-tools" }, la = ["placeholder", "aria-label"], ua = ["aria-label"], da = { value: "" }, fa = ["value"], pa = { class: "bpr-check" }, ma = {
 	key: 0,
 	class: "bpr-notice bpr-red",
 	role: "alert"
-}, Yi = {
+}, ha = {
 	key: 1,
 	class: "bpr-quiet"
-}, Xi = {
+}, ga = {
 	key: 2,
 	class: "bpr-card"
-}, Zi = {
+}, _a = {
 	key: 0,
 	class: "bpr-empty"
-}, Qi = { key: 1 }, $i = ["data-label"], ea = ["data-label"], ta = ["data-label"], na = {
+}, va = { key: 1 }, ya = ["data-label"], ba = ["data-label"], xa = ["data-label"], Sa = {
 	key: 0,
 	class: "bpr-error"
-}, ra = {
+}, Ca = {
 	__name: "ProjectsPage",
 	props: { host: {
 		type: Object,
 		required: !0
 	} },
 	setup(o) {
-		let l = o, u = y(null), d = y(""), f = y(""), p = y(""), m = y(!1), h = y(!1), g = t(() => u.value.filter((e) => (!p.value || e.phase === p.value) && ue(f.value, [
+		let l = o, u = y(null), d = y(""), f = y(""), p = y(""), m = y(!1), h = y(!1), g = t(() => u.value.filter((e) => (!p.value || e.phase === p.value) && le(f.value, [
 			e.name,
 			e.customer.name,
 			e.address,
@@ -4232,10 +4826,10 @@ var Rr = { class: "bpr-fields" }, zr = {
 		return k(m, async (e) => {
 			u.value = null, d.value = "";
 			try {
-				let { data: t } = await l.host.client.get(`${B}/projects`, { params: e ? { archived: 1 } : {} });
+				let { data: t } = await l.host.client.get(`${V}/projects`, { params: e ? { archived: 1 } : {} });
 				e === m.value && (u.value = t.projects);
 			} catch (e) {
-				d.value = W(e).general;
+				d.value = G(e).general;
 			}
 		}, { immediate: !0 }), (t, l) => {
 			let v = S("BasePageHeader"), y = S("router-link"), x = S("BasePage");
@@ -4252,43 +4846,43 @@ var Rr = { class: "bpr-fields" }, zr = {
 						}, C(o.host.t("new_project")), 1)]),
 						_: 1
 					}, 8, ["title", "help"]),
-					a("div", Vi, [a("div", Hi, [
+					a("div", sa, [a("div", ca, [
 						j(a("input", {
 							"onUpdate:modelValue": l[1] ||= (e) => f.value = e,
 							type: "search",
 							placeholder: o.host.t("search_projects"),
 							"aria-label": o.host.t("search_projects")
-						}, null, 8, Ui), [[O, f.value]]),
+						}, null, 8, la), [[O, f.value]]),
 						j(a("select", {
 							"onUpdate:modelValue": l[2] ||= (e) => p.value = e,
 							"aria-label": o.host.t("phase")
-						}, [a("option", Gi, C(o.host.t("all_phases")), 1), (_(!0), i(e, null, b(w(se), (e) => (_(), i("option", {
+						}, [a("option", da, C(o.host.t("all_phases")), 1), (_(!0), i(e, null, b(w(oe), (e) => (_(), i("option", {
 							key: e,
 							value: e
-						}, C(o.host.t(`phases.${e}`)), 9, Ki))), 128))], 8, Wi), [[D, p.value]]),
-						a("label", qi, [j(a("input", {
+						}, C(o.host.t(`phases.${e}`)), 9, fa))), 128))], 8, ua), [[D, p.value]]),
+						a("label", pa, [j(a("input", {
 							"onUpdate:modelValue": l[3] ||= (e) => m.value = e,
 							type: "checkbox"
 						}, null, 512), [[T, m.value]]), s(" " + C(o.host.t("show_archived")), 1)])
-					]), d.value ? (_(), i("p", Ji, C(o.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", Yi, C(o.host.t("loading")), 1)) : (_(), i("div", Xi, [g.value.length === 0 ? (_(), i("p", Zi, C(o.host.t(u.value.length ? "none_match" : m.value ? "none_archived" : "none_project")), 1)) : (_(), i("table", Qi, [a("thead", null, [a("tr", null, [
+					]), d.value ? (_(), i("p", ma, C(o.host.error(d.value)), 1)) : u.value === null ? (_(), i("p", ha, C(o.host.t("loading")), 1)) : (_(), i("div", ga, [g.value.length === 0 ? (_(), i("p", _a, C(o.host.t(u.value.length ? "none_match" : m.value ? "none_archived" : "none_project")), 1)) : (_(), i("table", va, [a("thead", null, [a("tr", null, [
 						a("th", null, C(o.host.t("project")), 1),
 						a("th", null, C(o.host.t("customer")), 1),
 						a("th", null, C(o.host.t("phase")), 1),
 						a("th", null, C(o.host.t("contractors")), 1)
 					])]), a("tbody", null, [(_(!0), i(e, null, b(g.value, (e) => (_(), i("tr", { key: e.id }, [
-						a("td", null, [c(y, { to: `${w(V)}/projects/${e.id}` }, {
+						a("td", null, [c(y, { to: `${w(H)}/projects/${e.id}` }, {
 							default: A(() => [s(C(e.name), 1)]),
 							_: 2
 						}, 1032, ["to"]), a("small", null, C(e.address), 1)]),
-						a("td", { "data-label": o.host.t("customer") }, C(e.customer.name), 9, $i),
-						a("td", { "data-label": o.host.t("phase") }, [c(J, {
+						a("td", { "data-label": o.host.t("customer") }, C(e.customer.name), 9, ya),
+						a("td", { "data-label": o.host.t("phase") }, [c(Y, {
 							host: o.host,
 							kind: "phases",
 							value: e.phase
-						}, null, 8, ["host", "value"])], 8, ea),
-						a("td", { "data-label": o.host.t("contractors") }, [s(C(e.contractors.length), 1), e.expired_insurances ? (_(), i("small", na, C(o.host.t("expired_count", { count: e.expired_insurances })), 1)) : r("", !0)], 8, ta)
+						}, null, 8, ["host", "value"])], 8, ba),
+						a("td", { "data-label": o.host.t("contractors") }, [s(C(e.contractors.length), 1), e.expired_insurances ? (_(), i("small", Sa, C(o.host.t("expired_count", { count: e.expired_insurances })), 1)) : r("", !0)], 8, xa)
 					]))), 128))])]))]))]),
-					h.value ? (_(), n(bt, {
+					h.value ? (_(), n(Ot, {
 						key: 0,
 						host: o.host,
 						onClose: l[4] ||= (e) => h.value = !1,
@@ -4299,13 +4893,13 @@ var Rr = { class: "bpr-fields" }, zr = {
 			});
 		};
 	}
-}, $ = "building-projects", ia = "building-projects:manage-projects", aa = Object.keys(Fr.en.building_projects.errors);
+}, $ = "building-projects", wa = "building-projects:manage-projects", Ta = Object.keys(ti.en.building_projects.errors);
 window.InvoiceShelf.booting((e, t, n) => {
-	n.addMessages(Fr);
+	n.addMessages(ti);
 	let r = (t, n) => e.config.globalProperties.$t(`building_projects.${t}`, n ?? {}), i = {
 		client: n.client,
 		t: r,
-		error: (e) => r(`errors.${aa.includes(e) ? e : "invalid"}`),
+		error: (e) => r(`errors.${Ta.includes(e) ? e : "invalid"}`),
 		notify: (e, t) => n.notify(e, t),
 		go: (e) => t.push(`/admin/modules/${$}/${e}`)
 	}, a = (e) => l({
@@ -4320,43 +4914,43 @@ window.InvoiceShelf.booting((e, t, n) => {
 		[
 			"projects",
 			"projects",
-			ra,
+			Ca,
 			"projects"
 		],
 		[
 			"project",
 			"projects/:id(\\d+)",
-			Bi,
+			oa,
 			"project"
 		],
 		[
 			"documents",
 			"documents",
-			hr,
+			Fr,
 			"documents"
 		],
 		[
 			"document",
 			"documents/:id(\\d+)",
-			Yn,
+			hr,
 			"document"
 		],
 		[
 			"document-types",
 			"documents/types",
-			Pr,
+			ei,
 			"document_types"
 		],
 		[
 			"contractors",
 			"contractors",
-			_t,
+			Tt,
 			"contractors"
 		],
 		[
 			"contractor",
 			"contractors/:id(\\d+)",
-			He,
+			Xe,
 			"contractor"
 		]
 	]) n.registerPage({
@@ -4365,11 +4959,11 @@ window.InvoiceShelf.booting((e, t, n) => {
 		path: t,
 		component: a(r),
 		meta: {
-			ability: ia,
+			ability: wa,
 			title: `building_projects.${i}`
 		}
 	});
-	Lr(t, $, [["documents", a(pi)], ["documents/:id(\\d+)", a(ii)]]), n.registerEntityPanel("customer", {
+	ri(t, $, [["documents", a(Ni)], ["documents/:id(\\d+)", a(wi)]]), n.registerEntityPanel("customer", {
 		id: `${$}.customer-projects`,
 		component: l({
 			props: { context: {
@@ -4378,7 +4972,7 @@ window.InvoiceShelf.booting((e, t, n) => {
 			} },
 			setup: (e) => () => {
 				let t = e.context.record();
-				return t && e.context.can(ia) ? d(kt, {
+				return t && e.context.can(wa) ? d(Lt, {
 					key: t.id,
 					customerId: t.id,
 					host: i

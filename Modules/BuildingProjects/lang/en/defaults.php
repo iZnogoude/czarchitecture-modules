@@ -10,13 +10,13 @@ return [
             ['Quote received', 'contractor', 'deposit'],
             ['Review and hand over to the customer', 'office', 'decision'],
             ['Customer approval', 'customer', 'decision'],
-            ['Send the approval to the contractor', 'office', 'task'],
+            ['Approved to proceed', 'office', 'handover'],
         ]],
         ['Contractor invoice', true, [
             ['Invoice received', 'contractor', 'deposit'],
             ['Review and hand over to the customer', 'office', 'decision'],
             ['Customer approval', 'customer', 'decision'],
-            ['Reply to the contractor', 'office', 'task'],
+            ['Invoice approved', 'office', 'handover'],
         ]],
         ['Specifications', false, [
             ['Specifications issued', 'office', 'deposit'],

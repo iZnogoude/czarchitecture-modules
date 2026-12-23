@@ -13,6 +13,9 @@ use Modules\BuildingProjects\Services\FileStore;
  */
 final class AcceptedFile implements ValidationRule
 {
+    /** @param  list<string>|null  $only  extensions, when not all of FileStore::TYPES */
+    public function __construct(private readonly ?array $only = null) {}
+
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! $value instanceof UploadedFile) {
@@ -33,7 +36,7 @@ final class AcceptedFile implements ValidationRule
 
         $extension = strtolower($value->getClientOriginalExtension());
         $content = (string) $value->getMimeType();
-        $accepted = isset(FileStore::TYPES[$extension]) && $value->getSize() > 0 && (in_array($extension, FileStore::SHOWN, true)
+        $accepted = isset(FileStore::TYPES[$extension]) && ($this->only === null || in_array($extension, $this->only, true)) && $value->getSize() > 0 && (in_array($extension, FileStore::SHOWN, true)
             ? $content === FileStore::TYPES[$extension]
             : ! preg_match('/html|xml$|svg|php|javascript|executable|x-dosexec|shellscript/', $content));
 

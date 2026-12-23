@@ -7,6 +7,8 @@ namespace Modules\BuildingProjects\Providers;
 use InvoiceShelf\Modules\Registry;
 use InvoiceShelf\Modules\Support\ModuleServiceProvider;
 use Lavary\Menu\Facade as Menu;
+use Modules\BuildingProjects\Models\Account;
+use Modules\BuildingProjects\Services\Accounts;
 
 class BuildingProjectsServiceProvider extends ModuleServiceProvider
 {
@@ -15,6 +17,17 @@ class BuildingProjectsServiceProvider extends ModuleServiceProvider
     protected string $name = 'BuildingProjects';
 
     protected string $nameLower = 'buildingprojects';
+
+    public function register(): void
+    {
+        parent::register();
+
+        // Accounts of the contractors' contacts, apart from the host's members and customers.
+        config([
+            'auth.guards.'.Accounts::GUARD => ['driver' => 'session', 'provider' => Accounts::GUARD],
+            'auth.providers.'.Accounts::GUARD => ['driver' => 'eloquent', 'model' => Account::class],
+        ]);
+    }
 
     public function boot(): void
     {
@@ -43,6 +56,7 @@ class BuildingProjectsServiceProvider extends ModuleServiceProvider
 
         $this->loadRoutesFrom($path.'/routes/api.php');
         $this->loadRoutesFrom($path.'/routes/portal.php');
+        $this->loadRoutesFrom($path.'/routes/contractors.php');
 
         // The host has no registration for the portal's menu: its entry is added to the menu itself.
         $this->app->booted(function (): void {

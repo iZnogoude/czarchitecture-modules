@@ -44,7 +44,7 @@ test('both languages have the same texts, and every key used exists', () => {
   assert.deepEqual(fr, keys(MESSAGES.en.building_projects))
 
   const folder = new URL('../../resources/js/', import.meta.url)
-  for (const file of readdirSync(folder)) {
+  for (const file of readdirSync(folder, { recursive: true }).filter((f) => /\.(js|vue)$/.test(f))) {
     for (const [, key] of readFileSync(new URL(file, folder), 'utf8').matchAll(/\bt\('([a-z_.]+)'/g)) assert.ok(fr.includes(key), `${file}: ${key}`)
   }
 })

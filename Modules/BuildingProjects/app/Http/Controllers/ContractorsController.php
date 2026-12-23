@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\BuildingProjects\Http\Controllers;
 
+use DomainException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -11,6 +12,7 @@ use Modules\BuildingProjects\Http\Requests\ContractorRequest;
 use Modules\BuildingProjects\Models\Contact;
 use Modules\BuildingProjects\Models\Contractor;
 use Modules\BuildingProjects\Models\Lot;
+use Modules\BuildingProjects\Services\Accounts;
 use Modules\BuildingProjects\Services\ContractorsService;
 use Modules\BuildingProjects\Services\ProjectsService;
 
@@ -19,6 +21,7 @@ final class ContractorsController extends Controller
     public function __construct(
         private readonly ContractorsService $contractors,
         private readonly ProjectsService $projects,
+        private readonly Accounts $accounts,
     ) {}
 
     public function index(Request $request): JsonResponse
@@ -60,6 +63,27 @@ final class ContractorsController extends Controller
         return response()->json(null, 204);
     }
 
+    /** Gives a contact access to the contractors' portal, or sends the invitation again. */
+    public function invite(Request $request, int $id, int $contact): JsonResponse
+    {
+        $company = (int) $request->header('company');
+        try {
+            $this->accounts->invite($company, $id, $contact);
+        } catch (DomainException $e) {
+            return response()->json(['message' => $e->getMessage()], 409);
+        }
+
+        return $this->detail($company, $this->contractors->find($company, $id));
+    }
+
+    public function cut(Request $request, int $id, int $contact): JsonResponse
+    {
+        $company = (int) $request->header('company');
+        $this->accounts->cut($company, $id, $contact);
+
+        return $this->detail($company, $this->contractors->find($company, $id));
+    }
+
     /** @return array<string, mixed> */
     private function summary(Contractor $c): array
     {
@@ -81,6 +105,15 @@ final class ContractorsController extends Controller
 
         return response()->json(['contractor' => [
             ...$this->summary($c),
+            'contacts' => $c->contacts->map(fn (Contact $k): array => [
+                ...$k->only(['id', 'name', 'role', 'email', 'phone']),
+                'access' => $k->account === null ? null : [
+                    'state' => $k->account->state(),
+                    'invited_at' => $k->account->invited_at?->toIso8601String(),
+                    'until' => $k->account->token_until?->toIso8601String(),
+                    'last_seen_at' => $k->account->last_seen_at?->toIso8601String(),
+                ],
+            ])->values(),
             ...$c->only(['registration_number', 'address', 'insurer', 'insurance_policy', 'note']),
             'lots' => $c->lots->map(fn (Lot $l): array => [
                 'id' => $l->id,

@@ -27,6 +27,9 @@ final class FileStore
         'dwg' => 'image/vnd.dwg', 'dxf' => 'image/vnd.dxf',
     ];
 
+    /** Accepted from the contractors' portal. */
+    public const FROM_OUTSIDE = ['pdf', 'jpg', 'jpeg', 'png'];
+
     /** Types a browser shows by itself; their content must really be of that type. */
     public const SHOWN = ['pdf', 'jpg', 'jpeg', 'png', 'webp'];
 

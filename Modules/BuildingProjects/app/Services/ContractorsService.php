@@ -23,7 +23,7 @@ final class ContractorsService
     public function find(int $company, int $id): Contractor
     {
         return Contractor::query()->where('company_id', $company)
-            ->with(['type', 'trade', 'contacts', 'lots.project'])->findOrFail($id);
+            ->with(['type', 'trade', 'contacts.account', 'lots.project'])->findOrFail($id);
     }
 
     /** @param  array<string, mixed>  $data */
@@ -51,13 +51,17 @@ final class ContractorsService
      */
     private function syncContacts(Contractor $contractor, array $contacts): void
     {
-        $existing = $contractor->contacts()->get()->keyBy('id');
+        $existing = $contractor->contacts()->with('account')->get()->keyBy('id');
         $kept = [];
 
         foreach ($contacts as $position => $data) {
             $contact = $existing->pull((int) ($data['id'] ?? 0)) ?? $contractor->contacts()->make();
             unset($data['id']);
             $contact->fill([...$data, 'position' => $position])->save();
+            // An access belongs to the address it was sent to: a new address needs a new invitation.
+            if ($contact->account !== null && $contact->account->email !== Accounts::normal((string) $contact->email)) {
+                $contact->account->delete();
+            }
             $kept[] = $contact->id;
         }
 

@@ -14,7 +14,7 @@
       <div class="bpr-fields">
         <TextField v-model="c.name" :host="host" :label="host.t('name')" :error="errors[`contacts.${i}.name`]" required />
         <TextField v-model="c.role" :host="host" :label="host.t('role')" :error="errors[`contacts.${i}.role`]" />
-        <TextField v-model="c.email" type="email" :host="host" :label="host.t('email')" :error="errors[`contacts.${i}.email`]" />
+        <TextField v-model="c.email" type="email" :host="host" :label="host.t('email')" :hint="losesAccess(c) ? host.t('access_lost') : ''" :error="errors[`contacts.${i}.email`]" />
         <TextField v-model="c.phone" type="tel" :host="host" :label="host.t('phone')" :error="errors[`contacts.${i}.phone`]" />
       </div>
       <button type="button" class="bpr-link" @click="form.contacts.splice(i, 1)">{{ host.t('remove_contact') }}</button>
@@ -47,6 +47,8 @@ const emit = defineEmits(['close', 'saved'])
 
 let keys = 0
 const blank = () => ({ key: keys++, name: '', role: '', email: '', phone: '' })
+/** Their access was given to the address they had. */
+const losesAccess = (contact) => Boolean(contact.access) && contact.email?.trim().toLowerCase() !== c.contacts.find((k) => k.id === contact.id)?.email?.toLowerCase()
 const c = props.contractor
 const form = reactive({
   name: c?.name ?? '',
@@ -86,7 +88,7 @@ async function save() {
   busy.value = true
   error.value = ''
   errors.value = {}
-  const body = { ...form, contacts: sent.map(({ key, ...contact }) => contact) }
+  const body = { ...form, contacts: sent.map(({ key, access, ...contact }) => contact) }
   try {
     const { data } = c
       ? await props.host.client.put(`${API}/contractors/${c.id}`, body)

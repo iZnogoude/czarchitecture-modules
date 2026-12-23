@@ -29,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $customer_id the customer who answered from the portal
  * @property CarbonImmutable|null $notified_at
  * @property bool $notice_failed
+ * @property string|null $request what the office asks the contractor for
  * @property Option|null $actorType
  */
 class DocumentStep extends Model
@@ -41,7 +42,7 @@ class DocumentStep extends Model
     protected $fillable = [
         'position', 'round', ...TypeStep::FIELDS, 'state', 'started_on',
         'decided_at', 'decided_by', 'version', 'channel', 'comment', 'proof_name', 'proof_path',
-        'customer_id', 'notified_at', 'notice_failed',
+        'customer_id', 'notified_at', 'notice_failed', 'request',
     ];
 
     protected function casts(): array
@@ -70,6 +71,17 @@ class DocumentStep extends Model
     public function isForCustomer(): bool
     {
         return $this->actor === 'customer' && $this->action !== 'deposit';
+    }
+
+    public function isForContractor(): bool
+    {
+        return $this->actor === 'contractor';
+    }
+
+    /** The office hands its approval to the contractor, who reads the step's name and comment. */
+    public function isHandover(): bool
+    {
+        return $this->action === 'handover';
     }
 
     /** Last day to act, once it is this step's turn. */

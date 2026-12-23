@@ -63,6 +63,14 @@ final class Customers
         return ['name' => (string) $found?->name, 'slug' => (string) $found?->slug];
     }
 
+    /** @return array{id: int, name: string, slug: string}|null */
+    public function bySlug(string $slug): ?array
+    {
+        $found = DB::table('companies')->where('slug', $slug)->first(['id', 'name', 'slug']);
+
+        return $found === null ? null : ['id' => (int) $found->id, 'name' => (string) $found->name, 'slug' => (string) $found->slug];
+    }
+
     public function portalUrl(int $company, string $page): string
     {
         $host = config('invoiceshelf.customer_portal.url') ?: config('app.url');

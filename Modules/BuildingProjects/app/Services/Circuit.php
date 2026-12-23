@@ -95,13 +95,18 @@ final class Circuit
         return $step;
     }
 
-    /** After a refusal: back to a deposit, then everything asked so far is asked again. */
-    public function restart(): void
+    /**
+     * After a refusal: back to a deposit, then everything asked so far is asked again.
+     * Gives the step now waited for.
+     */
+    public function restart(): ?DocumentStep
     {
         if ($this->state !== 'refused') {
             throw new DomainException('not_refused');
         }
         $this->newRound();
+
+        return $this->current();
     }
 
     /**

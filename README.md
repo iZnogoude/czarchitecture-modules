@@ -34,11 +34,11 @@ cp .env.example .env        # puis remplir DB_PASSWORD et INSTALL_ADMIN_PASSWORD
 ./bo artisan install:module Evenements 0.1.0
 ./bo artisan install:module RendezVous 0.2.1
 ./bo artisan install:module Demandes 0.2.1
-./bo artisan install:module Aide 0.6.0
+./bo artisan install:module Aide 0.7.0
 ./bo artisan install:module Session 0.2.0
 ./bo artisan install:module Charte 0.3.0
 ./bo artisan install:module Devis 0.1.0
-./bo artisan install:module BuildingProjects 0.3.0
+./bo artisan install:module BuildingProjects 0.4.0
 ./bo n8n-importer           # workflow n8n des e-mails (../n8n), identifiant SMTP Mailpit
 ```
 

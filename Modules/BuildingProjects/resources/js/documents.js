@@ -1,6 +1,6 @@
 /** Wording and colours of documents, from what the API says. */
 export const ACTORS = ['office', 'customer', 'contractor']
-export const ACTIONS = ['deposit', 'decision', 'task']
+export const ACTIONS = ['deposit', 'decision', 'task', 'handover']
 export const CHANNELS = ['email', 'letter', 'phone', 'in_person']
 const TONES = { refused: 'red', done: 'green', dropped: 'grey', filed: 'grey' }
 

@@ -26,15 +26,17 @@
               </div>
               <p v-if="contractor.contacts.length === 0" class="bpr-empty">{{ host.t('to_fill') }}</p>
               <table v-else>
-                <thead><tr><th>{{ host.t('name') }}</th><th>{{ host.t('email') }}</th><th>{{ host.t('phone') }}</th></tr></thead>
+                <thead><tr><th>{{ host.t('name') }}</th><th>{{ host.t('email') }}</th><th>{{ host.t('phone') }}</th><th>{{ host.t('access_title') }}</th></tr></thead>
                 <tbody>
                   <tr v-for="(c, i) in contractor.contacts" :key="c.id">
                     <td><strong>{{ c.name }}</strong><small>{{ [c.role, i === 0 && host.t('main_contact')].filter(Boolean).join(' · ') }}</small></td>
                     <td><a v-if="c.email" :href="`mailto:${c.email}`">{{ c.email }}</a></td>
                     <td><a v-if="c.phone" :href="`tel:${c.phone.replace(/\s/g, '')}`">{{ c.phone }}</a></td>
+                    <td :data-label="host.t('access_title')"><ContactAccess :host="host" :contact="c" :frozen="contractor.archived" @give="contact = c; asking = 'give'" @cut="contact = c; asking = 'cut'" /></td>
                   </tr>
                 </tbody>
               </table>
+              <p v-if="contractor.contacts.length" class="bpr-empty">{{ host.t('access_help') }}</p>
             </section>
             <section class="bpr-card">
               <div class="bpr-card-head"><h2>{{ host.t('projects') }}</h2></div>
@@ -74,6 +76,8 @@
       </div>
 
       <ContractorForm v-if="editing" :host="host" :contractor="contractor" :with-new-contact="editing === 'contact'" @close="editing = ''" @saved="(c) => { contractor = c; editing = '' }" />
+      <ConfirmDialog v-if="asking === 'give'" :host="host" :title="host.t('give_access')" :text="host.t('give_access_text', { name: contact.name, email: contact.email, contractor: contractor.name })" :submit-label="host.t('send_invitation')" :action="giveAccess" @close="asking = ''" />
+      <ConfirmDialog v-if="asking === 'cut'" :host="host" :title="host.t('cut_access')" :text="host.t('cut_access_text', { name: contact.name })" :submit-label="host.t('cut_access')" :action="cutAccess" @close="asking = ''" />
       <ConfirmDialog v-if="archiving" :host="host" :title="host.t('archive')" :text="host.t('confirm_archive_contractor', { name: contractor.name })" :submit-label="host.t('archive')" :action="archive" @close="archiving = false" />
     </template>
   </BasePage>
@@ -82,6 +86,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import ConfirmDialog from './ConfirmDialog.vue'
+import ContactAccess from './ContactAccess.vue'
 import ContractorForm from './ContractorForm.vue'
 import { API, formatDate, PAGES, readError } from './shared.js'
 import StatePill from './StatePill.vue'
@@ -92,6 +97,9 @@ const siret = ref(false)
 const error = ref('')
 const editing = ref('')
 const archiving = ref(false)
+/** Access of a contact: give or cut. */
+const asking = ref('')
+const contact = ref(null)
 const url = `${API}/contractors/${props.id}`
 const until = computed(() => formatDate(contractor.value.insurance_until, props.host.t('locale')))
 const alert = computed(() => ({ expired: 'insurance_expired', expiring: 'insurance_expiring' })[contractor.value.insurance_status])
@@ -109,6 +117,15 @@ async function archive() {
   await props.host.client.post(`${url}/archive`)
   props.host.notify('success', props.host.t('done_archived'))
   props.host.go('contractors')
+}
+const accessUrl = () => `${url}/contacts/${contact.value.id}/access`
+async function giveAccess() {
+  contractor.value = (await props.host.client.post(accessUrl())).data.contractor
+  props.host.notify('success', props.host.t('invitation_sent'))
+}
+async function cutAccess() {
+  contractor.value = (await props.host.client.delete(accessUrl())).data.contractor
+  props.host.notify('success', props.host.t('access_cut'))
 }
 async function restore() {
   try {

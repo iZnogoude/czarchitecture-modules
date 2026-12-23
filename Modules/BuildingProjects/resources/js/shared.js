@@ -34,6 +34,6 @@ export function readError(error) {
   if (status === 422 && data?.errors) {
     return { fields: Object.fromEntries(Object.entries(data.errors).map(([k, v]) => [k, v[0]])), general: 'fields' }
   }
-  if (status === 409) return { fields: {}, general: data?.message ?? 'network' }
+  if (status === 409 || status === 429) return { fields: {}, general: (status === 429 && !/^\w+$/.test(data?.message ?? '') ? 'too_many' : data?.message) ?? 'network' }
   return { fields: {}, general: { 401: 'signed_out', 403: 'forbidden', 404: 'not_found', 413: 'file_too_big' }[status] ?? 'network' }
 }
