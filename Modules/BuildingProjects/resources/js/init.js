@@ -3,6 +3,9 @@ import { defineComponent, h } from 'vue'
 import ContractorPage from './ContractorPage.vue'
 import ContractorsPage from './ContractorsPage.vue'
 import CustomerProjects from './CustomerProjects.vue'
+import DocumentPage from './DocumentPage.vue'
+import DocumentsPage from './DocumentsPage.vue'
+import DocumentTypesPage from './DocumentTypesPage.vue'
 import { MESSAGES } from './messages.js'
 import ProjectPage from './ProjectPage.vue'
 import ProjectsPage from './ProjectsPage.vue'
@@ -33,6 +36,9 @@ window.InvoiceShelf.booting((app, router, extensions) => {
   for (const [id, path, component, title] of [
     ['projects', 'projects', ProjectsPage, 'projects'],
     ['project', 'projects/:id(\\d+)', ProjectPage, 'project'],
+    ['documents', 'documents', DocumentsPage, 'documents'],
+    ['document', 'documents/:id(\\d+)', DocumentPage, 'document'],
+    ['document-types', 'documents/types', DocumentTypesPage, 'document_types'],
     ['contractors', 'contractors', ContractorsPage, 'contractors'],
     ['contractor', 'contractors/:id(\\d+)', ContractorPage, 'contractor'],
   ]) {

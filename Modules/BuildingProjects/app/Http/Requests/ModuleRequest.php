@@ -29,6 +29,8 @@ abstract class ModuleRequest extends FormRequest
             'required' => 'required', 'string' => 'invalid', 'integer' => 'invalid', 'array' => 'invalid',
             'in' => 'invalid', 'exists' => 'invalid', 'email' => 'email', 'date_format' => 'date',
             'max' => 'too_long', 'max.string' => 'too_long', 'max.array' => 'too_long', 'unique' => 'duplicate',
+            'required_if' => 'required', 'prohibited_unless' => 'invalid', 'boolean' => 'invalid', 'present' => 'invalid',
+            'numeric' => 'number', 'decimal' => 'number', 'min' => 'number', 'between' => 'number', 'max.numeric' => 'number',
         ];
     }
 }

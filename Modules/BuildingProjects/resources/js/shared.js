@@ -20,6 +20,12 @@ export function formatDate(day, locale) {
   return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'short' }).format(new Date(`${day}T00:00:00Z`))
 }
 
+/** A date and time of the API, in the reader's own time zone. */
+export function formatMoment(iso, locale) {
+  if (!iso) return ''
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso))
+}
+
 /** The API answers with codes: { fields: { name: code }, general: code }. */
 export function readError(error) {
   const { status, data } = error?.response ?? {}
@@ -27,5 +33,5 @@ export function readError(error) {
     return { fields: Object.fromEntries(Object.entries(data.errors).map(([k, v]) => [k, v[0]])), general: 'fields' }
   }
   if (status === 409) return { fields: {}, general: data?.message ?? 'network' }
-  return { fields: {}, general: { 403: 'forbidden', 404: 'not_found' }[status] ?? 'network' }
+  return { fields: {}, general: { 403: 'forbidden', 404: 'not_found', 413: 'file_too_big' }[status] ?? 'network' }
 }

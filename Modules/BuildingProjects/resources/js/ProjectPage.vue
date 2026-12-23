@@ -46,6 +46,7 @@
             </dl>
           </section>
         </div>
+        <ProjectDocuments :host="host" :project="project" />
       </div>
 
       <ProjectForm v-if="editing" :host="host" :project="project" @close="editing = false" @saved="(p) => { project = p; editing = false }" />
@@ -60,6 +61,7 @@
 import { computed, onMounted, ref } from 'vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import LotForm from './LotForm.vue'
+import ProjectDocuments from './ProjectDocuments.vue'
 import ProjectForm from './ProjectForm.vue'
 import { API, formatDate, PAGES, readError } from './shared.js'
 import StatePill from './StatePill.vue'

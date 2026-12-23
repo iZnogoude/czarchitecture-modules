@@ -1,7 +1,7 @@
 {
     "name": "BuildingProjects",
     "alias": "buildingprojects",
-    "description": "Construction projects: link a customer to the contractors working for them, with trades, contacts and insurance expiry.",
+    "description": "Construction projects: link a customer to the contractors working for them, with trades, contacts, insurance expiry, and documents that follow approval steps.",
     "keywords": ["projects", "construction", "contractors", "architect"],
     "priority": 0,
     "providers": ["Modules\\BuildingProjects\\Providers\\BuildingProjectsServiceProvider"],
@@ -10,7 +10,7 @@
     "requires": {},
     "schema_version": 2,
     "slug": "building-projects",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "AGPL-3.0-only",
     "compatibility": {
         "invoiceshelf": ">=3.0.0-alpha.17 <4.0.0",

@@ -240,9 +240,9 @@ it('hides everything from another company', function () {
 
 it('refuses every route to a member without the ability, and to a visitor', function () {
     $routes = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), ltrim(BPR, '/')));
-    expect($routes)->toHaveCount(19);
+    expect($routes)->toHaveCount(36);
 
-    $call = fn ($r) => $this->json($r->methods()[0], '/'.str_replace(['{id}', '{lot}'], '1', $r->uri()));
+    $call = fn ($r) => $this->json($r->methods()[0], '/'.str_replace(['{id}', '{lot}', '{step}', '{version}'], '1', $r->uri()));
 
     cz_agir_en_tant_que(cz_membre_sans_permission($this->company), $this->company);
     $routes->each(fn ($r) => $call($r)->assertForbidden());

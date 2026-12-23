@@ -6,7 +6,9 @@ namespace Modules\BuildingProjects\Services;
 
 use Illuminate\Support\Collection;
 use Modules\BuildingProjects\Models\Contractor;
+use Modules\BuildingProjects\Models\DocumentStep;
 use Modules\BuildingProjects\Models\Option;
+use Modules\BuildingProjects\Models\TypeStep;
 
 final class OptionsService
 {
@@ -37,6 +39,8 @@ final class OptionsService
 
     public function inUse(Option $option): bool
     {
-        return Contractor::query()->where($option->kind.'_id', $option->id)->exists();
+        return Contractor::query()->where($option->kind.'_id', $option->id)->exists()
+            || TypeStep::query()->where('actor_type_id', $option->id)->exists()
+            || DocumentStep::query()->where('actor_type_id', $option->id)->exists();
     }
 }

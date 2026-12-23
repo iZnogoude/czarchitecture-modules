@@ -92,8 +92,9 @@ services:
     read_only: true
     tmpfs:
       - /run:rw,exec,nosuid,nodev,size=16m,uid=82,gid=82
-      - /tmp:rw,nosuid,nodev,size=64m
-      - /var/cache/nginx:rw,nosuid,nodev,size=16m,uid=82,gid=82
+      # Un document déposé (50 Mo au plus) passe par ces deux dossiers : place pour plusieurs à la fois.
+      - /tmp:rw,nosuid,nodev,size=256m
+      - /var/cache/nginx:rw,nosuid,nodev,size=256m,uid=82,gid=82
       - /var/www/html/bootstrap/cache:rw,nosuid,nodev,size=16m,uid=82,gid=82
     cap_drop: [ALL]
     volumes:

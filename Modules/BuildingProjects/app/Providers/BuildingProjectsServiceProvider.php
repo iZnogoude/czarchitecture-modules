@@ -27,7 +27,7 @@ class BuildingProjectsServiceProvider extends ModuleServiceProvider
             'depends_on' => ['view-customer'],
         ]);
 
-        foreach (['projects' => ['BuildingOffice2Icon', 27], 'contractors' => ['WrenchScrewdriverIcon', 28]] as $page => [$icon, $priority]) {
+        foreach (['projects' => ['BuildingOffice2Icon', 27], 'documents' => ['DocumentDuplicateIcon', 28], 'contractors' => ['WrenchScrewdriverIcon', 29]] as $page => [$icon, $priority]) {
             Registry::registerMenu(self::SLUG.'-'.$page, [
                 'title' => 'buildingprojects::menu.'.$page,
                 'link' => '/admin/modules/'.self::SLUG.'/'.$page,

@@ -123,6 +123,7 @@
             <tr><td>Rendez-vous</td><td>Vos créneaux. La réservation en ligne n'est pas proposée sur le site actuel.</td></tr>
             <tr><td>Demandes</td><td>Les anciennes demandes. Les nouvelles arrivent dans votre boîte e-mail.</td></tr>
             <tr><td>Projets</td><td>Vos projets : le client, la phase et les entreprises.</td></tr>
+            <tr><td>Documents</td><td>Devis et factures des entreprises, CCTP, plans : versions et validations.</td></tr>
             <tr><td>Entreprises</td><td>Les entreprises du bâtiment et les autres intervenants, avec leur assurance.</td></tr>
             <tr><td>Articles</td><td>Vos prestations types, à reprendre dans les devis et factures.</td></tr>
             <tr><td>Ventes</td><td>Clients, Devis, Factures, Paiements.</td></tr>
@@ -191,6 +192,27 @@
               <li><strong>« Archiver »</strong> retire une fiche de la liste sans rien perdre ; « Voir les archives » la retrouve.</li>
               <li>Les projets d'un client apparaissent aussi en bas de sa fiche.</li>
               <li>Ces entreprises sont payées par vos clients. Vos propres achats restent dans <strong>Fournisseurs</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aide-etape" style="--c: var(--vert)">
+          <div class="aide-num"><BaseIcon name="DocumentDuplicateIcon" class="aide-icone" /></div>
+          <div>
+            <h3>Documents et circuits</h3>
+            <p>Les devis et factures des entreprises, CCTP, plans… rangés dans leur projet, avec toutes leurs versions. L'écran <strong>Documents</strong> montre ce qui vous attend, ce qui attend les autres et ce qui est terminé.</p>
+            <ol class="aide-parcours">
+              <li><strong>« Déposer un document »</strong> : le projet, le type, l'entreprise s'il y en a une, puis le fichier. Le document suit alors le circuit de son type.</li>
+              <li>Quand c'est à vous : <strong>« Accepter »</strong> ou <strong>« Refuser »</strong>, avec un motif.</li>
+              <li>Quand c'est au client ou à l'entreprise : envoyez-lui le document vous-même, puis <strong>« Saisir son accord »</strong> ou « Saisir son refus » à réception de sa réponse. Vous pouvez joindre la preuve.</li>
+              <li>Après un refus : <strong>« Demander une nouvelle version »</strong> ouvre un second tour, ou « Abandonner » arrête le circuit.</li>
+            </ol>
+            <ul>
+              <li><strong>Aucun e-mail ne part tout seul</strong> pour ces documents.</li>
+              <li><strong>Changer le circuit en cours de route</strong> : « Ajouter une étape », « Modifier » ou « Retirer » sur les étapes à venir. Une raison est demandée, et seul ce document change.</li>
+              <li><strong>Nouvelle version</strong> : les validations déjà données sont à redemander, car elles portaient sur l'ancien fichier.</li>
+              <li><strong>« Types et circuits »</strong> (écran Documents) : vos types de documents et leurs étapes habituelles. Un type sans étape est seulement classé.</li>
+              <li>Une étape faite ne se modifie plus et un document ne se supprime pas : l'historique garde qui a fait quoi, et quand.</li>
             </ul>
           </div>
         </div>
